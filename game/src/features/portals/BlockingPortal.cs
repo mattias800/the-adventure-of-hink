@@ -64,8 +64,10 @@ public partial class BlockingPortal : StaticBody2D, IPortal
         _playerIsTouching = false;
     }
 
+    /// The node origin is where the label bubble sits (above the portal), so the
+    /// player spawns at the SpawnPoint marker instead, outside the solid body.
     public Vector2 GetSpawnPosition()
     {
-        return GlobalPosition;
+        return GetNodeOrNull<Marker2D>("SpawnPoint")?.GlobalPosition ?? GlobalPosition;
     }
 }

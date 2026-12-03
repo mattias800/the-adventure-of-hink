@@ -10,3 +10,6 @@ script = ExtResource("1_raclg")
 
 [node name="ContextBubble" parent="." instance=ExtResource("2_fxrw6")]
 z_index = 1000
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(0, 46)

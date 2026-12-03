@@ -59,6 +59,9 @@ NextStage = 1
 position = Vector2(-1, 27.75)
 shape = SubResource("RectangleShape2D_562us")
 
+[node name="SpawnPoint" parent="Portals/HometownPortal" index="1"]
+position = Vector2(-2, 55)
+
 [node name="HometownWesternForestPortal" parent="Portals" instance=ExtResource("7_gm2o2")]
 position = Vector2(64, 52)
 NextStage = 3
@@ -68,6 +71,9 @@ TargetPortalName = "StartPortal"
 position = Vector2(0.5, 26.5)
 shape = SubResource("RectangleShape2D_kyvie")
 
+[node name="SpawnPoint" parent="Portals/HometownWesternForestPortal" index="1"]
+position = Vector2(23, 28)
+
 [node name="HometownFields" parent="Portals" instance=ExtResource("7_gm2o2")]
 position = Vector2(65, 88)
 NextStage = 5
@@ -75,6 +81,9 @@ NextStage = 5
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/HometownFields"]
 position = Vector2(-1, 25)
 shape = SubResource("RectangleShape2D_8475o")
+
+[node name="SpawnPoint" parent="Portals/HometownFields" index="1"]
+position = Vector2(20, 25)
 
 [node name="HometownEasternForestPortal" parent="Portals" instance=ExtResource("7_gm2o2")]
 position = Vector2(177, 85)
@@ -84,6 +93,9 @@ NextStage = 4
 position = Vector2(0, 26)
 shape = SubResource("RectangleShape2D_k18uv")
 
+[node name="SpawnPoint" parent="Portals/HometownEasternForestPortal" index="1"]
+position = Vector2(-21, 25)
+
 [node name="WindmillPortal" parent="Portals" instance=ExtResource("7_gm2o2")]
 position = Vector2(-38, 65)
 NextStage = 7
@@ -91,6 +103,9 @@ NextStage = 7
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/WindmillPortal"]
 position = Vector2(-1.25, 25.25)
 shape = SubResource("RectangleShape2D_jyukh")
+
+[node name="SpawnPoint" parent="Portals/WindmillPortal" index="1"]
+position = Vector2(-11, 26)
 
 [node name="BackgroundSound" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamWAV_rgfx1")
