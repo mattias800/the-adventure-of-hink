@@ -9,11 +9,18 @@ extends Node
 ##   terrain:T:x0,y0,x1,y1        paint terrain T (0 Ground, 1 Grass, 2 Bridge) with autotiling
 ##   erase:x0,y0,x1,y1            clear cells
 ##   map:x0,y0:res://file.txt     paint an ASCII map with its top-left cell at x0,y0:
-##                                  # ground, b bridge, S stone (all on the layer), ^ v < > spikes
+##                                  # ground, b bridge, S stone, M masonry (dark bricks, solid, not
+##                                  climbable; all on the layer), ^ v < > spikes
 ##                                  pointing up, down, left, right (on the level's Spikes layer);
-##                                  anything else is left untouched (use . for empty)
+##                                  decorations on the level's Decor layer (no collision):
+##                                  , grass  * flower  o rock  m mushroom  t stump  ~ hanging vine
+##                                  T Y tall trees, D dead tree, P pine (2 wide): the letter is the
+##                                  trunk's bottom cell, the tree grows 3 cells up from it
+##                                  B brick wall, G plank gate (on the Backdrop layer if there is
+##                                  one); anything else is left untouched (. empty). Give the Decor
+##                                  and Backdrop layers collision_enabled = false.
 ##   save                         write the layer's tile_map_data back into the .tscn
-##   save_all                     save the layer and the level's Spikes layer
+##   save_all                     save the layer and the level's Spikes, Decor and Backdrop layers
 ## After stone/erase, neighbouring terrain cells are re-autotiled so their edges match.
 ##
 ## Dump legend: . empty, G Ground, g Grass, b Bridge, S stone, # other solid, o other.
@@ -23,6 +30,22 @@ const SPIKES_SOURCE := 3
 ## Platform01.tres source 3 is a scene collection: alternative 1 down, 2 up, 3 left, 4 right.
 const SPIKE_ALTERNATIVES := {"v": 1, "^": 2, "<": 3, ">": 4}
 const STONE_TILES := [Vector2i(0, 11), Vector2i(3, 11)]
+const BRICK_SOURCE := 2
+## Alternative 1 of the bricks (source 2, rows 8 to 13) is darker and solid: masonry.
+const MASONRY_ALTERNATIVE := 1
+## Decorations in Platform01.tres source 0 (no collision). Variants are picked by cell position.
+const DECOR := {
+	",": [Vector2i(9, 1), Vector2i(10, 1), Vector2i(9, 2), Vector2i(10, 2), Vector2i(9, 3),
+		Vector2i(10, 3), Vector2i(9, 4), Vector2i(10, 4), Vector2i(9, 5), Vector2i(10, 5)],
+	"*": [Vector2i(11, 1), Vector2i(11, 2), Vector2i(11, 3), Vector2i(11, 4), Vector2i(11, 5)],
+	"o": [Vector2i(1, 10), Vector2i(2, 10), Vector2i(3, 10), Vector2i(4, 10), Vector2i(5, 10)],
+	"m": [Vector2i(6, 10), Vector2i(7, 10), Vector2i(8, 10), Vector2i(9, 10)],
+	"t": [Vector2i(10, 10), Vector2i(11, 10)],
+	"~": [Vector2i(0, 9), Vector2i(1, 9), Vector2i(2, 9), Vector2i(3, 9), Vector2i(4, 9), Vector2i(5, 9),
+		Vector2i(6, 9), Vector2i(7, 9), Vector2i(8, 9), Vector2i(9, 9), Vector2i(10, 9), Vector2i(11, 9)],
+}
+## Trees: atlas column(s) of a 3-cell-tall tree in rows 6 to 8.
+const TREES := {"T": [10], "Y": [11], "D": [9], "P": [7, 8]}
 
 var scene_path: String
 var layer_name := "Ground"
@@ -84,8 +107,9 @@ func _run(op: String) -> void:
 			_save(layer)
 		"save_all":
 			_save(layer)
-			if level.has_node("Spikes"):
-				_save(level.get_node("Spikes"))
+			for extra in ["Spikes", "Decor", "Backdrop"]:
+				if level.has_node(extra):
+					_save(level.get_node(extra))
 		_:
 			push_error("unknown op " + op)
 
@@ -93,6 +117,8 @@ func _run(op: String) -> void:
 func _paint_map(origin: Vector2i, path: String) -> void:
 	var text := FileAccess.get_file_as_string(path)
 	var spikes: TileMapLayer = level.get_node_or_null("Spikes")
+	var decor: TileMapLayer = level.get_node_or_null("Decor")
+	var backdrop: TileMapLayer = level.get_node_or_null("Backdrop")
 	var by_terrain := {0: [], 2: []}
 	var y := 0
 	for row in text.split("\n"):
@@ -107,17 +133,46 @@ func _paint_map(origin: Vector2i, path: String) -> void:
 				"S":
 					var t: Vector2i = STONE_TILES[posmod(c.x + c.y, STONE_TILES.size())]
 					layer.set_cell(c, STONE_SOURCE, t)
+				"M":
+					layer.set_cell(c, BRICK_SOURCE, _brick(c), MASONRY_ALTERNATIVE)
 				"^", "v", "<", ">":
 					if spikes == null:
 						push_error("map has spikes but the level has no Spikes layer")
 					else:
 						spikes.set_cell(c, SPIKES_SOURCE, Vector2i.ZERO, SPIKE_ALTERNATIVES[ch])
+				",", "*", "o", "m", "t", "~", "T", "Y", "D", "P", "B", "G":
+					var target := backdrop if ch in ["B", "G"] and backdrop != null else decor
+					if target == null:
+						push_error("map has decorations but the level has no Decor layer")
+					else:
+						_paint_decor(target, c, ch)
 		y += 1
 	for t in by_terrain:
 		var cells: Array[Vector2i] = []
 		cells.assign(by_terrain[t])
 		if not cells.is_empty():
 			layer.set_cells_terrain_connect(cells, 0, t, false)
+
+
+func _paint_decor(decor: TileMapLayer, c: Vector2i, ch: String) -> void:
+	if ch == "B":
+		decor.set_cell(c, BRICK_SOURCE, _brick(c), MASONRY_ALTERNATIVE)
+	elif ch == "G":
+		# A gate of planks: the middle of the 4-tile bridge plank, stacked.
+		decor.set_cell(c, BRICK_SOURCE, Vector2i(3 + posmod(c.x, 2), 0))
+	elif TREES.has(ch):
+		var cols: Array = TREES[ch]
+		for i in cols.size():
+			for dy in 3:
+				decor.set_cell(c + Vector2i(i, dy - 2), STONE_SOURCE, Vector2i(cols[i], 6 + dy))
+	else:
+		var variants: Array = DECOR[ch]
+		decor.set_cell(c, STONE_SOURCE, variants[posmod(c.x * 7 + c.y * 3, variants.size())])
+
+
+func _brick(c: Vector2i) -> Vector2i:
+	# Columns 7 to 10 tile without the see-through corners of the atlas' wall pieces.
+	return Vector2i(7 + posmod(c.x, 4), 8 + posmod(c.y, 6))
 
 
 func _terrain_of(c: Vector2i) -> int:

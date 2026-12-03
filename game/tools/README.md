@@ -28,7 +28,7 @@ Setup (anywhere in the file):
 |---|---|
 | `level res://...tscn` | Level to load. |
 | `portal Name` | Portal to enter at (default `StartPortal`). |
-| `spawn x,y` / `spawn Path/To/Node` | Move the player there once the level is running (a `Checkpoint` also becomes the respawn point). |
+| `spawn x,y` / `spawn Path/To/Node` | Move the player there once the level is running (a `Checkpoint` also becomes the respawn point). Only once per route: use `teleport` later on. |
 | `skills double_jump wall_jump climb dash` / `skills all` | Skills to have. |
 | `state WorldState.HometownState.WellIsOpen true` | Set a `BooleanState` in the game state before the level loads. |
 | `allow_death` | Don't fail when the player dies. |
@@ -54,7 +54,8 @@ Conditions: `x<N x>N y<=N vx>N vy<N`, `floor`, `wall`, `enabled`, `alive`, `stat
 `skill=dash`, `scene=res://...tscn`, `music=VillageAttack` (the track the music manager plays),
 `flag=WorldState.HometownState.WellIsOpen` (a game state
 `BooleanState` is true), `said=Some_words` (a dialogue line shown during a `dialogue` command
-contained the words; underscores are spaces; `verbose=1` prints every line). Prefix any
+contained the words; underscores are spaces; `verbose=1` prints every line; a collected emerald
+says `said=shiny`, its node isn't freed). Prefix any
 condition with `!` to negate it (`!visible=VillageSmoke`).
 
 `.dialogue` files are compiled when Godot imports them, not when a scene runs: after editing one,
@@ -99,7 +100,11 @@ Ops (tile coordinates, inclusive): `dump`, `stone` (non-climbable carved stone b
 after `stone` and `erase`.
 
 `map:x0,y0:res://file.txt` paints an ASCII map with its top-left tile at `x0,y0`: `#` ground,
-`b` bridge, `S` stone, `^ v < >` spikes (pointing up, down, left, right) on the level's `Spikes`
-layer, `.` leaves the cell alone. `save_all` saves the layer and the `Spikes` layer. Saving needs
+`b` bridge, `S` stone, `M` masonry (dark bricks, solid, not climbable), `^ v < >` spikes (pointing
+up, down, left, right) on the level's `Spikes` layer, and decorations on its `Decor` layer: `,` grass,
+`*` flower, `o` rock, `m` mushroom, `t` stump, `~` hanging vine, and trees `T` `Y` (tall), `D`
+(dead), `P` (pine, 2 wide), drawn 3 cells up from the letter. `B` brick wall and `G` plank gate go
+on the `Backdrop` layer. `.` leaves the cell alone. `save_all` saves the layer and the `Spikes`,
+`Decor` and `Backdrop` layers. Saving needs
 an existing `tile_map_data = PackedByteArray(...)` line in the scene; for a new layer write
 `PackedByteArray("AAA=")` first. Example: `world/world_01/left/broken_bridge/broken_bridge_map.txt`.
