@@ -160,6 +160,12 @@ public partial class PlaytestBot : Node
 
     private void SetBooleanState(string path, bool value)
     {
+        var b = GetBooleanState(path);
+        if (b != null) b.SetValue(value);
+    }
+
+    private BooleanState GetBooleanState(string path)
+    {
         object o = _gsm.GameState;
         foreach (var part in path.Split('.'))
         {
@@ -168,12 +174,13 @@ public partial class PlaytestBot : Node
             if (o == null)
             {
                 Fail("unknown state " + path);
-                return;
+                return null;
             }
         }
 
-        if (o is BooleanState b) b.SetValue(value);
-        else Fail(path + " is not a BooleanState");
+        if (o is BooleanState b) return b;
+        Fail(path + " is not a BooleanState");
+        return null;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -427,6 +434,7 @@ public partial class PlaytestBot : Node
         if (balloon != null && balloon.Visible)
         {
             _dialogueIdleFrames = 0;
+            RecordLine(balloon);
             if (_commandFrame % 6 == 0)
             {
                 var click = new InputEventMouseButton { ButtonIndex = MouseButton.Left, Pressed = true };
@@ -446,6 +454,24 @@ public partial class PlaytestBot : Node
 
         // Done when no dialogue showed for 1.5 s and the player can move again.
         return _dialogueIdleFrames > 90 && Player.Enabled;
+    }
+
+    private readonly List<string> _said = new();
+
+    /// <summary>Remembers each dialogue line shown ("Character: text"), for said= checks.</summary>
+    private void RecordLine(Control balloon)
+    {
+        var character = balloon.GetNodeOrNull<RichTextLabel>("%CharacterLabel")?.GetParsedText() ?? "";
+        var text = balloon.GetNodeOrNull<RichTextLabel>("%DialogueLabel")?.GetParsedText() ?? "";
+        if (text.Length == 0) return;
+        var line = $"{character}: {text}";
+        // While text is typing, the same line grows; keep only the longest version.
+        if (_said.Count > 0 && line.StartsWith(_said[^1], StringComparison.Ordinal)) _said[^1] = line;
+        else if (_said.Count == 0 || !_said[^1].StartsWith(line, StringComparison.Ordinal))
+        {
+            _said.Add(line);
+            if (Verbose) Log($"  says {line}");
+        }
     }
 
     private static Control FindBalloon(Node n)
@@ -496,6 +522,19 @@ public partial class PlaytestBot : Node
         {
             var cp = _gm.CurrentCheckpoint;
             return cp != null && GetTree().CurrentScene.GetPathTo(cp).ToString() == cond[11..].TrimStart('.', '/');
+        }
+
+        if (cond.StartsWith("said="))
+        {
+            // said=Some_words: a dialogue line containing the words (underscores are spaces) was shown.
+            var words = cond[5..].Replace('_', ' ');
+            return _said.Any(l => l.Contains(words, StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (cond.StartsWith("flag="))
+        {
+            // flag=WorldState.HometownState.WellIsOpen: a BooleanState in the game state is true.
+            return GetBooleanState(cond[5..])?.Value == true;
         }
 
         if (cond.StartsWith("gone="))

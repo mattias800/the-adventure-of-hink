@@ -51,7 +51,12 @@ Commands (run in order):
 
 Conditions: `x<N x>N y<=N vx>N vy<N`, `floor`, `wall`, `enabled`, `alive`, `state=GrabbingWall`,
 `near=x,y,r`, `checkpoint=./Rooms/Room/Checkpoint`, `gone=Path/To/Node` (collected or freed),
-`skill=dash`, `scene=res://...tscn`.
+`skill=dash`, `scene=res://...tscn`, `flag=WorldState.HometownState.WellIsOpen` (a game state
+`BooleanState` is true), `said=Some_words` (a dialogue line shown during a `dialogue` command
+contained the words; underscores are spaces; `verbose=1` prints every line).
+
+`.dialogue` files are compiled when Godot imports them, not when a scene runs: after editing one,
+run `Godot --headless --import --path .` before playtesting, or the old text is used.
 
 The search starts each attempt by teleporting the player back and setting it idle, so it can't
 test things that depend on other moving objects' timing. A `reach` finds *one* single maneuver
