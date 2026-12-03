@@ -192,8 +192,11 @@ public partial class PlaytestBot : Node
 
         if (!_started)
         {
-            // Wait for the GameManager to place and enable the player.
-            if (Player.Enabled && GetTree().CurrentScene != null && GetTree().CurrentScene.SceneFilePath == _level)
+            // Wait for the GameManager to place and enable the player, or for a cutscene the level
+            // starts on entry (the route then begins with a dialogue command).
+            var inScene = GetTree().CurrentScene != null && GetTree().CurrentScene.SceneFilePath == _level;
+            var balloon = FindBalloon(GetTree().Root);
+            if (inScene && (Player.Enabled || (balloon != null && balloon.Visible)))
             {
                 _started = true;
                 Spawn();

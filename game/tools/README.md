@@ -63,6 +63,15 @@ run `Godot --headless --import --path .` before playtesting, or the old text is 
 The search starts each attempt by teleporting the player back and setting it idle, so it can't
 test things that depend on other moving objects' timing. A `reach` finds *one* single maneuver
 (one ground jump plus double jump, grab or dash): chain several `reach` lines for longer paths.
+When the double jump or dash comes back mid-air (a bat, a jump pad, or a coyote jump after
+walking off a ledge), the maneuver's timeline restarts like a fresh ground jump. So `unreachable`
+also covers chains of bats and coyote jumps. Finding a chain that works is better done
+with scripted `hold` lines, as `broken_bridge_crossing.route` does. With `verbose=1` the search
+prints every try with where it ended and its highest point. When a search fails, the player is
+put back where it started.
+
+If the level starts a cutscene on entry, the route starts once the dialogue shows: begin it with
+`dialogue`.
 
 ## Level renderer (`tools/render_level/`)
 

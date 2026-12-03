@@ -42,6 +42,9 @@ public class ReachSearch
     private int _planIndex = -1;
     private int _f;
     private int _airStart = -1;
+    private int _lastJumpsLeft;
+    private float _minY;
+    private int _lastDashesLeft;
     private bool _jumped;
     private int _onTargetFrames;
     private int _deathsBefore;
@@ -61,6 +64,11 @@ public class ReachSearch
         if (allowDash)
         {
             foreach (var at in new[] { 1, 6, 12, 18 })
+            foreach (var dir in new[] { "h", "uh", "u" })
+                dashes.Add((at, dir));
+
+            // Late dashes, after a late double jump: the longest jumps.
+            foreach (var at in new[] { 30, 40, 50 })
             foreach (var dir in new[] { "h", "uh", "u" })
                 dashes.Add((at, dir));
         }
@@ -115,7 +123,7 @@ public class ReachSearch
                 _bot.HoldInput("none");
                 // Skip the death teleport animation.
                 foreach (var t in player.GetTree().GetProcessedTweens()) t.CustomStep(10);
-                if (player.Enabled && _phaseFrames > 10) return Reset();
+                if (player.Enabled && _phaseFrames > 10) return _planIndex >= _plans.Count ? GiveUp() : Reset();
                 return Result.Running;
 
             case Phase.Reset:
@@ -142,9 +150,25 @@ public class ReachSearch
 
     private Result NextPlan()
     {
+        if (_planIndex >= 0 && _planIndex < _plans.Count)
+            _bot.Trace($"  try {Describe()}: ended at {_bot.PlayerNode.GlobalPosition} after {_f}f, top y {_minY:0.#}");
         _planIndex++;
-        if (_planIndex >= _plans.Count) return Result.NotFound;
+        if (_planIndex >= _plans.Count) return GiveUp();
         return Reset();
+    }
+
+    /// <summary>
+    /// Out of plans: leave the player where the search started, not wherever the last try ended
+    /// (maybe dead, or respawned at a checkpoint), so the route continues from the same spot.
+    /// </summary>
+    private Result GiveUp()
+    {
+        var player = _bot.PlayerNode;
+        foreach (var t in player.GetTree().GetProcessedTweens()) t.CustomStep(10);
+        player.GlobalPosition = Start;
+        player.Velocity = Vector2.Zero;
+        player.PlatformController.Enable();
+        return Result.NotFound;
     }
 
     private Result Reset()
@@ -171,6 +195,7 @@ public class ReachSearch
             return NextPlanAfterDeath();
         }
 
+        _minY = _f == 0 ? pos.Y : Mathf.Min(_minY, pos.Y);
         var onFloor = player.IsOnFloor();
         if (onFloor && Mathf.Abs(pos.X - _target.X) <= _radius && Mathf.Abs(pos.Y - _target.Y) <= _radius)
         {
@@ -192,6 +217,21 @@ public class ReachSearch
         {
             return NextPlan();
         }
+
+        // A bat bounce, a jump pad or a coyote jump (walking off a ledge, then jumping) refills the
+        // double jump and dash in mid-air. Treat it like a fresh ground jump: run the plan's jump,
+        // double jump and dash again from here, so one plan can cross a chain of bats.
+        var controller = player.PlatformController;
+        if (_airStart >= 0 && !onFloor && _f > _airStart + 2 && _bot.CurrentState != "GrabbingWall" &&
+            (controller.JumpsLeft > _lastJumpsLeft || controller.DashesLeft > _lastDashesLeft))
+        {
+            _bot.Trace($"    refill at {_f}f, {pos}, state {_bot.CurrentState}: jumps {_lastJumpsLeft}->{controller.JumpsLeft}, dashes {_lastDashesLeft}->{controller.DashesLeft}");
+            _airStart = _f;
+            _jumped = true;
+        }
+
+        _lastJumpsLeft = controller.JumpsLeft;
+        _lastDashesLeft = controller.DashesLeft;
 
         var dx = _target.X - pos.X;
         var dir = Mathf.Abs(dx) > 1.0f ? (dx > 0 ? "right" : "left") : "";
@@ -229,9 +269,11 @@ public class ReachSearch
             if (p.Dj >= 0 && k >= djAt && k < djAt + 14) keys.Add("jump");
             if (k >= p.HDelay && dir != "") keys.Add(dir);
             if (p.Grab) keys.Add("grab");
-            if (p.DashAt >= 0 && k == p.DashAt)
+            // Press dash once and hold its direction for a few frames, as a player would. With the
+            // direction held for only the press frame, the bot's up-dashes came out sideways.
+            if (p.DashAt >= 0 && k >= p.DashAt && k < p.DashAt + 3)
             {
-                keys.Add("dash");
+                if (k == p.DashAt) keys.Add("dash");
                 if (p.DashDir.Contains('u')) keys.Add("up");
                 if (!p.DashDir.Contains('h')) keys.Remove(dir);
             }
@@ -252,8 +294,7 @@ public class ReachSearch
     private Result NextPlanAfterDeath()
     {
         _planIndex++;
-        if (_planIndex >= _plans.Count) return Result.NotFound;
-        // Reset happens once the death teleport is done (Phase.DeathWait).
+        // Reset (or give up, when out of plans) once the death teleport is done (Phase.DeathWait).
         return Result.Running;
     }
 }
