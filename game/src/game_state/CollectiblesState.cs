@@ -10,7 +10,9 @@ public enum CollectibleInstance
     EmeraldHometownFieldsRight,
     EmeraldHometownUndergroundLeft,
     EmeraldHometownUndergroundBottomRight,
-    EmeraldHometownUndergroundBeforeExit
+    EmeraldHometownUndergroundBeforeExit,
+    EmeraldBrokenBridgeRiver,
+    EmeraldBrokenBridgeCliff
 }
 
 public class CollectiblesState
@@ -24,6 +26,8 @@ public class CollectiblesState
     public BooleanState EmeraldHometownUndergroundLeft = new();
     public BooleanState EmeraldHometownUndergroundBottomRight = new();
     public BooleanState EmeraldHometownUndergroundBeforeExit = new();
+    public BooleanState EmeraldBrokenBridgeRiver = new();
+    public BooleanState EmeraldBrokenBridgeCliff = new();
 
     public bool HasBeenCollected(CollectibleInstance collectibleInstance)
     {
@@ -47,6 +51,10 @@ public class CollectiblesState
                 return EmeraldHometownUndergroundBottomRight.Value;
             case CollectibleInstance.EmeraldHometownUndergroundBeforeExit:
                 return EmeraldHometownUndergroundBeforeExit.Value;
+            case CollectibleInstance.EmeraldBrokenBridgeRiver:
+                return EmeraldBrokenBridgeRiver.Value;
+            case CollectibleInstance.EmeraldBrokenBridgeCliff:
+                return EmeraldBrokenBridgeCliff.Value;
         }
 
         return false;
@@ -82,6 +90,12 @@ public class CollectiblesState
                 return;
             case CollectibleInstance.EmeraldHometownUndergroundBeforeExit:
                 EmeraldHometownUndergroundBeforeExit.SetValue(collected);
+                return;
+            case CollectibleInstance.EmeraldBrokenBridgeRiver:
+                EmeraldBrokenBridgeRiver.SetValue(collected);
+                return;
+            case CollectibleInstance.EmeraldBrokenBridgeCliff:
+                EmeraldBrokenBridgeCliff.SetValue(collected);
                 return;
         }
     }
