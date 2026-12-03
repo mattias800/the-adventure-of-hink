@@ -1,5 +1,5 @@
 using Godot;
-using System;
+using System.Threading.Tasks;
 using Theadventureofhink.autoloads;
 using Theadventureofhink.game_state;
 
@@ -10,21 +10,70 @@ public partial class Overworld01 : Node2D
     private MusicManager _musicManager;
     private GameStateManager _gameStateManager;
     private CutsceneManager _cutsceneManager;
+    private CameraManager _cameraManager;
+    private GameManager _gameManager;
+    private Node2D _villageSmoke;
+    private Node2D _villageView;
+
+    private bool VillageIsUnderAttack => _gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value;
 
     public override void _Ready()
     {
         _musicManager = GetNode<MusicManager>(Singletons.MusicManager);
         _cutsceneManager = GetNode<CutsceneManager>(Singletons.CutsceneManager);
         _gameStateManager = GetNode<GameStateManager>(Singletons.GameStateManager);
+        _cameraManager = GetNode<CameraManager>(Singletons.CameraManager);
+        _gameManager = GetNode<GameManager>(Singletons.GameManager);
+        _villageSmoke = GetNode<Node2D>("VillageSmoke");
+        _villageView = GetNode<Node2D>("VillageView");
+
+        // Once the village has been attacked, smoke rises from it.
+        _villageSmoke.Visible = VillageIsUnderAttack;
 
         _musicManager.PlayTrack(Tracks.Track.WhisperingShadows);
     }
 
     public async void OnPlayerEnterScene()
     {
-        if (GameStateManager.Once(_gameStateManager.GameState.WorldState.Overworld01State.HasEverVisited))
+        var state = _gameStateManager.GameState.WorldState.Overworld01State;
+
+        if (VillageIsUnderAttack && GameStateManager.Once(state.HasSeenVillageSmoke))
+        {
+            state.HasEverVisited.SetValue(true);
+            await PlayVillageSmokeCutscene();
+        }
+        else if (GameStateManager.Once(state.HasEverVisited))
         {
             await _cutsceneManager.PlayFullDialogue(resource, "first_entry", 1.0f);
         }
     }
+
+    /// <summary>
+    /// The first time on the world map after escaping through the windmill: Hink looks back at the
+    /// burning village and decides where to go for help.
+    /// </summary>
+    private async Task PlayVillageSmokeCutscene()
+    {
+        _cutsceneManager.StartDialogue();
+        await Wait(1.0);
+        await Hink("Phew... I made it out.");
+        await Hink("So the tunnel comes out under the old windmill.");
+
+        _cameraManager.SetCameraTarget(_villageView);
+        await Wait(1.5);
+        await Hink("...");
+        await Hink("The village... it's burning.");
+        await Hink("Grandpa, everyone... I hope they're hiding somewhere safe.");
+
+        _cameraManager.SetCameraTarget(_gameManager.Player);
+        await Wait(1.0);
+        await Hink("I can't fight them on my own.");
+        await Hink("The old fort, south across the river! There are soldiers there.");
+        await Hink("They have to help us!");
+        _cutsceneManager.EndDialogue();
+    }
+
+    private Task Hink(string say) => _cutsceneManager.PlayDialogueCharacterLine("Hink", say);
+
+    private async Task Wait(double seconds) => await ToSignal(GetTree().CreateTimer(seconds), Timer.SignalName.Timeout);
 }

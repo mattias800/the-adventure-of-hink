@@ -1,0 +1,6 @@
+# Issue #7: before the attack there is no smoke over the village.
+level res://world/overworld_01/overworld_01.tscn
+state WorldState.Overworld01State.HasEverVisited true
+wait 60
+expect alive
+expect !visible=VillageSmoke

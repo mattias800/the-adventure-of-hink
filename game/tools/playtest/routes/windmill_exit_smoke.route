@@ -1,0 +1,24 @@
+# Issue #7: after the escape, leaving the windmill shows smoke over the village on the world map,
+# and Hink reacts to it once. The windmill and the world map's windmill portal lead to each other.
+level res://world/world_01/left/western_windmill/western_windmill_indoors.tscn
+skills double_jump wall_jump climb dash
+state WorldState.HometownState.WellIsOpen true
+state WorldState.Overworld01State.HasEverVisited true
+spawn ExteriorPortal
+waituntil floor max 60
+wait 10
+hold interact 2
+waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
+expect visible=VillageSmoke
+dialogue
+expect said=The_village..._it's_burning said=The_old_fort flag=WorldState.Overworld01State.HasSeenVillageSmoke
+waituntil enabled max 120
+# Back into the windmill through its portal on the map, and out again: no second cutscene.
+hold right 20
+hold interact 2
+waituntil scene=res://world/world_01/left/western_windmill/western_windmill_indoors.tscn max 300
+waituntil enabled max 120
+hold interact 2
+waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
+waituntil enabled max 120
+expect visible=VillageSmoke
