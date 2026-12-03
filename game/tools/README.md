@@ -51,7 +51,8 @@ Commands (run in order):
 
 Conditions: `x<N x>N y<=N vx>N vy<N`, `floor`, `wall`, `enabled`, `alive`, `state=GrabbingWall`,
 `near=x,y,r`, `checkpoint=./Rooms/Room/Checkpoint`, `gone=Path/To/Node` (collected or freed),
-`skill=dash`, `scene=res://...tscn`, `flag=WorldState.HometownState.WellIsOpen` (a game state
+`skill=dash`, `scene=res://...tscn`, `music=VillageAttack` (the track the music manager plays),
+`flag=WorldState.HometownState.WellIsOpen` (a game state
 `BooleanState` is true), `said=Some_words` (a dialogue line shown during a `dialogue` command
 contained the words; underscores are spaces; `verbose=1` prints every line).
 

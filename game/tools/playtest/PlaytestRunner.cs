@@ -531,6 +531,13 @@ public partial class PlaytestBot : Node
             return _said.Any(l => l.Contains(words, StringComparison.OrdinalIgnoreCase));
         }
 
+        if (cond.StartsWith("music="))
+        {
+            // music=VillageAttack: the music manager plays (or is about to play) this track.
+            var current = GetNode<MusicManager>(Singletons.MusicManager).CurrentTrack;
+            return (current?.ToString() ?? "none") == cond[6..];
+        }
+
         if (cond.StartsWith("flag="))
         {
             // flag=WorldState.HometownState.WellIsOpen: a BooleanState in the game state is true.

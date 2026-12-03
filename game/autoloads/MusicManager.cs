@@ -10,6 +10,9 @@ public partial class MusicManager : Node
 
     private Tracks.Track? _currentlyPlayingTrack;
     private Tracks.Track? _queuedTrack;
+
+    /// <summary>The track playing or about to start (queued this frame); null when stopped.</summary>
+    public Tracks.Track? CurrentTrack => _queuedTrack ?? (IsPlaying ? _currentlyPlayingTrack : null);
     
     public override void _Ready()
     {
