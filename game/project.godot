@@ -66,9 +66,9 @@ layout/default_style="res://dialog/dialog_style.tres"
 
 [dialogue_manager]
 
-general/states=["GameState", "DialogueState"]
-general/uses_dotnet=true
-general/balloon_path="res://src/features/dialogue/Balloon.tscn"
+runtime/balloon_path="res://src/features/dialogue/Balloon.tscn"
+runtime/state_autoload_shortcuts=PackedStringArray("DialogueState")
+runtime/advanced/uses_dotnet=true
 
 [display]
 

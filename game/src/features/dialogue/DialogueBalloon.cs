@@ -11,8 +11,8 @@ namespace DialogueManagerRuntime
 
     Control balloon;
     RichTextLabel characterLabel;
-    RichTextLabel dialogueLabel;
-    VBoxContainer responsesMenu;
+    DialogueLabel dialogueLabel;
+    DialogueResponsesMenu responsesMenu;
 
     Resource resource;
     Array<Variant> temporaryGameStates = new Array<Variant>();
@@ -45,21 +45,21 @@ namespace DialogueManagerRuntime
     {
       balloon = GetNode<Control>("%Balloon");
       characterLabel = GetNode<RichTextLabel>("%CharacterLabel");
-      dialogueLabel = GetNode<RichTextLabel>("%DialogueLabel");
-      responsesMenu = GetNode<VBoxContainer>("%ResponsesMenu");
+      dialogueLabel = GetNode<DialogueLabel>("%DialogueLabel");
+      responsesMenu = GetNode<DialogueResponsesMenu>("%ResponsesMenu");
 
       balloon.Hide();
 
       balloon.GuiInput += (@event) =>
       {
-        if ((bool)dialogueLabel.Get("is_typing"))
+        if (dialogueLabel.IsTyping)
         {
           bool mouseWasClicked = @event is InputEventMouseButton && (@event as InputEventMouseButton).ButtonIndex == MouseButton.Left && @event.IsPressed();
           bool skipButtonWasPressed = @event.IsActionPressed(SkipAction);
           if (mouseWasClicked || skipButtonWasPressed)
           {
             GetViewport().SetInputAsHandled();
-            dialogueLabel.Call("skip_typing");
+            dialogueLabel.SkipTyping();
             return;
           }
         }
@@ -79,14 +79,14 @@ namespace DialogueManagerRuntime
         }
       };
 
-      if (string.IsNullOrEmpty((string)responsesMenu.Get("next_action")))
+      if (string.IsNullOrEmpty(responsesMenu.NextAction))
       {
-        responsesMenu.Set("next_action", NextAction);
+        responsesMenu.NextAction = NextAction;
       }
-      responsesMenu.Connect("response_selected", Callable.From((DialogueResponse response) =>
+      responsesMenu.ResponseSelected += (response) =>
       {
         Next(response.NextId);
-      }));
+      };
 
       DialogueManager.Mutated += OnMutated;
     }
@@ -114,7 +114,7 @@ namespace DialogueManagerRuntime
         DialogueLine = await DialogueManager.GetNextDialogueLine(resource, DialogueLine.Id, temporaryGameStates);
         if (visibleRatio < 1.0f)
         {
-          dialogueLabel.Call("skip_typing");
+          dialogueLabel.SkipTyping();
         }
       }
     }
@@ -152,11 +152,11 @@ namespace DialogueManagerRuntime
 
       // Set up the dialogue
       dialogueLabel.Hide();
-      dialogueLabel.Set("dialogue_line", dialogueLine);
+      dialogueLabel.DialogueLine = dialogueLine;
 
       // Set up the responses
       responsesMenu.Hide();
-      responsesMenu.Set("responses", dialogueLine.Responses);
+      responsesMenu.Responses = dialogueLine.Responses;
 
       // Type out the text
       balloon.Show();
@@ -164,8 +164,8 @@ namespace DialogueManagerRuntime
       dialogueLabel.Show();
       if (!string.IsNullOrEmpty(dialogueLine.Text))
       {
-        dialogueLabel.Call("type_out");
-        await ToSignal(dialogueLabel, "finished_typing");
+        dialogueLabel.TypeOut();
+        await ToSignal(dialogueLabel, DialogueLabel.SignalName.FinishedTyping);
       }
 
       // Wait for input
@@ -173,6 +173,7 @@ namespace DialogueManagerRuntime
       {
         balloon.FocusMode = Control.FocusModeEnum.None;
         responsesMenu.Show();
+        responsesMenu.FocusFirstItem();
       }
       else if (!string.IsNullOrEmpty(dialogueLine.Time))
       {
@@ -199,8 +200,11 @@ namespace DialogueManagerRuntime
     #region signals
 
 
-    private void OnMutated(Dictionary _mutation)
+    private void OnMutated(Dictionary mutation)
     {
+      // Inline mutations run mid-line, so the balloon should stay visible.
+      if ((bool)mutation["is_inline"]) return;
+
       isWaitingForInput = false;
       willHideBalloon = true;
       GetTree().CreateTimer(0.1f).Timeout += () =>
