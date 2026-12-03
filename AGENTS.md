@@ -22,7 +22,9 @@ anything here that turns out to be wrong. Keep entries short and factual.
 
 ## Verifying changes without a window
 
-- Full import: `Godot --headless --import --path game`.
+- Full import: `Godot --headless --import --path game`. This does **not** report scenes that
+  fail to parse. To catch those, load every `.tscn` with `ResourceLoader.load` in a throwaway
+  scene and list the ones that return null (all 106 loaded as of the Godot 4.8 upgrade).
 - Run a scene: `Godot --headless --quit-after 100000 --path game res://some/scene.tscn`.
   Leak warnings ("ObjectDB instances leaked", "RID ... leaked", "resources still in use")
   at exit are noise.
@@ -91,6 +93,9 @@ anything here that turns out to be wrong. Keep entries short and factual.
   `set_cells_terrain_connect` so edges autotile, and write the base64 of the layer's
   `tile_map_data` back into that single line of the `.tscn`. This keeps the diff small.
 - Rooms are `Area2D`s under `Rooms` and drive the camera. Each room usually has a `Checkpoint`.
+- Bouncing on a jumpy bat (`entities/jumpy-bat`) counts as a ground jump: full jump and the
+  double jump refilled. The eastern forest's chest pocket is reached by a staircase of bats,
+  not by climbing. Wall climb comes only from that chest (owner's decision).
 
 ## Portals and checkpoints
 
