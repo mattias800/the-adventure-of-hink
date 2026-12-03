@@ -86,7 +86,10 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - Game state classes are plain C# (JSON-serialized), not `GodotObject`s, so GDScript can't
   read them. Dialogue reaches them through `DialogueStateHelper` (C#) and
   `dialogue_state.gd`.
-- Stages are listed in `game/world/Stages.cs` (the `Stage` enum and map labels).
+- Stages are listed in `game/world/Stages.cs` (the `Stage` enum and map labels). Stages are
+  stored as numbers (`NextStage = 10` in scenes, the last stage in saves): add new ones at the end.
+- A level whose root script has `OnPlayerEnterScene()` gets it called after the player is placed;
+  use it for a cutscene on entry (`BrokenBridge.cs`, `Overworld01.cs`).
 - Scenes must have a root in group `platformers` (side-view levels) or `overworlds` (world map).
 
 ## Dialogue (Dialogue Manager 4.x)
@@ -126,6 +129,11 @@ anything here that turns out to be wrong. Keep entries short and factual.
   jump speed 150 gives about 19 px per jump, so jump plus double jump reaches about 37 px.
   Climbing is 40 px/s with a 2 s grab limit, so a single climb covers at most about 80 px.
   A wall that should require wall climb needs to be clearly over 37 px and well under 80 px.
+- Horizontal reach (measured by the bot): jump + double jump carries about 83 px from standing
+  and clears gaps up to about 100 px edge to edge; adding the dash, about 145 px. A gap that should
+  need the dash is at least 13 tiles wide, better 15. A step that needs an upward dash: about 7 tiles.
+- To build a new level from scratch, write an ASCII map and paint it with the tile tool's `map:` op
+  (see `game/tools/README.md`), as `broken_bridge` does. Design notes for new levels go in `game/design/`.
 - To change tiles from a script, instantiate the level without adding it to the tree, use
   `set_cells_terrain_connect` so edges autotile, and write the base64 of the layer's
   `tile_map_data` back into that single line of the `.tscn`. This keeps the diff small.

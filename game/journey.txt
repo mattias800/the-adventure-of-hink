@@ -4,5 +4,9 @@
 4. When exiting, see smoke or hears enemies, run to town.
 5. Goes to home house, talks to father.
 6. Attack starts, must escape through the well.
-7. Time to get the dash. Where?
+7. Time to get the dash. Where? In the underground, on the way out (comes out under the windmill).
+8. On the world map, sees the village burning. Goes for help at the old fort, south across the river.
+9. The bridge is burned: cross the gorge with the dash (level: broken bridge).
+10. The fort is silent and shut. Find another way in.
+(Design for 7 and on: design/act_2.md)
 
