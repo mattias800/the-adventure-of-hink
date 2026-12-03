@@ -11,7 +11,7 @@ public partial class Interactible : Area2D
     public bool IsActive = true;
 
     /// <summary>
-    /// When set, a bubble with the interact key and this text (e.g. "C: Push") is shown instead of
+    /// When set, a bubble with this text (e.g. "Push") is shown instead of
     /// the speech bubble, so the player knows what interacting does.
     /// </summary>
     [Export]
@@ -34,7 +34,7 @@ public partial class Interactible : Area2D
             var contextBubble = ContextBubbleScene.Instantiate<ContextBubble>();
             AddChild(contextBubble);
             contextBubble.Position = speechBubble.Position;
-            contextBubble.SetLabel($"{InputHints.KeyFor("interact")}: {PromptText}");
+            contextBubble.SetLabel(PromptText);
             speechBubble.Visible = false;
             _bubble = contextBubble;
         }

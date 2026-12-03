@@ -104,8 +104,8 @@ anything here that turns out to be wrong. Keep entries short and factual.
   Short lines can be built at runtime with `create_resource_from_text`.
 - The dialogue balloon shows at the bottom; set `DialogueBalloon.ShowAtTop` while a line would
   cover what it talks about (reset it after).
-- An `Interactible` with `PromptText` shows "C: <text>" (the real interact key, via
-  `InputHints.KeyFor`) instead of the speech bubble.
+- An `Interactible` with `PromptText` shows that text (e.g. "Push") in a bubble instead of the
+  speech bubble. The owner does not want the key shown ("C: ").
 
 ## Levels and tiles
 
