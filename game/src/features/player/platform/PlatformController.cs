@@ -190,17 +190,7 @@ public partial class PlatformController : Node2D
 
     public void TriggerDash()
     {
-        DashSound.Play();
-        DashDirection = Input.GetVector("move_left", "move_right", "move_up", "move_down");
-
-        if (DashDirection == Vector2.Zero)
-        {
-            DashDirection = new Vector2(CurrentPlayerDirection == PlayerDirection.Right ? 1 : -1, 0);
-        }
-
-        DashTimeLeft = DashTime;
-        DashesLeft--;
-        EmitSignal(SignalName.PlayerDashStarted, DashDirection);
+        // DashingState.Enter sets the direction, plays the sound and uses up the dash.
         ChangeState(new DashingState(this));
     }
 
