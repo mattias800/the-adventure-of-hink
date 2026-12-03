@@ -14,7 +14,15 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - The owner prefers the newest Godot build, betas and RCs included. When upgrading,
   target the latest pre-release and bump `Godot.NET.Sdk` in `game/The-adventure-of-hink.csproj`
   to match. Check GodotSharp's NuGet nuspec for the required .NET version.
-- The editor is installed at `/Applications/Godot_mono.app` (binary: `Contents/MacOS/Godot`).
+- The editor is installed at `/Applications/Godot_mono.app` (binary: `Contents/MacOS/Godot`) on the
+  owner's Mac. On their Windows PC it is in `~/Downloads/Godot_v4.8-rc1_mono_win64/` (use the
+  `_console.exe` to see output), and the .NET 10 SDK is a per-user install in
+  `%LOCALAPPDATA%\Microsoft\dotnet`: set `DOTNET_ROOT` to it and put it first on `PATH` for builds
+  and Godot runs.
+- On Windows, a Godot import rewrites many `.import` files with LF endings and git then lists them
+  as modified with no content change. `git add -u` (or `git status` after it) clears that.
+- In PowerShell, `--` is swallowed when passed straight to a script. Build an argument array
+  and splat it (`& $godot @args`) to pass `-- key=value` user args to Godot.
 - The Godot project is in `game/`, not the repo root.
 - Build C#: `cd game && dotnet build`. There are about 11 old warnings; 0 errors is the bar.
 - Addon: Dialogue Manager 4.2.0 (`game/addons/dialogue_manager`). See "Dialogue" below.
@@ -25,6 +33,15 @@ anything here that turns out to be wrong. Keep entries short and factual.
   from a level's `_Ready`. The owner suggests generating new music with Solmara.
 
 ## Verifying changes without a window
+
+- **Dev tools** in `game/tools/` (see `game/tools/README.md`): a playtest bot that plays levels
+  with scripted input and searches for maneuvers (`reach`) or proves a spot can't be reached
+  (`unreachable`), a level renderer (PNG with rooms, checkpoints and non-climbable tiles
+  marked) and a tile tool (ASCII dump, paint stone/terrain, writes back one line).
+  Run all playtests: `GODOT=... game/tools/playtest/run_routes.sh`. Add a route for every level
+  change, and an `unreachable` check for every skip you close.
+- Never use `Engine.TimeScale` to speed up simulations: Godot multiplies the physics delta by it,
+  so physics changes. Headless runs with `--fixed-fps 60` are already as fast as the machine allows.
 
 - Full import: `Godot --headless --import --path game`. This does **not** report scenes that
   fail to parse. To catch those, load every `.tscn` with `ResourceLoader.load` in a throwaway
@@ -89,6 +106,9 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - Like Celeste, walls are climbable by default: in `Platform01.tres` every solid tile of the
   `Ground` and `Grass` terrains is climbable; bridges (one-way), spikes and non-terrain tiles
   are not. Use a non-climbable tile on purpose when a wall should not be climbable.
+- **Carved stone blocks** (`Platform01.tres` source 0, atlas `(0,11)` and `(3,11)`) are the
+  non-climbable surface: they look clearly different from grassy ground, so players can tell.
+  The tile tool's `stone:` op paints them. Used in the western forest's left loop.
 - The owner welcomes level design changes ("not holy", aim: Celeste-like). Propose and make them.
 - When saving a resource from a running game (not the editor) with `ResourceSaver.save`, UIDs
   are dropped from the file header and `ext_resource` lines. Put them back before committing.
