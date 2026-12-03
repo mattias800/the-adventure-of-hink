@@ -1,0 +1,499 @@
+{
+  "id": "device_2",
+  "track": "track_1",
+  "type": "builtin.parametric-eq",
+  "schemaVersion": 3,
+  "bypassed": false,
+  "parameters": [
+    {
+      "id": "param_23",
+      "key": "band1On",
+      "value": 1.0
+    },
+    {
+      "id": "param_24",
+      "key": "band1Type",
+      "value": 5.0
+    },
+    {
+      "id": "param_25",
+      "key": "band1Freq",
+      "value": 2500.0
+    },
+    {
+      "id": "param_26",
+      "key": "band1Gain",
+      "value": 0.0
+    },
+    {
+      "id": "param_27",
+      "key": "band1Q",
+      "value": 0.71
+    },
+    {
+      "id": "param_28",
+      "key": "band2On",
+      "value": 1.0
+    },
+    {
+      "id": "param_29",
+      "key": "band2Type",
+      "value": 1.0
+    },
+    {
+      "id": "param_30",
+      "key": "band2Freq",
+      "value": 100.0
+    },
+    {
+      "id": "param_31",
+      "key": "band2Gain",
+      "value": 0.0
+    },
+    {
+      "id": "param_32",
+      "key": "band2Q",
+      "value": 0.71
+    },
+    {
+      "id": "param_33",
+      "key": "band3On",
+      "value": 0.0
+    },
+    {
+      "id": "param_34",
+      "key": "band3Type",
+      "value": 2.0
+    },
+    {
+      "id": "param_35",
+      "key": "band3Freq",
+      "value": 250.0
+    },
+    {
+      "id": "param_36",
+      "key": "band3Gain",
+      "value": 0.0
+    },
+    {
+      "id": "param_37",
+      "key": "band3Q",
+      "value": 0.71
+    },
+    {
+      "id": "param_38",
+      "key": "band4On",
+      "value": 1.0
+    },
+    {
+      "id": "param_39",
+      "key": "band4Type",
+      "value": 2.0
+    },
+    {
+      "id": "param_40",
+      "key": "band4Freq",
+      "value": 500.0
+    },
+    {
+      "id": "param_41",
+      "key": "band4Gain",
+      "value": 0.0
+    },
+    {
+      "id": "param_42",
+      "key": "band4Q",
+      "value": 0.71
+    },
+    {
+      "id": "param_43",
+      "key": "band5On",
+      "value": 1.0
+    },
+    {
+      "id": "param_44",
+      "key": "band5Type",
+      "value": 2.0
+    },
+    {
+      "id": "param_45",
+      "key": "band5Freq",
+      "value": 2000.0
+    },
+    {
+      "id": "param_46",
+      "key": "band5Gain",
+      "value": 0.0
+    },
+    {
+      "id": "param_47",
+      "key": "band5Q",
+      "value": 0.71
+    },
+    {
+      "id": "param_48",
+      "key": "band6On",
+      "value": 0.0
+    },
+    {
+      "id": "param_49",
+      "key": "band6Type",
+      "value": 2.0
+    },
+    {
+      "id": "param_50",
+      "key": "band6Freq",
+      "value": 5000.0
+    },
+    {
+      "id": "param_51",
+      "key": "band6Gain",
+      "value": 0.0
+    },
+    {
+      "id": "param_52",
+      "key": "band6Q",
+      "value": 0.71
+    },
+    {
+      "id": "param_53",
+      "key": "band7On",
+      "value": 1.0
+    },
+    {
+      "id": "param_54",
+      "key": "band7Type",
+      "value": 4.0
+    },
+    {
+      "id": "param_55",
+      "key": "band7Freq",
+      "value": 8000.0
+    },
+    {
+      "id": "param_56",
+      "key": "band7Gain",
+      "value": 0.0
+    },
+    {
+      "id": "param_57",
+      "key": "band7Q",
+      "value": 0.71
+    },
+    {
+      "id": "param_58",
+      "key": "band8On",
+      "value": 0.0
+    },
+    {
+      "id": "param_59",
+      "key": "band8Type",
+      "value": 5.0
+    },
+    {
+      "id": "param_60",
+      "key": "band8Freq",
+      "value": 18000.0
+    },
+    {
+      "id": "param_61",
+      "key": "band8Gain",
+      "value": 0.0
+    },
+    {
+      "id": "param_62",
+      "key": "band8Q",
+      "value": 0.71
+    },
+    {
+      "id": "param_63",
+      "key": "gainDb",
+      "value": 0.0
+    },
+    {
+      "id": "param_64",
+      "key": "band1Dynamic",
+      "value": 0.0
+    },
+    {
+      "id": "param_65",
+      "key": "band1Threshold",
+      "value": -24.0
+    },
+    {
+      "id": "param_66",
+      "key": "band1Range",
+      "value": -6.0
+    },
+    {
+      "id": "param_67",
+      "key": "band1Ratio",
+      "value": 4.0
+    },
+    {
+      "id": "param_68",
+      "key": "band1Attack",
+      "value": 10.0
+    },
+    {
+      "id": "param_69",
+      "key": "band1Release",
+      "value": 120.0
+    },
+    {
+      "id": "param_70",
+      "key": "band2Dynamic",
+      "value": 0.0
+    },
+    {
+      "id": "param_71",
+      "key": "band2Threshold",
+      "value": -24.0
+    },
+    {
+      "id": "param_72",
+      "key": "band2Range",
+      "value": -6.0
+    },
+    {
+      "id": "param_73",
+      "key": "band2Ratio",
+      "value": 4.0
+    },
+    {
+      "id": "param_74",
+      "key": "band2Attack",
+      "value": 10.0
+    },
+    {
+      "id": "param_75",
+      "key": "band2Release",
+      "value": 120.0
+    },
+    {
+      "id": "param_76",
+      "key": "band3Dynamic",
+      "value": 0.0
+    },
+    {
+      "id": "param_77",
+      "key": "band3Threshold",
+      "value": -24.0
+    },
+    {
+      "id": "param_78",
+      "key": "band3Range",
+      "value": -6.0
+    },
+    {
+      "id": "param_79",
+      "key": "band3Ratio",
+      "value": 4.0
+    },
+    {
+      "id": "param_80",
+      "key": "band3Attack",
+      "value": 10.0
+    },
+    {
+      "id": "param_81",
+      "key": "band3Release",
+      "value": 120.0
+    },
+    {
+      "id": "param_82",
+      "key": "band4Dynamic",
+      "value": 0.0
+    },
+    {
+      "id": "param_83",
+      "key": "band4Threshold",
+      "value": -24.0
+    },
+    {
+      "id": "param_84",
+      "key": "band4Range",
+      "value": -6.0
+    },
+    {
+      "id": "param_85",
+      "key": "band4Ratio",
+      "value": 4.0
+    },
+    {
+      "id": "param_86",
+      "key": "band4Attack",
+      "value": 10.0
+    },
+    {
+      "id": "param_87",
+      "key": "band4Release",
+      "value": 120.0
+    },
+    {
+      "id": "param_88",
+      "key": "band5Dynamic",
+      "value": 0.0
+    },
+    {
+      "id": "param_89",
+      "key": "band5Threshold",
+      "value": -24.0
+    },
+    {
+      "id": "param_90",
+      "key": "band5Range",
+      "value": -6.0
+    },
+    {
+      "id": "param_91",
+      "key": "band5Ratio",
+      "value": 4.0
+    },
+    {
+      "id": "param_92",
+      "key": "band5Attack",
+      "value": 10.0
+    },
+    {
+      "id": "param_93",
+      "key": "band5Release",
+      "value": 120.0
+    },
+    {
+      "id": "param_94",
+      "key": "band6Dynamic",
+      "value": 0.0
+    },
+    {
+      "id": "param_95",
+      "key": "band6Threshold",
+      "value": -24.0
+    },
+    {
+      "id": "param_96",
+      "key": "band6Range",
+      "value": -6.0
+    },
+    {
+      "id": "param_97",
+      "key": "band6Ratio",
+      "value": 4.0
+    },
+    {
+      "id": "param_98",
+      "key": "band6Attack",
+      "value": 10.0
+    },
+    {
+      "id": "param_99",
+      "key": "band6Release",
+      "value": 120.0
+    },
+    {
+      "id": "param_100",
+      "key": "band7Dynamic",
+      "value": 0.0
+    },
+    {
+      "id": "param_101",
+      "key": "band7Threshold",
+      "value": -24.0
+    },
+    {
+      "id": "param_102",
+      "key": "band7Range",
+      "value": -6.0
+    },
+    {
+      "id": "param_103",
+      "key": "band7Ratio",
+      "value": 4.0
+    },
+    {
+      "id": "param_104",
+      "key": "band7Attack",
+      "value": 10.0
+    },
+    {
+      "id": "param_105",
+      "key": "band7Release",
+      "value": 120.0
+    },
+    {
+      "id": "param_106",
+      "key": "band8Dynamic",
+      "value": 0.0
+    },
+    {
+      "id": "param_107",
+      "key": "band8Threshold",
+      "value": -24.0
+    },
+    {
+      "id": "param_108",
+      "key": "band8Range",
+      "value": -6.0
+    },
+    {
+      "id": "param_109",
+      "key": "band8Ratio",
+      "value": 4.0
+    },
+    {
+      "id": "param_110",
+      "key": "band8Attack",
+      "value": 10.0
+    },
+    {
+      "id": "param_111",
+      "key": "band8Release",
+      "value": 120.0
+    },
+    {
+      "id": "param_112",
+      "key": "band1Channel",
+      "value": 0.0
+    },
+    {
+      "id": "param_113",
+      "key": "band2Channel",
+      "value": 0.0
+    },
+    {
+      "id": "param_114",
+      "key": "band3Channel",
+      "value": 0.0
+    },
+    {
+      "id": "param_115",
+      "key": "band4Channel",
+      "value": 0.0
+    },
+    {
+      "id": "param_116",
+      "key": "band5Channel",
+      "value": 0.0
+    },
+    {
+      "id": "param_117",
+      "key": "band6Channel",
+      "value": 0.0
+    },
+    {
+      "id": "param_118",
+      "key": "band7Channel",
+      "value": 0.0
+    },
+    {
+      "id": "param_119",
+      "key": "band8Channel",
+      "value": 0.0
+    },
+    {
+      "id": "param_120",
+      "key": "phase",
+      "value": 0.0
+    }
+  ]
+}

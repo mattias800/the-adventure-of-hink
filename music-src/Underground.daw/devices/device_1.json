@@ -1,0 +1,119 @@
+{
+  "id": "device_1",
+  "track": "track_1",
+  "type": "builtin.string-ensemble",
+  "schemaVersion": 1,
+  "bypassed": false,
+  "parameters": [
+    {
+      "id": "param_1",
+      "key": "contrabass",
+      "value": 1.0
+    },
+    {
+      "id": "param_2",
+      "key": "cello",
+      "value": 1.0
+    },
+    {
+      "id": "param_3",
+      "key": "bassSustain",
+      "value": 8.0
+    },
+    {
+      "id": "param_4",
+      "key": "bassVolume",
+      "value": 5.0
+    },
+    {
+      "id": "param_5",
+      "key": "viola",
+      "value": 1.0
+    },
+    {
+      "id": "param_6",
+      "key": "violin",
+      "value": 0.0
+    },
+    {
+      "id": "param_7",
+      "key": "trumpet",
+      "value": 0.0
+    },
+    {
+      "id": "param_8",
+      "key": "horn",
+      "value": 0.0
+    },
+    {
+      "id": "param_9",
+      "key": "choir",
+      "value": 1.0
+    },
+    {
+      "id": "param_10",
+      "key": "upperSustain",
+      "value": 8.0
+    },
+    {
+      "id": "param_11",
+      "key": "upperVolume",
+      "value": 7.0
+    },
+    {
+      "id": "param_12",
+      "key": "crescendo",
+      "value": 8.0
+    },
+    {
+      "id": "param_13",
+      "key": "ensemble",
+      "value": 1.0
+    },
+    {
+      "id": "param_14",
+      "key": "stereo",
+      "value": 1.0
+    },
+    {
+      "id": "param_15",
+      "key": "lfoRate",
+      "value": 6.0
+    },
+    {
+      "id": "param_16",
+      "key": "lfoWave",
+      "value": 4.0
+    },
+    {
+      "id": "param_17",
+      "key": "lfoDelay",
+      "value": 0.0
+    },
+    {
+      "id": "param_18",
+      "key": "lfoFade",
+      "value": 0.0
+    },
+    {
+      "id": "param_19",
+      "key": "vibrato",
+      "value": 0.0
+    },
+    {
+      "id": "param_20",
+      "key": "tremolo",
+      "value": 0.0
+    },
+    {
+      "id": "param_21",
+      "key": "volume",
+      "value": 5.0
+    },
+    {
+      "id": "param_22",
+      "key": "tune",
+      "value": 0.0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "track_2",
+  "name": "Strings",
+  "color": 4289500159,
+  "kind": "midi",
+  "muted": false,
+  "solo": false,
+  "volumeDb": -2.0,
+  "sends": [
+    {
+      "id": "send_2",
+      "return": "track_5",
+      "levelDb": -8.0,
+      "preFader": false
+    }
+  ],
+  "part": "strings"
+}

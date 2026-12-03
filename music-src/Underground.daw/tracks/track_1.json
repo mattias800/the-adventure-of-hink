@@ -1,0 +1,18 @@
+{
+  "id": "track_1",
+  "name": "Drone",
+  "color": 4294939564,
+  "kind": "midi",
+  "muted": false,
+  "solo": false,
+  "volumeDb": -4.0,
+  "sends": [
+    {
+      "id": "send_1",
+      "return": "track_4",
+      "levelDb": -6.0,
+      "preFader": false
+    }
+  ],
+  "part": "pad"
+}

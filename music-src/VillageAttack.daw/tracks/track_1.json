@@ -1,0 +1,18 @@
+{
+  "id": "track_1",
+  "name": "Ostinato",
+  "color": 4294939564,
+  "kind": "midi",
+  "muted": false,
+  "solo": false,
+  "volumeDb": 1.0,
+  "sends": [
+    {
+      "id": "send_1",
+      "return": "track_5",
+      "levelDb": -14.0,
+      "preFader": false
+    }
+  ],
+  "part": "bass"
+}

@@ -1,0 +1,79 @@
+{
+  "id": "device_3",
+  "track": "track_2",
+  "type": "builtin.tine-electric-piano",
+  "schemaVersion": 1,
+  "bypassed": false,
+  "parameters": [
+    {
+      "id": "param_121",
+      "key": "model",
+      "value": 1.0
+    },
+    {
+      "id": "param_122",
+      "key": "pickupPosition",
+      "value": 6.0
+    },
+    {
+      "id": "param_123",
+      "key": "bark",
+      "value": 6.2
+    },
+    {
+      "id": "param_124",
+      "key": "hammer",
+      "value": 4.5
+    },
+    {
+      "id": "param_125",
+      "key": "damper",
+      "value": 9.66
+    },
+    {
+      "id": "param_126",
+      "key": "noise",
+      "value": 3.0
+    },
+    {
+      "id": "param_127",
+      "key": "damperNoise",
+      "value": 3.0
+    },
+    {
+      "id": "param_128",
+      "key": "volume",
+      "value": 7.0
+    },
+    {
+      "id": "param_129",
+      "key": "bass",
+      "value": 5.0
+    },
+    {
+      "id": "param_130",
+      "key": "treble",
+      "value": 5.0
+    },
+    {
+      "id": "param_131",
+      "key": "drive",
+      "value": 3.0
+    },
+    {
+      "id": "param_132",
+      "key": "tremoloRate",
+      "value": 5.0
+    },
+    {
+      "id": "param_133",
+      "key": "tremoloDepth",
+      "value": 0.0
+    },
+    {
+      "id": "param_134",
+      "key": "tune",
+      "value": 0.0
+    }
+  ]
+}

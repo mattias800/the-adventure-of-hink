@@ -1,0 +1,41 @@
+{
+  "id": "project_1",
+  "schemaVersion": 15,
+  "name": "Underground",
+  "resampleQuality": "fast",
+  "scale": {
+    "root": "C",
+    "mode": "major"
+  },
+  "nextTrackId": 6,
+  "nextClipId": 4,
+  "nextNoteId": 68,
+  "nextPlacementId": 4,
+  "nextAssetId": 1,
+  "nextLaneId": 1,
+  "nextPointId": 1,
+  "nextEnvelopeId": 1,
+  "nextDeviceId": 10,
+  "nextParameterId": 321,
+  "nextPresetId": 1,
+  "nextTrackerPresetId": 1,
+  "nextTempoId": 2,
+  "nextMeterId": 2,
+  "trackOrder": [
+    "track_1",
+    "track_2",
+    "track_3",
+    "track_4",
+    "track_5"
+  ],
+  "presetOrder": [],
+  "trackerPresetOrder": [],
+  "timecode": {
+    "rate": "24",
+    "start": "00:00:00:00",
+    "show": false
+  },
+  "nextMarkerId": 1,
+  "markers": [],
+  "nextSendId": 3
+}

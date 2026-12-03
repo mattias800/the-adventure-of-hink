@@ -1,0 +1,18 @@
+{
+  "id": "track_2",
+  "name": "Keys",
+  "color": 4289500159,
+  "kind": "midi",
+  "muted": false,
+  "solo": false,
+  "volumeDb": 6.0,
+  "sends": [
+    {
+      "id": "send_2",
+      "return": "track_4",
+      "levelDb": -3.0,
+      "preFader": false
+    }
+  ],
+  "part": "lead"
+}

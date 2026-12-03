@@ -1,0 +1,259 @@
+{
+  "id": "device_4",
+  "track": "track_4",
+  "type": "builtin.ph9",
+  "schemaVersion": 1,
+  "bypassed": false,
+  "parameters": [
+    {
+      "id": "param_89",
+      "key": "bd.tune",
+      "value": 50.0
+    },
+    {
+      "id": "param_90",
+      "key": "bd.attack",
+      "value": 50.0
+    },
+    {
+      "id": "param_91",
+      "key": "bd.decay",
+      "value": 70.0
+    },
+    {
+      "id": "param_92",
+      "key": "bd.pitch",
+      "value": 50.0
+    },
+    {
+      "id": "param_93",
+      "key": "bd.sweep",
+      "value": 50.0
+    },
+    {
+      "id": "param_94",
+      "key": "bd.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_95",
+      "key": "sd.tune",
+      "value": 50.0
+    },
+    {
+      "id": "param_96",
+      "key": "sd.tone",
+      "value": 50.0
+    },
+    {
+      "id": "param_97",
+      "key": "sd.snappy",
+      "value": 50.0
+    },
+    {
+      "id": "param_98",
+      "key": "sd.decay",
+      "value": 50.0
+    },
+    {
+      "id": "param_99",
+      "key": "sd.sweep",
+      "value": 50.0
+    },
+    {
+      "id": "param_100",
+      "key": "sd.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_101",
+      "key": "lt.tune",
+      "value": 20.0
+    },
+    {
+      "id": "param_102",
+      "key": "lt.decay",
+      "value": 75.0
+    },
+    {
+      "id": "param_103",
+      "key": "lt.tone",
+      "value": 50.0
+    },
+    {
+      "id": "param_104",
+      "key": "lt.sweep",
+      "value": 50.0
+    },
+    {
+      "id": "param_105",
+      "key": "lt.fall",
+      "value": 50.0
+    },
+    {
+      "id": "param_106",
+      "key": "lt.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_107",
+      "key": "mt.tune",
+      "value": 25.0
+    },
+    {
+      "id": "param_108",
+      "key": "mt.decay",
+      "value": 70.0
+    },
+    {
+      "id": "param_109",
+      "key": "mt.tone",
+      "value": 50.0
+    },
+    {
+      "id": "param_110",
+      "key": "mt.sweep",
+      "value": 50.0
+    },
+    {
+      "id": "param_111",
+      "key": "mt.fall",
+      "value": 50.0
+    },
+    {
+      "id": "param_112",
+      "key": "mt.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_113",
+      "key": "ht.tune",
+      "value": 50.0
+    },
+    {
+      "id": "param_114",
+      "key": "ht.decay",
+      "value": 50.0
+    },
+    {
+      "id": "param_115",
+      "key": "ht.tone",
+      "value": 50.0
+    },
+    {
+      "id": "param_116",
+      "key": "ht.sweep",
+      "value": 50.0
+    },
+    {
+      "id": "param_117",
+      "key": "ht.fall",
+      "value": 50.0
+    },
+    {
+      "id": "param_118",
+      "key": "ht.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_119",
+      "key": "rs.tune",
+      "value": 50.0
+    },
+    {
+      "id": "param_120",
+      "key": "rs.decay",
+      "value": 50.0
+    },
+    {
+      "id": "param_121",
+      "key": "rs.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_122",
+      "key": "hc.tune",
+      "value": 50.0
+    },
+    {
+      "id": "param_123",
+      "key": "hc.tail",
+      "value": 50.0
+    },
+    {
+      "id": "param_124",
+      "key": "hc.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_125",
+      "key": "ch.tune",
+      "value": 50.0
+    },
+    {
+      "id": "param_126",
+      "key": "ch.decay",
+      "value": 50.0
+    },
+    {
+      "id": "param_127",
+      "key": "ch.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_128",
+      "key": "oh.tune",
+      "value": 50.0
+    },
+    {
+      "id": "param_129",
+      "key": "oh.decay",
+      "value": 50.0
+    },
+    {
+      "id": "param_130",
+      "key": "oh.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_131",
+      "key": "cc.tune",
+      "value": 50.0
+    },
+    {
+      "id": "param_132",
+      "key": "cc.decay",
+      "value": 50.0
+    },
+    {
+      "id": "param_133",
+      "key": "cc.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_134",
+      "key": "rc.tune",
+      "value": 50.0
+    },
+    {
+      "id": "param_135",
+      "key": "rc.decay",
+      "value": 50.0
+    },
+    {
+      "id": "param_136",
+      "key": "rc.level",
+      "value": 50.0
+    },
+    {
+      "id": "param_137",
+      "key": "accent",
+      "value": 50.0
+    },
+    {
+      "id": "param_138",
+      "key": "volume",
+      "value": 80.0
+    }
+  ]
+}

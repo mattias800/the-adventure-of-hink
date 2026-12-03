@@ -1,0 +1,74 @@
+{
+  "id": "device_6",
+  "track": "track_4",
+  "type": "builtin.digital-hall-reverb",
+  "schemaVersion": 1,
+  "bypassed": false,
+  "parameters": [
+    {
+      "id": "param_194",
+      "key": "program",
+      "value": 2.0
+    },
+    {
+      "id": "param_195",
+      "key": "bass",
+      "value": 6.0
+    },
+    {
+      "id": "param_196",
+      "key": "mid",
+      "value": 5.0
+    },
+    {
+      "id": "param_197",
+      "key": "crossover",
+      "value": 540.0
+    },
+    {
+      "id": "param_198",
+      "key": "treble",
+      "value": 4000.0
+    },
+    {
+      "id": "param_199",
+      "key": "depth",
+      "value": 23.0
+    },
+    {
+      "id": "param_200",
+      "key": "preDelayMs",
+      "value": 24.0
+    },
+    {
+      "id": "param_201",
+      "key": "diffusion",
+      "value": 28.0
+    },
+    {
+      "id": "param_202",
+      "key": "wander",
+      "value": 2.0
+    },
+    {
+      "id": "param_203",
+      "key": "chorus",
+      "value": 1.0
+    },
+    {
+      "id": "param_204",
+      "key": "noise",
+      "value": 0.0
+    },
+    {
+      "id": "param_205",
+      "key": "mix",
+      "value": 1.0
+    },
+    {
+      "id": "param_206",
+      "key": "output",
+      "value": 0.0
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "device_9",
+  "track": "track_7",
+  "type": "builtin.limiter",
+  "schemaVersion": 1,
+  "bypassed": false,
+  "parameters": [
+    {
+      "id": "param_356",
+      "key": "inputDb",
+      "value": 0.0
+    },
+    {
+      "id": "param_357",
+      "key": "ceilingDb",
+      "value": -1.0
+    },
+    {
+      "id": "param_358",
+      "key": "lookaheadMs",
+      "value": 1.5
+    },
+    {
+      "id": "param_359",
+      "key": "attackMs",
+      "value": 10.0
+    },
+    {
+      "id": "param_360",
+      "key": "releaseMs",
+      "value": 200.0
+    },
+    {
+      "id": "param_361",
+      "key": "link",
+      "value": 1.0
+    },
+    {
+      "id": "param_362",
+      "key": "character",
+      "value": 1.0
+    },
+    {
+      "id": "param_363",
+      "key": "autoRelease",
+      "value": 1.0
+    }
+  ]
+}

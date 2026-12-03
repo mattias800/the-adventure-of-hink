@@ -6,6 +6,7 @@ state PlayerState.PlayerItemsState.GotBlacksmithsHammers true
 state WorldState.HometownState.WellIsOpen true
 spawn Checkpoints/Checkpoint4
 waituntil floor max 60
+expect music=VillageAttack
 reach 648,220 r=3
 hold interact 2
 dialogue
@@ -22,3 +23,10 @@ wait 10
 hold interact 2
 dialogue
 expect said=They_came_out_of_nowhere
+# Down the well the underground music takes over, and back up the attack track returns.
+teleport 844,316
+wait 10
+expect music=Underground
+teleport 760,214
+wait 10
+expect music=VillageAttack

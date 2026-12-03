@@ -5,7 +5,7 @@ skills double_jump wall_jump climb
 spawn 520,330
 # Hink's lines start right away: the spawn is inside the hint trigger.
 dialogue
-expect alive
+expect alive music=Underground
 reach 450,332 r=4
 # The wall blocks the way until the bomb goes off.
 unreachable 400,332

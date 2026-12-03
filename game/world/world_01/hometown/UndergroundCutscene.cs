@@ -22,6 +22,7 @@ public partial class UndergroundCutscene : Node2D
     private Node2D _fireArrow2;
     private Node2D _fireArrow3;
     private Well _well;
+    private MusicManager _musicManager;
     private Interactible _blacksmith;
     private AnimatedSprite2D _blacksmithSprite;
 
@@ -30,6 +31,7 @@ public partial class UndergroundCutscene : Node2D
         _gameStateManager = GetNode<GameStateManager>(Singletons.GameStateManager);
         _gameManager = GetNode<GameManager>(Singletons.GameManager);
         _cutsceneManager = GetNode<CutsceneManager>(Singletons.CutsceneManager);
+        _musicManager = GetNode<MusicManager>(Singletons.MusicManager);
         _checkpointLeftOfFire = GetNode<Checkpoint>("../../Checkpoints/Checkpoint");
         _checkpointByWell = GetNode<Checkpoint>("../../Checkpoints/Checkpoint4");
         _fireplace = GetNode<Fireplace>("Fireplace");
@@ -116,11 +118,14 @@ public partial class UndergroundCutscene : Node2D
         await Hink("...");
         await Blacksmith("You suck!");
         await Hink("Sorry.");
+        // The calm village music cuts out at the scream; the attack track starts as the arrows hit.
+        _musicManager.Stop();
         await _cutsceneManager.PlayDialogueCharacterLine("Woman", "Someone is attacking the village!!");
 
         await Blacksmith("Huh? What are you talking about?");
         await ShootFireArrows();
         _fireplace.StartFire();
+        _musicManager.PlayTrack(Tracks.Track.VillageAttack);
         await ToSignal(GetTree().CreateTimer(1.0), "timeout");
         await Blacksmith("Holy shit! What the hell!");
         await Blacksmith("Hink, hurry! We need to get to safety!");

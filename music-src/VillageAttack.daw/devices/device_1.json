@@ -1,0 +1,229 @@
+{
+  "id": "device_1",
+  "track": "track_1",
+  "type": "builtin.three-oscillator-monosynth",
+  "schemaVersion": 1,
+  "bypassed": false,
+  "parameters": [
+    {
+      "id": "param_1",
+      "key": "masterTune",
+      "value": 0.0
+    },
+    {
+      "id": "param_2",
+      "key": "glide",
+      "value": 0.0
+    },
+    {
+      "id": "param_3",
+      "key": "glideOn",
+      "value": 0.0
+    },
+    {
+      "id": "param_4",
+      "key": "modulationMix",
+      "value": 0.0
+    },
+    {
+      "id": "param_5",
+      "key": "oscillatorModulation",
+      "value": 0.0
+    },
+    {
+      "id": "param_6",
+      "key": "filterModulation",
+      "value": 0.0
+    },
+    {
+      "id": "param_7",
+      "key": "modWheel",
+      "value": 0.0
+    },
+    {
+      "id": "param_8",
+      "key": "osc1Range",
+      "value": 3.0
+    },
+    {
+      "id": "param_9",
+      "key": "osc1Wave",
+      "value": 2.0
+    },
+    {
+      "id": "param_10",
+      "key": "osc2Range",
+      "value": 3.0
+    },
+    {
+      "id": "param_11",
+      "key": "osc2Tune",
+      "value": 0.07
+    },
+    {
+      "id": "param_12",
+      "key": "osc2Wave",
+      "value": 2.0
+    },
+    {
+      "id": "param_13",
+      "key": "osc3Range",
+      "value": 2.0
+    },
+    {
+      "id": "param_14",
+      "key": "osc3Tune",
+      "value": 0.0
+    },
+    {
+      "id": "param_15",
+      "key": "osc3Wave",
+      "value": 2.0
+    },
+    {
+      "id": "param_16",
+      "key": "osc3Keyboard",
+      "value": 1.0
+    },
+    {
+      "id": "param_17",
+      "key": "osc1Level",
+      "value": 8.0
+    },
+    {
+      "id": "param_18",
+      "key": "osc1On",
+      "value": 1.0
+    },
+    {
+      "id": "param_19",
+      "key": "osc2Level",
+      "value": 6.0
+    },
+    {
+      "id": "param_20",
+      "key": "osc2On",
+      "value": 1.0
+    },
+    {
+      "id": "param_21",
+      "key": "osc3Level",
+      "value": 6.0
+    },
+    {
+      "id": "param_22",
+      "key": "osc3On",
+      "value": 1.0
+    },
+    {
+      "id": "param_23",
+      "key": "externalLevel",
+      "value": 0.0
+    },
+    {
+      "id": "param_24",
+      "key": "externalOn",
+      "value": 0.0
+    },
+    {
+      "id": "param_25",
+      "key": "noiseLevel",
+      "value": 0.0
+    },
+    {
+      "id": "param_26",
+      "key": "noiseOn",
+      "value": 0.0
+    },
+    {
+      "id": "param_27",
+      "key": "noiseColour",
+      "value": 1.0
+    },
+    {
+      "id": "param_28",
+      "key": "cutoff",
+      "value": -1.5
+    },
+    {
+      "id": "param_29",
+      "key": "emphasis",
+      "value": 2.0
+    },
+    {
+      "id": "param_30",
+      "key": "contourAmount",
+      "value": 5.0
+    },
+    {
+      "id": "param_31",
+      "key": "keyboardThird",
+      "value": 0.0
+    },
+    {
+      "id": "param_32",
+      "key": "keyboardTwoThirds",
+      "value": 0.0
+    },
+    {
+      "id": "param_33",
+      "key": "filterAttack",
+      "value": 0.5
+    },
+    {
+      "id": "param_34",
+      "key": "filterDecay",
+      "value": 3.0
+    },
+    {
+      "id": "param_35",
+      "key": "filterSustain",
+      "value": 3.0
+    },
+    {
+      "id": "param_36",
+      "key": "decaySwitch",
+      "value": 0.0
+    },
+    {
+      "id": "param_37",
+      "key": "ampAttack",
+      "value": 1.0
+    },
+    {
+      "id": "param_38",
+      "key": "ampDecay",
+      "value": 3.0
+    },
+    {
+      "id": "param_39",
+      "key": "ampSustain",
+      "value": 10.0
+    },
+    {
+      "id": "param_40",
+      "key": "volume",
+      "value": 7.0
+    },
+    {
+      "id": "param_41",
+      "key": "drift",
+      "value": 0.0
+    },
+    {
+      "id": "param_42",
+      "key": "velocity",
+      "value": 0.0
+    },
+    {
+      "id": "param_43",
+      "key": "quality",
+      "value": 1.0
+    },
+    {
+      "id": "param_44",
+      "key": "voices",
+      "value": 0.0
+    }
+  ]
+}

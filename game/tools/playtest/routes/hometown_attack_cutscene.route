@@ -5,9 +5,10 @@ skills double_jump wall_jump climb
 state PlayerState.PlayerItemsState.GotBlacksmithsHammers true
 spawn 650,215
 waituntil floor max 60
+expect music=SoftBall
 hold interact 2
 dialogue
-expect said=get_down_the_well_NOW flag=WorldState.HometownState.WellIsOpen
+expect said=get_down_the_well_NOW music=VillageAttack flag=WorldState.HometownState.WellIsOpen
 expect checkpoint=./Checkpoints/Checkpoint4
 # Talking to the blacksmith again: a reminder, not the cutscene again.
 wait 30

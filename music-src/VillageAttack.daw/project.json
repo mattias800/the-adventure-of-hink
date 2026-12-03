@@ -1,0 +1,42 @@
+{
+  "id": "project_1",
+  "schemaVersion": 15,
+  "name": "Village Attack",
+  "resampleQuality": "fast",
+  "scale": {
+    "root": "C",
+    "mode": "major"
+  },
+  "nextTrackId": 8,
+  "nextClipId": 6,
+  "nextNoteId": 1043,
+  "nextPlacementId": 6,
+  "nextAssetId": 2,
+  "nextLaneId": 1,
+  "nextPointId": 1,
+  "nextEnvelopeId": 1,
+  "nextDeviceId": 10,
+  "nextParameterId": 364,
+  "nextPresetId": 1,
+  "nextTrackerPresetId": 1,
+  "nextTempoId": 2,
+  "nextMeterId": 2,
+  "trackOrder": [
+    "track_1",
+    "track_2",
+    "track_3",
+    "track_4",
+    "track_5",
+    "track_7"
+  ],
+  "presetOrder": [],
+  "trackerPresetOrder": [],
+  "timecode": {
+    "rate": "24",
+    "start": "00:00:00:00",
+    "show": false
+  },
+  "nextMarkerId": 1,
+  "markers": [],
+  "nextSendId": 5
+}

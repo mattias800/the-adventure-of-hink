@@ -40,8 +40,13 @@ public partial class Hometown : Node2D
             _blacksmith.QueueFree();
         }
 
-        _musicManager.PlayTrack(Tracks.Track.SoftBall);
+        _musicManager.PlayTrack(SurfaceTrack);
     }
+
+    /// <summary>Once the village is under attack, the calm village theme gives way to the attack track.</summary>
+    private Tracks.Track SurfaceTrack => _gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value
+        ? Tracks.Track.VillageAttack
+        : Tracks.Track.SoftBall;
 
     public void OnUndergroundCameraTriggered(Node2D body)
     {
@@ -51,6 +56,7 @@ public partial class Hometown : Node2D
             _room2.Enabled = false;
             _room1Underground.Enabled = true;
             _room2Underground.Enabled = true;
+            _musicManager.PlayTrack(Tracks.Track.Underground);
         }
     }
 
@@ -62,6 +68,7 @@ public partial class Hometown : Node2D
             _room2.Enabled = true;
             _room1Underground.Enabled = false;
             _room2Underground.Enabled = false;
+            _musicManager.PlayTrack(SurfaceTrack);
         }
     }
 }

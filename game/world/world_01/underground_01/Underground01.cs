@@ -24,6 +24,8 @@ public partial class Underground01 : Node2D
 		_bomb = GetNode<Bomb>("BombLogic/Bomb");
 		_bombBlockGround = GetNode<TileMapLayer>("BombBlockGround");
 
+		GetNode<MusicManager>(Singletons.MusicManager).PlayTrack(Tracks.Track.Underground);
+
 		// Prevent player from getting stuck, if this was reached too early for some reason.
 		_gameStateManager.GameState.PlayerState.PlayerSkillsState.CanDoubleJump.SetValue(true);
 		_gameStateManager.GameState.PlayerState.PlayerSkillsState.CanWallJump.SetValue(true);

@@ -1,0 +1,84 @@
+{
+  "id": "device_4",
+  "track": "track_2",
+  "type": "builtin.delay",
+  "schemaVersion": 2,
+  "bypassed": false,
+  "parameters": [
+    {
+      "id": "param_135",
+      "key": "mode",
+      "value": 0.0
+    },
+    {
+      "id": "param_136",
+      "key": "sync",
+      "value": 1.0
+    },
+    {
+      "id": "param_137",
+      "key": "division",
+      "value": 7.0
+    },
+    {
+      "id": "param_138",
+      "key": "timeMs",
+      "value": 250.0
+    },
+    {
+      "id": "param_139",
+      "key": "feedback",
+      "value": 0.5
+    },
+    {
+      "id": "param_140",
+      "key": "lowCut",
+      "value": 80.0
+    },
+    {
+      "id": "param_141",
+      "key": "highCut",
+      "value": 8000.0
+    },
+    {
+      "id": "param_142",
+      "key": "modRate",
+      "value": 0.5
+    },
+    {
+      "id": "param_143",
+      "key": "modDepth",
+      "value": 0.0
+    },
+    {
+      "id": "param_144",
+      "key": "character",
+      "value": 0.5
+    },
+    {
+      "id": "param_145",
+      "key": "spread",
+      "value": 0.0
+    },
+    {
+      "id": "param_146",
+      "key": "duck",
+      "value": 0.0
+    },
+    {
+      "id": "param_147",
+      "key": "pingPong",
+      "value": 1.0
+    },
+    {
+      "id": "param_148",
+      "key": "mix",
+      "value": 0.3
+    },
+    {
+      "id": "param_149",
+      "key": "freeze",
+      "value": 0.0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "track_4",
+  "name": "Drums",
+  "color": 4289500159,
+  "kind": "midi",
+  "muted": false,
+  "solo": false,
+  "volumeDb": -3.0,
+  "sends": [
+    {
+      "id": "send_4",
+      "return": "track_5",
+      "levelDb": -12.0,
+      "preFader": false
+    }
+  ],
+  "part": "drums"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "track_3",
+  "name": "Brass",
+  "color": 4289500159,
+  "kind": "midi",
+  "muted": false,
+  "solo": false,
+  "volumeDb": 6.0,
+  "sends": [
+    {
+      "id": "send_3",
+      "return": "track_5",
+      "levelDb": -8.0,
+      "preFader": false
+    }
+  ],
+  "part": "lead"
+}

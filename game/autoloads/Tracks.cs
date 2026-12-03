@@ -10,7 +10,9 @@ public partial class Tracks : Node
         EarlyMorning,
         HinkTheGame,
         SoftBall,
-        WhisperingShadows
+        WhisperingShadows,
+        VillageAttack,
+        Underground
     }
 
     public AudioStreamPlayer? GetTrackNode(Track song)
@@ -25,6 +27,10 @@ public partial class Tracks : Node
                 return GetNode<AudioStreamPlayer>("SoftBall");
             case Track.WhisperingShadows:
                 return GetNode<AudioStreamPlayer>("WhisperingShadows");
+            case Track.VillageAttack:
+                return GetNode<AudioStreamPlayer>("VillageAttack");
+            case Track.Underground:
+                return GetNode<AudioStreamPlayer>("Underground");
             default:
                 return null;
         }

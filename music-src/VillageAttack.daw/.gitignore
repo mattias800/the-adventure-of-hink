@@ -1,0 +1,4 @@
+media/
+.daw-cache/
+.daw-recovery/
+*.wav

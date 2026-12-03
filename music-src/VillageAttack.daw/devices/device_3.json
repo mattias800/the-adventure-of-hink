@@ -1,0 +1,119 @@
+{
+  "id": "device_3",
+  "track": "track_3",
+  "type": "builtin.string-ensemble",
+  "schemaVersion": 1,
+  "bypassed": false,
+  "parameters": [
+    {
+      "id": "param_67",
+      "key": "contrabass",
+      "value": 0.0
+    },
+    {
+      "id": "param_68",
+      "key": "cello",
+      "value": 0.0
+    },
+    {
+      "id": "param_69",
+      "key": "bassSustain",
+      "value": 3.8
+    },
+    {
+      "id": "param_70",
+      "key": "bassVolume",
+      "value": 5.0
+    },
+    {
+      "id": "param_71",
+      "key": "viola",
+      "value": 0.0
+    },
+    {
+      "id": "param_72",
+      "key": "violin",
+      "value": 0.0
+    },
+    {
+      "id": "param_73",
+      "key": "trumpet",
+      "value": 1.0
+    },
+    {
+      "id": "param_74",
+      "key": "horn",
+      "value": 1.0
+    },
+    {
+      "id": "param_75",
+      "key": "choir",
+      "value": 0.0
+    },
+    {
+      "id": "param_76",
+      "key": "upperSustain",
+      "value": 5.0
+    },
+    {
+      "id": "param_77",
+      "key": "upperVolume",
+      "value": 7.0
+    },
+    {
+      "id": "param_78",
+      "key": "crescendo",
+      "value": 1.5
+    },
+    {
+      "id": "param_79",
+      "key": "ensemble",
+      "value": 1.0
+    },
+    {
+      "id": "param_80",
+      "key": "stereo",
+      "value": 1.0
+    },
+    {
+      "id": "param_81",
+      "key": "lfoRate",
+      "value": 6.0
+    },
+    {
+      "id": "param_82",
+      "key": "lfoWave",
+      "value": 4.0
+    },
+    {
+      "id": "param_83",
+      "key": "lfoDelay",
+      "value": 0.0
+    },
+    {
+      "id": "param_84",
+      "key": "lfoFade",
+      "value": 0.0
+    },
+    {
+      "id": "param_85",
+      "key": "vibrato",
+      "value": 0.0
+    },
+    {
+      "id": "param_86",
+      "key": "tremolo",
+      "value": 0.0
+    },
+    {
+      "id": "param_87",
+      "key": "volume",
+      "value": 5.0
+    },
+    {
+      "id": "param_88",
+      "key": "tune",
+      "value": 0.0
+    }
+  ]
+}

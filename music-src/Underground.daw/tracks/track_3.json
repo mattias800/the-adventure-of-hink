@@ -1,0 +1,10 @@
+{
+  "id": "track_3",
+  "name": "Sub",
+  "color": 4289500159,
+  "kind": "midi",
+  "muted": false,
+  "solo": false,
+  "volumeDb": -3.0,
+  "part": "bass"
+}
