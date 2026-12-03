@@ -94,24 +94,21 @@ public partial class PlatformController : Node2D
     public float VelocityIntoWall;
 
     private PlayerState _currentState;
-    private PlayerSkillsState _playerSkillsState;
+    private GameStateManager _gameStateManager;
+
+    // Not cached: loading a save slot replaces GameState, and the player outlives that.
+    private PlayerSkillsState PlayerSkillsState => _gameStateManager.GameState.PlayerState.PlayerSkillsState;
 
     public override void _Ready()
     {
         Gravity = (float)ProjectSettings.GetSetting("physics/2d/default_gravity");
-        _playerSkillsState = GetNode<GameStateManager>(Singletons.GameStateManager).GameState.PlayerState.PlayerSkillsState;
+        _gameStateManager = GetNode<GameStateManager>(Singletons.GameStateManager);
         ChangeState(new IdleState(this));
     }
 
     public override void _PhysicsProcess(double delta)
     {
-        if (_playerSkillsState == null)
-        {
-            GD.PrintErr("PlatformController got _playerSkillsState that is null.");
-            return;
-        }
-
-        _currentState?.PhysicsProcess(delta, _playerSkillsState);
+        _currentState?.PhysicsProcess(delta, PlayerSkillsState);
         UpdatePlayerDirection();
     }
 
