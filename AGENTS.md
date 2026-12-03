@@ -153,6 +153,9 @@ anything here that turns out to be wrong. Keep entries short and factual.
   respawning there (the bot's jumps all failed after the first death).
 - The playtest bot's `reach` search fails when the target is in another room, even for an easy hop
   (the broken bridge's piers 2 and 3). Script such a hop with `hold` lines instead.
+- Before a `teleport` that follows a `reach`/`unreachable` search, put `wait 10` and
+  `waituntil enabled`: a death in the search's last try (a bat's is deferred) can still start a
+  respawn, whose tween then drags Hink back to the checkpoint.
 - A route that ends on the world map needs `state WorldState.Overworld01State.HasEverVisited true`,
   or the first-visit cutscene keeps Hink disabled.
 - Bouncing on a jumpy bat (`entities/jumpy-bat`) counts as a ground jump: full jump and the

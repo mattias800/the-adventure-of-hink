@@ -1,26 +1,32 @@
-# Issue #1: every gap in the broken bridge needs the dash (searched without it, from each edge).
+# The broken bridge's dash moments can't be done without the dash: the gap to the first pier, the
+# bat chain over the river, and both masonry faces of the south cliff (the search also tries
+# grabbing and climbing the grass).
 level res://world/world_01/left/broken_bridge/broken_bridge.tscn
-skills double_jump wall_jump climb dash
+skills double_jump wall_jump climb
 state WorldState.BrokenBridgeState.HasSeenBrokenBridge true
-spawn 130,128
+allow_death
+spawn Rooms/Room2/Checkpoint
 waituntil floor max 60
-# The burned bridge.
-unreachable 268,132
-# The stone piers can't be climbed, so no grabbing a pier to skip the dash.
-teleport 410,128
+reach 346,148 r=4
+unreachable 476,124
+# Let a death from the last try (a bat's is deferred) play out, or its respawn overrides the teleport.
+wait 10
+waituntil enabled max 300
+teleport 668,80
 waituntil floor max 60
-unreachable 532,116
-teleport 540,112
+reach 680,84 r=4
+unreachable 930,76
+# Let a death from the last try (a bat's is deferred) play out, or its respawn overrides the teleport.
+wait 10
+waituntil enabled max 300
+teleport 996,96
 waituntil floor max 60
-unreachable 660,100
-teleport 668,96
+reach 1124,100 r=4
+unreachable 1140,-52
+# Let a death from the last try (a bat's is deferred) play out, or its respawn overrides the teleport.
+wait 10
+waituntil enabled max 300
+teleport 1156,-56
 waituntil floor max 60
-unreachable 812,100
-# The bats.
-teleport 820,96
-waituntil floor max 60
-unreachable 1200,100
-# The stone step to the fort.
-teleport 1288,96
-waituntil floor max 60
-unreachable 1310,44
+reach 1176,-52 r=4
+unreachable 1200,-148
