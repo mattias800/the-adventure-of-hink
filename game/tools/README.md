@@ -88,3 +88,9 @@ Godot --headless --path . res://tools/tiles/tile_tool.tscn -- scene=res://...tsc
 Ops (tile coordinates, inclusive): `dump`, `stone` (non-climbable carved stone blocks), `terrain:T`
 (0 Ground, 1 Grass, 2 Bridge, autotiled), `erase`, `save`. Neighbouring terrain is re-autotiled
 after `stone` and `erase`.
+
+`map:x0,y0:res://file.txt` paints an ASCII map with its top-left tile at `x0,y0`: `#` ground,
+`b` bridge, `S` stone, `^ v < >` spikes (pointing up, down, left, right) on the level's `Spikes`
+layer, `.` leaves the cell alone. `save_all` saves the layer and the `Spikes` layer. Saving needs
+an existing `tile_map_data = PackedByteArray(...)` line in the scene; for a new layer write
+`PackedByteArray("AAA=")` first. Example: `world/world_01/left/broken_bridge/broken_bridge_map.txt`.

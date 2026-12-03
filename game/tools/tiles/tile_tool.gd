@@ -8,12 +8,20 @@ extends Node
 ##   stone:x0,y0,x1,y1            replace cells with non-climbable carved stone blocks
 ##   terrain:T:x0,y0,x1,y1        paint terrain T (0 Ground, 1 Grass, 2 Bridge) with autotiling
 ##   erase:x0,y0,x1,y1            clear cells
+##   map:x0,y0:res://file.txt     paint an ASCII map with its top-left cell at x0,y0:
+##                                  # ground, b bridge, S stone (all on the layer), ^ v < > spikes
+##                                  pointing up, down, left, right (on the level's Spikes layer);
+##                                  anything else is left untouched (use . for empty)
 ##   save                         write the layer's tile_map_data back into the .tscn
+##   save_all                     save the layer and the level's Spikes layer
 ## After stone/erase, neighbouring terrain cells are re-autotiled so their edges match.
 ##
 ## Dump legend: . empty, G Ground, g Grass, b Bridge, S stone, # other solid, o other.
 
 const STONE_SOURCE := 0
+const SPIKES_SOURCE := 3
+## Platform01.tres source 3 is a scene collection: alternative 1 down, 2 up, 3 left, 4 right.
+const SPIKE_ALTERNATIVES := {"v": 1, "^": 2, "<": 3, ">": 4}
 const STONE_TILES := [Vector2i(0, 11), Vector2i(3, 11)]
 
 var scene_path: String
@@ -69,10 +77,47 @@ func _run(op: String) -> void:
 			_reterrain_around(cells)
 		"terrain":
 			layer.set_cells_terrain_connect(_cells(_rect(parts[2])), 0, int(parts[1]), false)
+		"map":
+			var origin := Vector2i(int(parts[1].split(",")[0]), int(parts[1].split(",")[1]))
+			_paint_map(origin, ":".join(parts.slice(2)))
 		"save":
-			_save()
+			_save(layer)
+		"save_all":
+			_save(layer)
+			if level.has_node("Spikes"):
+				_save(level.get_node("Spikes"))
 		_:
 			push_error("unknown op " + op)
+
+
+func _paint_map(origin: Vector2i, path: String) -> void:
+	var text := FileAccess.get_file_as_string(path)
+	var spikes: TileMapLayer = level.get_node_or_null("Spikes")
+	var by_terrain := {0: [], 2: []}
+	var y := 0
+	for row in text.split("\n"):
+		for x in row.length():
+			var c := origin + Vector2i(x, y)
+			var ch := row[x]
+			match ch:
+				"#":
+					by_terrain[0].append(c)
+				"b":
+					by_terrain[2].append(c)
+				"S":
+					var t: Vector2i = STONE_TILES[posmod(c.x + c.y, STONE_TILES.size())]
+					layer.set_cell(c, STONE_SOURCE, t)
+				"^", "v", "<", ">":
+					if spikes == null:
+						push_error("map has spikes but the level has no Spikes layer")
+					else:
+						spikes.set_cell(c, SPIKES_SOURCE, Vector2i.ZERO, SPIKE_ALTERNATIVES[ch])
+		y += 1
+	for t in by_terrain:
+		var cells: Array[Vector2i] = []
+		cells.assign(by_terrain[t])
+		if not cells.is_empty():
+			layer.set_cells_terrain_connect(cells, 0, t, false)
 
 
 func _terrain_of(c: Vector2i) -> int:
@@ -132,14 +177,14 @@ func _char(c: Vector2i) -> String:
 	return "o"
 
 
-func _save() -> void:
-	var data := Marshalls.raw_to_base64(layer.tile_map_data)
+func _save(target: TileMapLayer) -> void:
+	var data := Marshalls.raw_to_base64(target.tile_map_data)
 	var f := FileAccess.open(scene_path, FileAccess.READ)
 	var text := f.get_as_text()
 	f.close()
 	var lines := text.split("\n")
-	var header := '[node name="%s"' % layer.name
-	var parent := str(level.get_path_to(layer.get_parent()))
+	var header := '[node name="%s"' % target.name
+	var parent := str(level.get_path_to(target.get_parent()))
 	var in_node := false
 	var replaced := false
 	for i in lines.size():
@@ -151,7 +196,7 @@ func _save() -> void:
 			replaced = true
 			break
 	if not replaced:
-		push_error("tile_map_data line for %s not found" % layer.name)
+		push_error("tile_map_data line for %s not found" % target.name)
 		return
 	f = FileAccess.open(scene_path, FileAccess.WRITE)
 	f.store_string("\n".join(lines))
