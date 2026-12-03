@@ -122,6 +122,17 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - **Carved stone blocks** (`Platform01.tres` source 0, atlas `(0,11)` and `(3,11)`) are the
   non-climbable surface: they look clearly different from grassy ground, so players can tell.
   The tile tool's `stone:` op paints them. Used in the western forest's left loop.
+- **Masonry** (source 2, the brick rows 8 to 13, alternative tile 1) is solid, darkened and not
+  climbable: piers and walls. The plain bricks (alternative 0) have no collision. The tile tool's
+  map op paints masonry with `M`, using columns 7 to 10 only (the others have see-through corners).
+- Decorations go on a `Decor` `TileMapLayer` and backdrops (fort walls) on a `Backdrop` layer, both
+  with `collision_enabled = false`; the tile tool's map op paints them (see `game/tools/README.md`).
+- The house fire's smoke looks like black squares when the node is scaled down; leave it at scale 1.
+- **Crumbling planks** (`entities/crumbling_platform`, set `Width` in tiles, place at the top-left
+  corner) shake when Hink lands on them, break, and come back after a while or when he respawns.
+  Anything in group `reset_on_respawn` gets `ResetState()` on respawn and before each playtest
+  search try.
+- Jumping on the frame Hink walks off a ledge is a coyote jump (it used to be lost).
 - The owner welcomes level design changes ("not holy", aim: Celeste-like). Propose and make them.
 - When saving a resource from a running game (not the editor) with `ResourceSaver.save`, UIDs
   are dropped from the file header and `ext_resource` lines. Put them back before committing.
@@ -138,9 +149,19 @@ anything here that turns out to be wrong. Keep entries short and factual.
   `set_cells_terrain_connect` so edges autotile, and write the base64 of the layer's
   `tile_map_data` back into that single line of the `.tscn`. This keeps the diff small.
 - Rooms are `Area2D`s under `Rooms` and drive the camera. Each room usually has a `Checkpoint`.
+  Keep a room's checkpoint inside that room's area: one placed in the neighbouring room broke
+  respawning there (the bot's jumps all failed after the first death).
+- The playtest bot's `reach` search fails when the target is in another room, even for an easy hop
+  (the broken bridge's piers 2 and 3). Script such a hop with `hold` lines instead.
+- A route that ends on the world map needs `state WorldState.Overworld01State.HasEverVisited true`,
+  or the first-visit cutscene keeps Hink disabled.
 - Bouncing on a jumpy bat (`entities/jumpy-bat`) counts as a ground jump: full jump and the
   double jump refilled. The eastern forest's chest pocket is reached by a staircase of bats,
   not by climbing. Wall climb comes only from that chest (owner's decision).
+  To bounce high, keep jump held through the bounce: pressing it fresh right after the bounce
+  spends the double jump at once.
+- Grabbing a climbable wall gives the dash back, and so does a wall jump. With masonry bands in a
+  grass wall: climb to the band, let go, dash up (about 50 px) and grab the grass above.
 
 ## Portals and checkpoints
 
