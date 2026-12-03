@@ -18,7 +18,6 @@ public partial class HometownEasterForest : Node2D
     {
         _gameStateManager = GetNode<GameStateManager>(Singletons.GameStateManager);
         _cutsceneManager = GetNode<CutsceneManager>(Singletons.CutsceneManager);
-        _gameStateManager.GameState.PlayerState.PlayerSkillsState.CanClimbWalls.SetValue(true);
     }
 
     public async void OnPlayerEnterRoom(string nextRoomName, string previousRoomName)
