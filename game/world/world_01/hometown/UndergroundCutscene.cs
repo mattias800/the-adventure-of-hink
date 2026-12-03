@@ -13,7 +13,10 @@ public partial class UndergroundCutscene : Node2D
     private Resource _resource = ResourceLoader.Load("res://world/characters/hometown/hometown_villager.dialogue");
 
     private GameStateManager _gameStateManager;
+    private GameManager _gameManager;
     private CutsceneManager _cutsceneManager;
+    private Checkpoint _checkpointLeftOfFire;
+    private Checkpoint _checkpointByWell;
     private Fireplace _fireplace;
     private Node2D _fireArrow;
     private Node2D _fireArrow2;
@@ -25,7 +28,10 @@ public partial class UndergroundCutscene : Node2D
     public override void _Ready()
     {
         _gameStateManager = GetNode<GameStateManager>(Singletons.GameStateManager);
+        _gameManager = GetNode<GameManager>(Singletons.GameManager);
         _cutsceneManager = GetNode<CutsceneManager>(Singletons.CutsceneManager);
+        _checkpointLeftOfFire = GetNode<Checkpoint>("../../Checkpoints/Checkpoint");
+        _checkpointByWell = GetNode<Checkpoint>("../../Checkpoints/Checkpoint4");
         _fireplace = GetNode<Fireplace>("Fireplace");
         _fireArrow = GetNode<Node2D>("FireArrow");
         _fireArrow2 = GetNode<Node2D>("FireArrow2");
@@ -85,7 +91,7 @@ public partial class UndergroundCutscene : Node2D
         _fireplace.StartFire();
         await ToSignal(GetTree().CreateTimer(1.0), "timeout");
         await Blacksmith("Holy shit! What the hell!");
-        await Blacksmith("Hink, hurry! Get need to get to safety!");
+        await Blacksmith("Hink, hurry! We need to get to safety!");
         await Blacksmith("I have opened the well, get in it, fast!");
         await Hink("But, what about you guys?");
         await Blacksmith("No time for that Hink, get down the well NOW!");
@@ -93,6 +99,10 @@ public partial class UndergroundCutscene : Node2D
         
         _well.IsOpen = true;
         _gameStateManager.GameState.WorldState.HometownState.WellIsOpen.SetValue(true);
+
+        // The fire now blocks the way left, so respawn on the well's side of it.
+        _checkpointLeftOfFire.SetDeferred(Area2D.PropertyName.Monitoring, false);
+        _gameManager.SetCurrentCheckpointAndSave(_checkpointByWell);
     }
 
     public async Task ShootFireArrows()
