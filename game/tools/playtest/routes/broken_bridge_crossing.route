@@ -1,44 +1,66 @@
-# Issue #1: the broken bridge, played from the north bank to the fort and out to the south bank.
-# Every gap is crossed with the dash; broken_bridge_needs_dash.route proves it can't be done without.
+# The broken bridge, played from the north bank to the fort and out to the south bank: down into
+# the gorge, across the river, up the south cliff. See game/design/act_2.md.
 level res://world/world_01/left/broken_bridge/broken_bridge.tscn
 skills double_jump wall_jump climb dash
 state WorldState.Overworld01State.HasEverVisited true
 spawn NorthPortal
 dialogue
-expect said=They_burned_it_down flag=WorldState.BrokenBridgeState.HasSeenBrokenBridge
-# Room 1: the burned bridge.
-reach 130,132 r=4
-reach 268,132 dash
-# Room 2: the stone piers.
-reach 410,132 r=4
-reach 532,116 dash
-reach 540,116 r=3
-reach 660,100 dash
-reach 668,100 r=3
-reach 812,100 dash
-expect alive
-# Room 3: bounce on each bat, double jump at the top and dash onto the next one.
-reach 846,100 r=3
+expect said=climb_down flag=WorldState.BrokenBridgeState.HasSeenBrokenBridge
+# Room 1: walk onto the burned deck; it crumbles and drops Hink on the shoulder below.
+hold right until x>220 max 200
+waituntil y>100 max 120
+waituntil floor max 60
+expect alive y>100 y<112
+reach 340,148 r=4
+# Room 2: dash to the first pier, then hop the crumbling planks to the next pier.
+reach 476,124 dash
+reach 524,108
+reach 564,92
+reach 612,84
+# Room 3 (the hop to pier 3 is scripted: searches that cross into another room fail).
+# Jump onto the first bat, bounce, double jump, dash onto the second, on to the bridge end.
+hold right until x>620 max 30
+hold right+jump 16
+hold right until floor max 60
+expect alive x>650 y<90
+reach 680,84 r=4
 hold right+jump 15
-hold right 10
+hold right 8
+hold right+jump 12
 hold right until vy<-100 max 60
-hold right 29
-hold right+jump 15
+hold right 22
+hold right+jump 12
 hold right+dash 2
 hold right until vy<-100 max 90
-hold right 29
-hold right+jump 15
-hold right+dash 2
-hold right until vy<-100 max 90
+hold right 20
+hold right+jump 12
 hold right until floor max 90
-expect alive x>1180
-# Room 4: dash up the stone step, and on to the fort.
-reach 1288,100 r=4
-reach 1310,44 dash
-hold right until x>1430 max 120
+expect alive x>900 y<80
+# Room 4: climb the grass; at the masonry let go, dash up and grab the grass above.
+reach 996,100 r=6
+hold right until wall max 300
+hold right+grab+jump 4
+hold right+grab until state=GrabbingWall max 30
+hold up+grab until !state=GrabbingWall max 200
+hold up+dash 3
+hold up+right+grab until state=GrabbingWall max 30
+hold up+grab until floor max 200
+hold right until x>1152 max 30
+expect alive y<-48 checkpoint=./Rooms/Room4/LedgeCheckpoint
+# The last face is masonry with grass at the top: jump, double jump, dash up, grab.
+hold right until wall max 120
+hold jump 15
+hold none 2
+hold jump 14
+hold up+dash 3
+hold up+right+grab until state=GrabbingWall max 40
+hold up+grab until floor max 200
+expect alive y<-140
+# Room 5: the fort.
+hold right until !enabled max 300
 dialogue
 expect said=Where_did_all_the_soldiers_go flag=WorldState.BrokenBridgeState.HasReachedFort
 waituntil enabled max 120
-hold right until scene=res://world/overworld_01/overworld_01.tscn max 300
+hold right until scene=res://world/overworld_01/overworld_01.tscn max 400
 waituntil enabled max 120
 expect y>255

@@ -11,7 +11,7 @@ waituntil scene=res://world/world_01/left/broken_bridge/broken_bridge.tscn max 3
 dialogue
 expect said=They_burned_it_down x<60
 waituntil enabled max 120
-teleport 1560,40
+teleport 1560,-152
 waituntil floor max 60
 hold right 30
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
@@ -22,7 +22,7 @@ hold interact 2
 waituntil scene=res://world/world_01/left/broken_bridge/broken_bridge.tscn max 300
 waituntil enabled max 120
 expect x>1500
-teleport 30,128
+teleport 30,72
 waituntil floor max 60
 hold left 30
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 300

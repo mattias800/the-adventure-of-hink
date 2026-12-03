@@ -1,0 +1,48 @@
+# The broken bridge, walked backwards: from the fort (the south portal) down the south cliff,
+# back over the river and up to the north bank. Hink can come back this way from the south bank.
+level res://world/world_01/left/broken_bridge/broken_bridge.tscn
+skills double_jump wall_jump climb dash
+state WorldState.BrokenBridgeState.HasSeenBrokenBridge true
+state WorldState.BrokenBridgeState.HasReachedFort true
+state WorldState.Overworld01State.HasEverVisited true
+spawn SouthPortal
+waituntil floor max 60
+# Down the cliff: off the plateau onto the ledge, off the ledge onto the bank.
+hold left until x<1180 max 600
+waituntil floor max 120
+expect alive y>-56 y<-48
+hold left until x<1132 max 120
+waituntil floor max 120
+expect alive y>96
+# Over the abutment onto the bridge end. Drop onto the second bat, then dash back to the first
+# and on to the pier (each bounce gives the dash back).
+reach 950,76 r=6
+reach 908,76 r=4
+hold left until !floor max 30
+hold none until vy<-100 max 60
+hold left 22
+hold left+jump 12
+hold left+dash 2
+hold left+jump until vy<-100 max 90
+hold left+jump 12
+hold left 4
+hold left+jump 10
+hold left+dash 2
+hold left until floor max 90
+expect alive x<690 y<90
+# Across the piers and the crumbling planks, back to the north bank. (Searches that cross into
+# another room fail, so the hop from pier 3 to pier 2 is scripted.)
+hold left until x<664 max 30
+hold left+jump 16
+hold left until floor max 60
+expect alive x<632 y<90
+reach 564,92
+reach 524,108
+reach 476,124
+reach 346,148 dash
+# Up the shoulder and through the bridge deck to the road.
+reach 250,108
+reach 180,76 dash
+hold left until scene=res://world/overworld_01/overworld_01.tscn max 400
+waituntil enabled max 120
+expect y<240

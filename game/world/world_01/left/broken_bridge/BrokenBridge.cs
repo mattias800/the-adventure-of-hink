@@ -6,8 +6,8 @@ using Theadventureofhink.game_state.world;
 using Theadventureofhink.utils;
 
 /// <summary>
-/// The broken bridge: the attackers burned the bridge over the river, and Hink crosses the gorge
-/// with his new dash to reach the old fort on the far side. See game/design/act_2.md.
+/// The broken bridge: the attackers burned the bridge over the river. Hink climbs down into the
+/// gorge, crosses the river and climbs the far cliff to the old fort. See game/design/act_2.md.
 /// </summary>
 public partial class BrokenBridge : Node2D
 {
@@ -37,8 +37,9 @@ public partial class BrokenBridge : Node2D
             _cutsceneManager.StartDialogue();
             await Wait(1.0);
             await Hink("The bridge! They burned it down...");
-            await Hink("It's too far to jump. Even with a double jump.");
-            await Hink("But with the dash, maybe I can make it across!");
+            await Hink("It's much too far to jump, even with the dash.");
+            await Hink("I'll have to climb down to the river and cross it.");
+            await Hink("The fort is up on the other side. I just have to get there!");
             _cutsceneManager.EndDialogue();
         }
     }

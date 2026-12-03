@@ -12,7 +12,8 @@ Picks up from `journey.txt`:
 8. **On the world map**, Hink looks back at the burning village (smoke over it) and decides to get
    help at **the old fort**, south across the river. (Done: #7.)
 9. **The broken bridge** (new level, implemented). The attackers burned the bridge over the river.
-   It's too far to jump, but with the dash Hink can cross. On the far side he reaches the fort.
+   It's far too wide to jump, even with the dash, so Hink climbs down into the gorge, crosses the
+   river on the old piers and climbs the cliff on the far side, up to the fort.
 10. **The fort is silent.** The gate is shut and nobody answers. Where did the soldiers go? Hink
     has to find another way in. (End of the current content.)
 11. *Planned:* **The old fort** (next level). Hink gets in through the walls, finds the fort
@@ -35,20 +36,38 @@ hasn't said so yet.
 ## Level: the broken bridge
 
 `world/world_01/left/broken_bridge/`. Platform01 tileset, painted forest background,
-music `HinkTheGame`. 200 × 23 tiles, four rooms, left (north bank) to right (fort). Every room is
-built around one idea, and every gap that needs the dash is proven to need it by a playtest:
-`tools/playtest/routes/broken_bridge_needs_dash.route` searches each gap without the dash, and
-`broken_bridge_crossing.route` plays the level from start to end with it.
+music `HinkTheGame`. A cross-section of the gorge, 200 × 59 tiles (x 0 to 199, y -36 to 22): down
+the north cliff, across the river, up the south cliff to the fort. Five rooms, each one screen
+except the two-screen climb.
+
+The first version (four flat rooms of long dash gaps) was dull: the owner asked for Celeste-like
+quality. What this version aims for:
+
+- **One idea per room, introduced safely, then tested.** The crumbling planks first appear where
+  falling is harmless (room 1), and only later over the river (room 2).
+- **Readable rules.** Grass is climbable, masonry (dark bricks: piers, the fort's old retaining
+  walls in the cliff) is not. The river kills.
+- **Up and down, not only sideways.** Descend, cross, climb: the climb is the climax.
+- **Short retries.** A checkpoint at the start of every room, and one halfway up the climb.
+  Crumbled planks come back when Hink respawns.
+- **Optional, harder detours.** Two emeralds, each off the main path.
+- **Playable both ways.** Hink can arrive from the south portal (the fort) and walk back north.
 
 | Room | Idea | Layout |
 |---|---|---|
-| 1. The burned bridge | First dash: across a gap | Bridge stubs with a 15-tile (120 px) gap over spikes. Hink comments on it the first time. |
-| 2. The stone piers | Dash, land, repeat: landing refills the dash | Two piers of the old bridge, each 13 tiles away and 2 tiles higher, then a 15-tile gap to the next ledge. The piers are carved stone, so you can't grab their sides to skip a dash. |
-| 3. Bats over the river | Bouncing on a bat refills the dash | Three jumpy bats 15 tiles (120 px) apart over spikes: bounce, double jump at the top, dash onto the next bat. |
-| 4. The fort | Dash up | A 7-tile (56 px) step of carved stone: not climbable, too high to jump. Then the fort, where the act ends. |
+| 1. The bridgehead | Story; crumbling planks, safely | The north bank road ends at the burned bridge. Hink comments on it. The charred middle of the deck crumbles under him and drops him on the shoulder of the cliff, the way down to the river. |
+| 2. The piers | First dash over the river; planks that fall | From the bank, a 14-tile gap to the first pier needs the dash. Then two crumbling planks over the river, hopped in rhythm, to the next pier. |
+| 3. Bats over the river | Bounce, double jump, dash | Two jumpy bats 15 tiles apart over the river, then the south end of the bridge. Emerald: on a burned piece of deck high above the first bat, reached with a bounce, a double jump and an up-dash (stakes under it, so come in from the side). |
+| 4. The south cliff | Climb, let go, dash up, grab again | Two screens tall. Grass faces broken by masonry bands that can't be climbed: climb to the band, let go, dash up and grab the grass above (grabbing gives the dash back). A ledge with a checkpoint halfway. The last face is masonry with grass only at the top: jump, double jump, dash up and grab it. Emerald: on a rock pillar left of the cliff, reached by wall jumping off the cliff and dashing to it, then climbing it in two goes with a rest on a one-tile notch. |
+| 5. The fort | Story | The fort on the plateau, gate shut. The cutscene, then the south portal. |
 
-The tiles are painted from `broken_bridge_map.txt` (`#` ground, `b` bridge, `S` stone, `^` spikes)
-with the tile tool: `erase` the area, then `map:0,0:res://world/world_01/left/broken_bridge/broken_bridge_map.txt;save_all`.
+The tiles are painted from `broken_bridge_map.txt` with the tile tool (`map:0,-36:...;save_all`;
+see `tools/README.md` for the characters, including decorations and masonry). The planks, bats,
+water, emeralds and checkpoints are nodes in the scene. Playtests:
+`broken_bridge_crossing.route` plays the level from start to end, `broken_bridge_needs_dash.route`
+proves the dash gaps and masonry bands can't be passed without the dash, `broken_bridge_reverse.route`
+walks back from the fort to the north bank, `broken_bridge_emeralds.route` collects both emeralds,
+and `broken_bridge_portals.route` checks the world map portals.
 
 ### Movement numbers used
 

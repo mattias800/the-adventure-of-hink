@@ -1,0 +1,54 @@
+# The broken bridge's two emeralds, both off the main path.
+# River: from the first bat, bounce, double jump and dash up onto the burned piece of deck high
+# above (stakes under it), then jump down to the south end of the bridge.
+# Cliff: climb to the upper grass, wall jump off and dash to the rock pillar, climb it (resting on
+# the notch), then jump, double jump and dash over to the plateau.
+level res://world/world_01/left/broken_bridge/broken_bridge.tscn
+skills double_jump wall_jump climb dash
+state WorldState.BrokenBridgeState.HasSeenBrokenBridge true
+spawn Rooms/Room3/Checkpoint
+waituntil floor max 60
+reach 680,84 r=4
+hold right+jump 15
+hold right 8
+hold right+jump 12
+hold right+jump until vy<-100 max 60
+hold jump 14
+hold none 1
+hold jump 14
+hold up+dash 3
+hold up 8
+hold right until floor max 90
+hold right until !enabled max 60
+dialogue
+expect said=shiny
+# Back down: jump off the end of the fragment to the south end of the bridge.
+hold right until x>856 max 60
+hold right+jump 14
+hold right until floor max 120
+expect alive x>900 y<80
+# The cliff: from the bank below the south cliff.
+reach 996,100 r=6
+hold right until wall max 300
+hold right+grab+jump 4
+hold right+grab until state=GrabbingWall max 30
+hold up+grab until !state=GrabbingWall max 200
+hold up+dash 3
+hold up+right+grab until state=GrabbingWall max 30
+hold up+grab until y<-30 max 60
+# Off the cliff to the pillar: wall jump left, dash left, grab.
+hold left+grab+jump 6
+hold left+dash 3
+hold left+grab until state=GrabbingWall max 40
+hold up+grab until floor max 400
+hold left until !enabled max 60
+dialogue
+expect said=shiny
+# Back to the main path: jump, double jump and dash over to the plateau.
+hold right until x>1060 max 60
+hold right+jump 15
+hold right 6
+hold right+jump 10
+hold right+dash 2
+hold right until floor max 120
+expect alive y<-140 x>1180
