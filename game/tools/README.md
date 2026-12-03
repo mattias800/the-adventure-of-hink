@@ -50,11 +50,12 @@ Commands (run in order):
 | `shot NAME` | Save a screenshot (needs a window and `out=DIR`). |
 
 Conditions: `x<N x>N y<=N vx>N vy<N`, `floor`, `wall`, `enabled`, `alive`, `state=GrabbingWall`,
-`near=x,y,r`, `checkpoint=./Rooms/Room/Checkpoint`, `gone=Path/To/Node` (collected or freed),
+`near=x,y,r`, `checkpoint=./Rooms/Room/Checkpoint`, `gone=Path/To/Node` (collected or freed), `visible=Path/To/Node`,
 `skill=dash`, `scene=res://...tscn`, `music=VillageAttack` (the track the music manager plays),
 `flag=WorldState.HometownState.WellIsOpen` (a game state
 `BooleanState` is true), `said=Some_words` (a dialogue line shown during a `dialogue` command
-contained the words; underscores are spaces; `verbose=1` prints every line).
+contained the words; underscores are spaces; `verbose=1` prints every line). Prefix any
+condition with `!` to negate it (`!visible=VillageSmoke`).
 
 `.dialogue` files are compiled when Godot imports them, not when a scene runs: after editing one,
 run `Godot --headless --import --path .` before playtesting, or the old text is used.

@@ -498,6 +498,9 @@ public partial class PlaytestBot : Node
 
     private bool CheckOne(string cond)
     {
+        // !cond: the condition does not hold.
+        if (cond.StartsWith('!')) return !CheckOne(cond[1..]);
+
         var pos = Player.GlobalPosition;
         if (cond == "floor") return Player.IsOnFloor();
         if (cond == "wall") return Player.IsOnWall();
@@ -549,6 +552,13 @@ public partial class PlaytestBot : Node
             // gone=Path: the node no longer exists (collected, exploded, ...)
             var n = GetTree().CurrentScene.GetNodeOrNull(cond[5..]);
             return n == null || n.IsQueuedForDeletion();
+        }
+
+        if (cond.StartsWith("visible="))
+        {
+            // visible=Path: the node exists and is visible (in the current scene).
+            var n = GetTree().CurrentScene.GetNodeOrNull<CanvasItem>(cond[8..]);
+            return n != null && n.IsVisibleInTree();
         }
 
         if (cond.StartsWith("near="))
