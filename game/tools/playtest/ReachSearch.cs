@@ -168,6 +168,8 @@ public class ReachSearch
         player.GlobalPosition = Start;
         player.Velocity = Vector2.Zero;
         player.PlatformController.Enable();
+        // Crumbled platforms come back, so every try sees the level as it was.
+        player.GetTree().CallGroup("reset_on_respawn", "ResetState");
         return Result.NotFound;
     }
 
@@ -177,6 +179,8 @@ public class ReachSearch
         player.GlobalPosition = Start;
         player.Velocity = Vector2.Zero;
         player.PlatformController.Enable();
+        // Crumbled platforms come back, so every try sees the level as it was.
+        player.GetTree().CallGroup("reset_on_respawn", "ResetState");
         _phase = Phase.Reset;
         _phaseFrames = 0;
         return Result.Running;

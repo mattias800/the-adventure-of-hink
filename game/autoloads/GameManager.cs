@@ -257,6 +257,8 @@ public partial class GameManager : Node
         GetNode<GameStateManager>(Singletons.GameStateManager).IncreaseNumberOfPlayerDeaths();
 
         GD.Print("RespawnPlayer");
+        // Crumbled platforms and the like come back, so every try starts the same way.
+        GetTree().CallGroup("reset_on_respawn", "ResetState");
         if (CurrentCheckpoint != null)
         {
             Player.DeathTeleport(CurrentCheckpoint.GlobalPosition);
