@@ -1,6 +1,7 @@
 [remap]
 
-importer="dialogue_manager_compiler_12"
+importer="dialogue_manager"
+importer_version=18
 type="Resource"
 uid="uid://doeiv5wklbtga"
 path="res://.godot/imported/overworld_01.dialogue-fbe0fa9d803096ceb33fd43946029b03.tres"

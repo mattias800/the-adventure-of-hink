@@ -1,6 +1,7 @@
 [remap]
 
-importer="dialogue_manager_compiler_12"
+importer="dialogue_manager"
+importer_version=18
 type="Resource"
 uid="uid://b42x14c851jv6"
 path="res://.godot/imported/bats.dialogue-2085f49f1c888114c994f4b0e3c00089.tres"

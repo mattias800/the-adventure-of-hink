@@ -1,6 +1,7 @@
 [remap]
 
-importer="dialogue_manager_compiler_12"
+importer="dialogue_manager"
+importer_version=18
 type="Resource"
 uid="uid://dj47dj6kb1o0g"
 path="res://.godot/imported/hometown_villager.dialogue-58a0e667a2d66672fdb985e1510c82b9.tres"
