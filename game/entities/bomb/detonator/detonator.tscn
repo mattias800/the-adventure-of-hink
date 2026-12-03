@@ -84,6 +84,7 @@ animation = &"done"
 
 [node name="Interactible" parent="." instance=ExtResource("3_go4fx")]
 position = Vector2(0, -25)
+PromptText = "Push"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactible"]
 position = Vector2(0, 15.5)

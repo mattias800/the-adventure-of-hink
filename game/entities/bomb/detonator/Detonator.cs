@@ -78,6 +78,14 @@ public partial class Detonator : Node2D
         Bomb?.Detonate();
     }
 
+    /// <summary>Shows the detonator as already used, e.g. when the bomb went off in an earlier visit.</summary>
+    public void SetDone()
+    {
+        _state = DetonatorState.Detonated;
+        _sprite.Play("done");
+        GetNode<Interactible>("Interactible").IsActive = false;
+    }
+
     public void OnInteract()
     {
         EmitSignal(SignalName.PlayerInteracted);

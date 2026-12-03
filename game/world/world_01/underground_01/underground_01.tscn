@@ -346,6 +346,9 @@ size = Vector2(31, 65)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4mg0x"]
 size = Vector2(79, 35)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bombhint"]
+size = Vector2(96, 40)
+
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4wfac"]
 polygon = PackedVector2Array(-8, 8, -8, 39, 8, 39, 8, 8)
 
@@ -600,6 +603,12 @@ position = Vector2(409, 385)
 position = Vector2(446, 336)
 Bomb = NodePath("../Bomb")
 
+[node name="BombHintTrigger" type="Area2D" parent="BombLogic"]
+position = Vector2(496, 316)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BombLogic/BombHintTrigger"]
+shape = SubResource("RectangleShape2D_bombhint")
+
 [node name="Smoke4" parent="BombLogic" groups=["bomb_smokes"] instance=ExtResource("13_4x5pr")]
 position = Vector2(424, 312)
 
@@ -684,3 +693,4 @@ position = Vector2(-852, 88)
 
 [connection signal="Exploded" from="BombLogic/Bomb" to="." method="OnBombExplode"]
 [connection signal="PlayerInteracted" from="BombLogic/Detonator" to="." method="OnPlayerInteractWithBomb"]
+[connection signal="body_entered" from="BombLogic/BombHintTrigger" to="." method="OnPlayerEnteredBombHint"]

@@ -1,0 +1,11 @@
+# Issue #6: once the bomb went off, the way stays open on later visits (saved in
+# HometownUndergroundState.BombExploded), and Hink doesn't talk about the bomb again.
+level res://world/world_01/underground_01/underground_01.tscn
+skills double_jump wall_jump climb
+state WorldState.HometownUndergroundState.BombExploded true
+spawn 520,330
+waituntil floor max 60
+expect gone=BombBlockGround gone=BombLogic/Bomb
+reach 450,332 r=4
+reach 400,332
+expect enabled

@@ -7,4 +7,5 @@ public class WorldState
     public Overworld01State Overworld01State = new();
     public HometownWesternForestState HometownWesternForestState = new();
     public HometownState HometownState = new();
+    public HometownUndergroundState HometownUndergroundState = new();
 }

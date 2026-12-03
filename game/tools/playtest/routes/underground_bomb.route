@@ -1,0 +1,20 @@
+# Issue #6: the underground bomb. Hink comments on it the first time, the detonator shows a
+# prompt, pushing it blows the wall away and the way through opens.
+level res://world/world_01/underground_01/underground_01.tscn
+skills double_jump wall_jump climb
+spawn 520,330
+# Hink's lines start right away: the spawn is inside the hint trigger.
+dialogue
+expect alive
+reach 450,332 r=4
+# The wall blocks the way until the bomb goes off.
+unreachable 400,332
+reach 450,332 r=4
+wait 10
+shot detonator_prompt
+hold interact 3
+waituntil gone=BombBlockGround max 300
+dialogue
+# Through the gap where the upper wall was.
+reach 400,332
+expect x<410
