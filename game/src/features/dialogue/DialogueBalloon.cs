@@ -8,6 +8,12 @@ namespace DialogueManagerRuntime
     [Export] public string NextAction = "ui_accept";
     [Export] public string SkipAction = "ui_cancel";
 
+    /// <summary>
+    /// Show new balloons at the top of the screen instead of the bottom, for scenes where the
+    /// action happens in the lower part of the screen. Remember to set it back to false.
+    /// </summary>
+    public static bool ShowAtTop;
+
 
     Control balloon;
     RichTextLabel characterLabel;
@@ -44,6 +50,15 @@ namespace DialogueManagerRuntime
     public override void _Ready()
     {
       balloon = GetNode<Control>("%Balloon");
+      if (ShowAtTop)
+      {
+        var panel = balloon.GetNode<Control>("Panel");
+        var height = panel.OffsetBottom - panel.OffsetTop;
+        panel.AnchorTop = 0;
+        panel.AnchorBottom = 0;
+        panel.OffsetTop = 8;
+        panel.OffsetBottom = 8 + height;
+      }
       characterLabel = GetNode<RichTextLabel>("%CharacterLabel");
       dialogueLabel = GetNode<DialogueLabel>("%DialogueLabel");
       responsesMenu = GetNode<DialogueResponsesMenu>("%ResponsesMenu");
