@@ -1,0 +1,29 @@
+# Issue #3: bringing the hammer starts the attack. Afterwards the villagers react to it:
+# the blacksmith, grandpa and the dog have attack lines (the woman is behind the fire).
+level res://world/world_01/hometown/hometown.tscn
+skills double_jump wall_jump climb
+state PlayerState.PlayerItemsState.GotBlacksmithsHammers true
+spawn 650,215
+waituntil floor max 60
+hold interact 2
+dialogue
+expect said=get_down_the_well_NOW flag=WorldState.HometownState.WellIsOpen
+expect checkpoint=./Checkpoints/Checkpoint4
+# Talking to the blacksmith again: a reminder, not the cutscene again.
+wait 30
+hold interact 2
+dialogue
+expect said=What_are_you_still_doing_up_here
+hold interact 2
+dialogue
+expect said=The_well,_Hink!_Go!
+# Grandpa
+reach 686,220 r=8
+hold interact 2
+dialogue
+expect said=Thank_goodness_you're_alright said=hide_in_the_cellar
+# The dog
+reach 742,220 r=3
+hold interact 2
+dialogue
+expect said=Keep_him_safe_for_me

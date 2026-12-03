@@ -791,6 +791,6 @@ position = Vector2(2, 1.5)
 shape = SubResource("RectangleShape2D_066eh")
 
 [connection signal="body_entered" from="States/UndergroundCutscene/HouseFireTrigger" to="States/UndergroundCutscene" method="OnBodyEnteredFireTrigger"]
-[connection signal="PlayerInteracted" from="States/UndergroundCutscene/BlacksmithCutscene" to="States/UndergroundCutscene" method="StartCutscene"]
+[connection signal="PlayerInteracted" from="States/UndergroundCutscene/BlacksmithCutscene" to="States/UndergroundCutscene" method="OnBlacksmithInteracted"]
 [connection signal="body_entered" from="Rooms/OvergroundCameraTrigger" to="." method="OnOvergroundCameraTriggered"]
 [connection signal="body_entered" from="Rooms/UndergroundCameraTrigger" to="." method="OnUndergroundCameraTriggered"]

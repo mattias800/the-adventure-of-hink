@@ -35,4 +35,10 @@ public partial class DialogueStateHelper : Node2D
     {
         return _gameStateManager.GameState.PlayerState.PlayerItemsState.GotBlacksmithsHammers.Value;
     }
+
+    /// <summary>True from the fire arrows in Hometown's attack cutscene on (the well is open).</summary>
+    public bool VillageIsUnderAttack()
+    {
+        return _gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value;
+    }
 }

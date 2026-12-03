@@ -26,3 +26,6 @@ func player_can_dash():
 
 func player_has_blacksmiths_hammer():
 	return DialogueStateHelper.PlayerHasBlacksmithsHammer()
+
+func village_under_attack():
+	return DialogueStateHelper.VillageIsUnderAttack()

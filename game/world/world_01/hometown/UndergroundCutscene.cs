@@ -46,6 +46,38 @@ public partial class UndergroundCutscene : Node2D
         _fireArrow3.Visible = false;
 
         SetAllEnemiesVisible(false);
+
+        if (_gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value)
+        {
+            RestoreAttack();
+        }
+    }
+
+    /// <summary>
+    /// Hometown loaded with the attack already underway (from a save by the well): the fire still
+    /// blocks the way left, the arrows are where they hit, and the blacksmith urges Hink on.
+    /// </summary>
+    private void RestoreAttack()
+    {
+        _fireplace.Visible = true;
+        _fireplace.StartFire();
+        _fireArrow.Visible = true;
+        _fireArrow2.Visible = true;
+        _fireArrow3.Visible = true;
+        _checkpointLeftOfFire.Monitoring = false;
+    }
+
+    /// <summary>Talking to the blacksmith: the cutscene the first time, a reminder after that.</summary>
+    public async void OnBlacksmithInteracted()
+    {
+        if (_gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value)
+        {
+            await _cutsceneManager.PlayFullDialogue(_resource, "blacksmith_attack");
+            _blacksmith.Activate();
+            return;
+        }
+
+        StartCutscene();
     }
 
 
@@ -103,6 +135,9 @@ public partial class UndergroundCutscene : Node2D
         // The fire now blocks the way left, so respawn on the well's side of it.
         _checkpointLeftOfFire.SetDeferred(Area2D.PropertyName.Monitoring, false);
         _gameManager.SetCurrentCheckpointAndSave(_checkpointByWell);
+
+        // He can be talked to again, to tell Hink to hurry.
+        _blacksmith.Activate();
     }
 
     public async Task ShootFireArrows()

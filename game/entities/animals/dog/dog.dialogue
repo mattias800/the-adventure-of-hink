@@ -1,5 +1,10 @@
 ~ start
 
+if village_under_attack():
+	Hink: Shh, it's okay boy. It's okay.
+	Hink: Stay close to grandpa, alright? Keep him safe for me.
+	=> END
+
 Hink: Who's a good boy, huh? Who's a good boy?
 Hink: Yooouu are! Yes you are!
 

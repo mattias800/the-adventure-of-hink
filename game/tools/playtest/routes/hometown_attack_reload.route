@@ -1,0 +1,24 @@
+# Issue #3: loading a save made during the attack (by the well) keeps the attack going:
+# the fire still blocks the way left and the blacksmith doesn't replay the cutscene.
+level res://world/world_01/hometown/hometown.tscn
+skills double_jump wall_jump climb
+state PlayerState.PlayerItemsState.GotBlacksmithsHammers true
+state WorldState.HometownState.WellIsOpen true
+spawn Checkpoints/Checkpoint4
+waituntil floor max 60
+reach 648,220 r=3
+hold interact 2
+dialogue
+expect said=What_are_you_still_doing_up_here
+# Walking left into the fire: back to the checkpoint by the well, not left of the fire.
+allow_death
+hold left 100
+waituntil enabled x>700 max 400
+expect checkpoint=./Checkpoints/Checkpoint4
+# The woman is behind the fire, but has attack lines too.
+teleport 292,235
+waituntil floor max 60
+wait 10
+hold interact 2
+dialogue
+expect said=They_came_out_of_nowhere

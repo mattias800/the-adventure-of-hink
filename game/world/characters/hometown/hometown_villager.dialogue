@@ -1,5 +1,8 @@
 ~ blacksmith
 
+if village_under_attack():
+	=> blacksmith_attack
+
 if player_can_wall_climb():
 	Blacksmith: Wow, you found wall climb! Nice!
 	if villagers.get("was_asked_to_get_hammer") != true:
@@ -35,6 +38,9 @@ else:
 	=> END
 
 ~ grandpa
+
+if village_under_attack():
+	=> grandpa_attack
 
 if first_time("grandpa_start"):
 	Hink: Hi grandpa!
@@ -107,6 +113,9 @@ else:
 
 ~ villager_woman
 
+if village_under_attack():
+	=> villager_woman_attack
+
 if villagers.get("met_woman_in_village") == true:
 	Woman: Hi Hink! Looking forward to the ceremony tomorrow?
 	Hink: Yeah, can't wait!
@@ -147,4 +156,42 @@ else:
 		Peasant: Maybe you can bring it back to him?
 		Hink: No problem, happy to help!
 	
+=> END
+
+~ blacksmith_attack
+
+if first_time("blacksmith_attack"):
+	Blacksmith: Hink! What are you still doing up here?!
+	Hink: I can't just leave everyone!
+	Blacksmith: You can, and you will! I'll keep them busy.
+	Blacksmith: Into the well. NOW!
+else:
+	Blacksmith: The well, Hink! Go!
+=> END
+
+~ grandpa_attack
+
+if first_time("grandpa_attack"):
+	Grandpa: Hink! Thank goodness you're alright!
+	Hink: Grandpa! Something is shooting fire at the village!
+	Grandpa: I saw. I don't know who they are, but they're not here to trade.
+	Hink: Come with me, down the well!
+	Grandpa: These old bones won't fit down that well, my boy.
+	Grandpa: I'll hide in the cellar. They won't find me there.
+	Hink: But...
+	Grandpa: No buts! Go, and don't look back. I'll find you when this is over.
+else:
+	Grandpa: Go, Hink! Down the well!
+	Grandpa: Don't worry about me.
+=> END
+
+~ villager_woman_attack
+
+if first_time("villager_woman_attack"):
+	Woman: They came out of nowhere! With bows, and fire!
+	Woman: My husband is still out in the western forest...
+	Woman: I hope he stays there.
+	Woman: Run, Hink! Don't worry about me!
+else:
+	Woman: Run, Hink! Run!
 => END
