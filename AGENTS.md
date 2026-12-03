@@ -29,8 +29,14 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - Design notes from the owner: `game/journey.txt` (story beats) and `game/ideas.txt` (ideas).
 - The work backlog is in GitHub issues (`gh issue list`). When the owner asks for issues only,
   create them and do not implement.
-- Music: tracks are listed in `game/autoloads/Tracks.cs` and played with `MusicManager.PlayTrack`
-  from a level's `_Ready`. The owner suggests generating new music with Solmara.
+- Music: tracks are listed in `game/autoloads/Tracks.cs`, with an `AudioStreamPlayer` each in
+  `autoloads/music_manager.tscn`, and played with `MusicManager.PlayTrack` from a level's `_Ready`.
+  The owner suggests making new music with Solmara. Its AI generator may not be built in; then
+  compose with its built-in synths (MIDI tracks, `write_notes`). Sources go in `music-src/`
+  (see its README). For a seamless loop set `loop=true`, `bpm` and `beat_count` in the mp3's
+  `.import`: Godot then wraps at the last beat, not at the file end.
+- Hometown's music depends on state: `SoftBall`, `VillageAttack` once `WellIsOpen`, and
+  `Underground` below the well (switched by the camera triggers in `Hometown.cs`).
 
 ## Verifying changes without a window
 
@@ -93,6 +99,10 @@ anything here that turns out to be wrong. Keep entries short and factual.
   (`addons/dialogue_manager/nodes/...`). The GDScript ones can't read C# `DialogueLine`s.
 - `CutsceneManager.PlayDialogueResource` awaits the addon's `dialogue_ended` signal.
   Short lines can be built at runtime with `create_resource_from_text`.
+- The dialogue balloon shows at the bottom; set `DialogueBalloon.ShowAtTop` while a line would
+  cover what it talks about (reset it after).
+- An `Interactible` with `PromptText` shows "C: <text>" (the real interact key, via
+  `InputHints.KeyFor`) instead of the speech bubble.
 
 ## Levels and tiles
 
