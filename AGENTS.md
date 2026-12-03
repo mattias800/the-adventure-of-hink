@@ -1,0 +1,107 @@
+# The Adventure of Hink — notes for agents
+
+A 2D pixel-art platformer with a top-down world map, built in Godot with C#.
+Hobby project, far from release.
+
+**Keep this file up to date.** When you learn something non-obvious about this
+project (a gotcha, a convention, a mechanic's numbers, a way to test, a
+decision the owner made), add it here in the same session. Fix or delete
+anything here that turns out to be wrong. Keep entries short and factual.
+
+## Engine and tooling
+
+- Godot **4.8 RC 1** (.NET build), C# on **.NET 10** (`net10.0`, `Godot.NET.Sdk/4.8.0-rc.1`).
+- The owner prefers the newest Godot build, betas and RCs included. When upgrading,
+  target the latest pre-release and bump `Godot.NET.Sdk` in `game/The-adventure-of-hink.csproj`
+  to match. Check GodotSharp's NuGet nuspec for the required .NET version.
+- The editor is installed at `/Applications/Godot_mono.app` (binary: `Contents/MacOS/Godot`).
+- The Godot project is in `game/`, not the repo root.
+- Build C#: `cd game && dotnet build`. There are about 11 old warnings; 0 errors is the bar.
+- Addon: Dialogue Manager 4.2.0 (`game/addons/dialogue_manager`). See "Dialogue" below.
+- Design notes from the owner: `game/journey.txt` (story beats) and `game/ideas.txt` (backlog).
+
+## Verifying changes without a window
+
+- Full import: `Godot --headless --import --path game`.
+- Run a scene: `Godot --headless --quit-after 100000 --path game res://some/scene.tscn`.
+  Leak warnings ("ObjectDB instances leaked", "RID ... leaked", "resources still in use")
+  at exit are noise.
+- For checks, write a throwaway scene and script in a folder like `game/_check/`, run it,
+  then **delete the folder** (also its generated `.uid` files). Never commit it.
+- The `GameManager` autoload quits the game unless the current scene's root is in group
+  `platformers` or `overworlds`. Give a throwaway scene's root one of those groups.
+- Headless frames run much faster than real time. Wait with `create_timer(...)`, not frame counts,
+  for anything time-based (typing text, animations).
+- To render a level to PNG (to check geometry), run without `--headless`, put the level in a
+  `SubViewport` with a `Camera2D`, and save `vp.get_texture().get_image()` after
+  `RenderingServer.frame_post_draw`.
+- Simulate a click on the dialogue balloon by emitting `gui_input` with an
+  `InputEventMouseButton` on its `%Balloon` control. The first click while text is typing
+  skips the typing.
+
+## Architecture
+
+- Autoloads (see `game/project.godot`): `GameManager` (scene loading, spawning, respawn),
+  `GameStateManager`, `CameraManager`, `CutsceneManager` (dialogue and transitions),
+  `MusicManager`, `UiManager`, `DialogueManager` (addon), `DialogueStateHelper`,
+  `DialogueState`, `GameSaveSlotManager`.
+- The **player node is a child of the `GameManager` autoload** and lives for the whole session.
+  `GameManager.AfterLoadingNewScene` moves it to a portal's or checkpoint's spawn position
+  and switches between the platform and overworld controllers.
+- **`GameStateManager.GameState` is replaced when a save slot loads.** Never cache a reference
+  to `GameState` or any part of it (such as `PlayerSkillsState`) in a long-lived node; read it
+  through `GameStateManager` each time. This caused "skills don't work after loading a save".
+- Game state classes are plain C# (JSON-serialized), not `GodotObject`s, so GDScript can't
+  read them. Dialogue reaches them through `DialogueStateHelper` (C#) and
+  `dialogue_state.gd`.
+- Stages are listed in `game/world/Stages.cs` (the `Stage` enum and map labels).
+- Scenes must have a root in group `platformers` (side-view levels) or `overworlds` (world map).
+
+## Dialogue (Dialogue Manager 4.x)
+
+- `.dialogue` files call functions on `DialogueState` without a prefix. This works because
+  `dialogue_manager/runtime/state_autoload_shortcuts` lists `DialogueState`. The 2.x key
+  `general/states` no longer works.
+- The custom balloon is `game/src/features/dialogue/Balloon.tscn` with `DialogueBalloon.cs`.
+  A C# balloon must use the C# `DialogueLabel` and `DialogueResponsesMenu` nodes
+  (`addons/dialogue_manager/nodes/...`). The GDScript ones can't read C# `DialogueLine`s.
+- `CutsceneManager.PlayDialogueResource` awaits the addon's `dialogue_ended` signal.
+  Short lines can be built at runtime with `create_resource_from_text`.
+
+## Levels and tiles
+
+- Tiles are 8×8 px. Side-view levels draw on a `Ground` `TileMapLayer` (terrain set 0:
+  `Ground`, `Grass`, `Bridge`).
+- Wall grab, climb, wall slide and wall jump only work on tiles whose `climbable` custom
+  data is `true` (`WallClimbableProvider`). If a tileset lacks the layer, nothing is climbable.
+  All three tilesets define it: `tilesets/Platform01.tres` (western forest, Hometown, `level_02`,
+  part of `underground_01`), `tilesets/platform01/platform_01.tres` (eastern forest, fields) and
+  `tilesets/underground1/underground1.tres`.
+- Like Celeste, walls are climbable by default: in `Platform01.tres` every solid tile of the
+  `Ground` and `Grass` terrains is climbable; bridges (one-way), spikes and non-terrain tiles
+  are not. Use a non-climbable tile on purpose when a wall should not be climbable.
+- The owner welcomes level design changes ("not holy", aim: Celeste-like). Propose and make them.
+- When saving a resource from a running game (not the editor) with `ResourceSaver.save`, UIDs
+  are dropped from the file header and `ext_resource` lines. Put them back before committing.
+- Movement numbers for level design (`PlatformController`, gravity 600 from project settings):
+  jump speed 150 gives about 19 px per jump, so jump plus double jump reaches about 37 px.
+  Climbing is 40 px/s with a 2 s grab limit, so a single climb covers at most about 80 px.
+  A wall that should require wall climb needs to be clearly over 37 px and well under 80 px.
+- To change tiles from a script, instantiate the level without adding it to the tree, use
+  `set_cells_terrain_connect` so edges autotile, and write the base64 of the layer's
+  `tile_map_data` back into that single line of the `.tscn`. This keeps the diff small.
+- Rooms are `Area2D`s under `Rooms` and drive the camera. Each room usually has a `Checkpoint`.
+
+## Portals and checkpoints
+
+- Portals implement `IPortal`. `BlockingPortal` (used on the world map) is a solid body whose
+  origin is where its label bubble shows. The player spawns at its `SpawnPoint` child marker,
+  so move that marker in the editor to change where you arrive.
+- Checkpoints are saved as their path within the level (`./Rooms/LeftRoom1/Checkpoint`),
+  because most are simply named `Checkpoint`. A save holding a bare name (older saves) falls
+  back to the first checkpoint with that name.
+
+## Git
+
+- The owner has asked for changes to be committed and pushed straight to `main`, in small,
+  focused commits with descriptive messages.
