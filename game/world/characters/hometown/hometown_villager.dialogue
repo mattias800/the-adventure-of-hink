@@ -86,21 +86,21 @@ else:
 ~ villager_man
 
 do villagers.met_in_forest = true
-Villager: Hi Hink, you're enjoying to forest too I see.
+Villager: Hi Hink, you're enjoying the forest too I see.
 Hink: Yes, I slept by a fire!
 Hink: What are you up to?
 Villager: I'm searching for truffles for the pigs!
-Villager: I saw something deeper into the forest earlier.
+Villager: But I saw something strange on my way here.
 Hink: Oh, what?
-Villager: Not sure, I couldn't get high enough.
-Villager: Looked like a treasure chest though.
+Villager: A swarm of bats, dragging a treasure chest into the eastern forest!
+Villager: I couldn't follow them, the path over there is too high for me.
 if not player_can_double_jump():
 	Hink: Really?? Some day when I can jump higher, I'll go looking for it!
 	Villager: Haha, yes you should!
 	Hink: See you later!
 else:
 	Hink: Really?? I just got double jump from grandpa!
-	Villager: What a coincident! You should go look for it!
+	Villager: What a coincidence! The eastern forest is just east of the village.
 	Hink: I will! See you later!
 
 => END
