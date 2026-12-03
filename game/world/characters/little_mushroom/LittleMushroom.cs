@@ -10,8 +10,6 @@ public partial class LittleMushroom : Node2D
     private AnimatedSprite2D _animatedSprite2D;
     private Talkable _talkable;
 
-    private Resource _resource;
-
     private GameManager _gameManager;
     private GameStateManager _gameStateManager;
     private CutsceneManager _cutsceneManager;
@@ -24,7 +22,6 @@ public partial class LittleMushroom : Node2D
 
         _animatedSprite2D = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
         _talkable = GetNode<Talkable>("Talkable");
-        _resource = GD.Load("res://world/characters/little_mushroom/little_mushroom.dialogue");
 
         _animatedSprite2D.Play("idle");
     }
