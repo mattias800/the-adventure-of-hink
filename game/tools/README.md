@@ -103,8 +103,8 @@ after `stone` and `erase`.
 `b` bridge, `S` stone, `M` masonry (dark bricks, solid, not climbable), `^ v < >` spikes (pointing
 up, down, left, right) on the level's `Spikes` layer, and decorations on its `Decor` layer: `,` grass,
 `*` flower, `o` rock, `m` mushroom, `t` stump, `~` hanging vine, and trees `T` `Y` (tall), `D`
-(dead), `P` (pine, 2 wide), drawn 3 cells up from the letter. `B` brick wall and `G` plank gate go
-on the `Backdrop` layer. `.` leaves the cell alone. `save_all` saves the layer and the `Spikes`,
+(dead), `P` (pine, 2 wide), drawn 3 cells up from the letter. `B` brick wall goes on the `Backdrop` layer,
+`G` plank gate on `Decor` with wall behind it. `.` leaves the cell alone. `save_all` saves the layer and the `Spikes`,
 `Decor` and `Backdrop` layers. Saving needs
 an existing `tile_map_data = PackedByteArray(...)` line in the scene; for a new layer write
 `PackedByteArray("AAA=")` first. Example: `world/world_01/left/broken_bridge/broken_bridge_map.txt`.

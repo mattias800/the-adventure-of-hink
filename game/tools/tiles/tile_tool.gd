@@ -16,9 +16,10 @@ extends Node
 ##                                  , grass  * flower  o rock  m mushroom  t stump  ~ hanging vine
 ##                                  T Y tall trees, D dead tree, P pine (2 wide): the letter is the
 ##                                  trunk's bottom cell, the tree grows 3 cells up from it
-##                                  B brick wall, G plank gate (on the Backdrop layer if there is
-##                                  one); anything else is left untouched (. empty). Give the Decor
-##                                  and Backdrop layers collision_enabled = false.
+##                                  B brick wall (on the Backdrop layer if there is one), G plank
+##                                  gate (on Decor, with wall behind it); anything else is left
+##                                  untouched (. empty). Give the Decor and Backdrop layers
+##                                  collision_enabled = false.
 ##   save                         write the layer's tile_map_data back into the .tscn
 ##   save_all                     save the layer and the level's Spikes, Decor and Backdrop layers
 ## After stone/erase, neighbouring terrain cells are re-autotiled so their edges match.
@@ -141,11 +142,14 @@ func _paint_map(origin: Vector2i, path: String) -> void:
 					else:
 						spikes.set_cell(c, SPIKES_SOURCE, Vector2i.ZERO, SPIKE_ALTERNATIVES[ch])
 				",", "*", "o", "m", "t", "~", "T", "Y", "D", "P", "B", "G":
-					var target := backdrop if ch in ["B", "G"] and backdrop != null else decor
+					var target := backdrop if ch == "B" and backdrop != null else decor
 					if target == null:
 						push_error("map has decorations but the level has no Decor layer")
 					else:
 						_paint_decor(target, c, ch)
+					if ch == "G" and backdrop != null:
+						# The planks have gaps: wall behind them.
+						_paint_decor(backdrop, c, "B")
 		y += 1
 	for t in by_terrain:
 		var cells: Array[Vector2i] = []
