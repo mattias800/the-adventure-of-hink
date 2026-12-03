@@ -96,6 +96,9 @@ public partial class PlatformController : Node2D
     private PlayerState _currentState;
     private GameStateManager _gameStateManager;
 
+    /// <summary>Name of the current movement state, e.g. "Idle" or "GrabbingWall". Used by the playtest bot.</summary>
+    public string CurrentStateName => _currentState?.Name;
+
     // Not cached: loading a save slot replaces GameState, and the player outlives that.
     private PlayerSkillsState PlayerSkillsState => _gameStateManager.GameState.PlayerState.PlayerSkillsState;
 

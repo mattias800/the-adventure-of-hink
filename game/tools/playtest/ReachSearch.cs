@@ -1,0 +1,259 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+
+namespace Theadventureofhink.tools.playtest;
+
+/// <summary>
+/// Finds a maneuver that takes the player from where they stand to a target spot, by trying candidates
+/// in the real game: run toward the target, jump when within some distance, hold jump for a while,
+/// maybe double jump, maybe delay steering, maybe grab and climb a wall, maybe dash.
+/// Each candidate starts from the same state (the player is teleported back and set idle), so the
+/// first one that lands on the target is a real, repeatable way to get there.
+/// </summary>
+public class ReachSearch
+{
+    public enum Result
+    {
+        Running,
+        Found,
+        NotFound
+    }
+
+    private record Plan(int D, int J1, int Dj, int HDelay, bool Grab, int DashAt, string DashDir);
+
+    private enum Phase
+    {
+        Settle,
+        Reset,
+        Run,
+        DeathWait
+    }
+
+    private const int MaxPlanFrames = 360;
+
+    private readonly PlaytestBot _bot;
+    private readonly Vector2 _target;
+    private readonly float _radius;
+    private readonly List<Plan> _plans = new();
+
+    private Phase _phase = Phase.Settle;
+    private int _phaseFrames;
+    private int _planIndex = -1;
+    private int _f;
+    private int _airStart = -1;
+    private bool _jumped;
+    private int _onTargetFrames;
+    private int _deathsBefore;
+    private float _lastX;
+    private int _stuckFrames;
+
+    public Vector2 Start { get; private set; }
+    public int Tries => _planIndex + 1;
+
+    public ReachSearch(PlaytestBot bot, Vector2 target, float radius, bool allowGrab, bool allowDash)
+    {
+        _bot = bot;
+        _target = target;
+        _radius = radius;
+
+        var dashes = new List<(int, string)> { (-1, "") };
+        if (allowDash)
+        {
+            foreach (var at in new[] { 1, 6, 12, 18 })
+            foreach (var dir in new[] { "h", "uh", "u" })
+                dashes.Add((at, dir));
+        }
+
+        foreach (var grab in allowGrab ? new[] { false, true } : new[] { false })
+        foreach (var (dashAt, dashDir) in dashes)
+        foreach (var dj in new[] { -1, 2, 6, 12, 20 })
+        foreach (var j1 in new[] { 0, 16, 10, 5 })
+        foreach (var d in new[] { 999, 0, 12, 24, 36, 48, 64, 80, 100 })
+        foreach (var hdelay in new[] { 0, 12 })
+        {
+            // Without a ground jump, the player just walks toward the target (and maybe off a ledge).
+            if (j1 == 0 && (d != 999 || hdelay != 0)) continue;
+            _plans.Add(new Plan(d, j1, dj, hdelay, grab, dashAt, dashDir));
+        }
+    }
+
+    public string Describe()
+    {
+        var p = _plans[_planIndex];
+        var s = p.J1 == 0 ? "walk/drop" : $"jump within {p.D}px, hold {p.J1}f";
+        if (p.Dj >= 0) s += $", double jump +{p.Dj}f";
+        if (p.HDelay > 0) s += $", steer after {p.HDelay}f";
+        if (p.Grab) s += ", grab/climb";
+        if (p.DashAt >= 0) s += $", dash {p.DashDir} at {p.DashAt}f";
+        return s;
+    }
+
+    public Result Step()
+    {
+        return StepInner();
+    }
+
+    private Result StepInner()
+    {
+        var player = _bot.PlayerNode;
+        _phaseFrames++;
+        switch (_phase)
+        {
+            case Phase.Settle:
+                _bot.HoldInput("none");
+                if (player.IsOnFloor() && player.Enabled && _phaseFrames > 3)
+                {
+                    Start = player.GlobalPosition;
+                    return NextPlan();
+                }
+
+                if (_phaseFrames > 180) return Result.NotFound;
+                return Result.Running;
+
+            case Phase.DeathWait:
+                _bot.HoldInput("none");
+                // Skip the death teleport animation.
+                foreach (var t in player.GetTree().GetProcessedTweens()) t.CustomStep(10);
+                if (player.Enabled && _phaseFrames > 10) return Reset();
+                return Result.Running;
+
+            case Phase.Reset:
+                _bot.HoldInput("none");
+                if (_phaseFrames >= 3)
+                {
+                    _phase = Phase.Run;
+                    _phaseFrames = 0;
+                    _f = 0;
+                    _airStart = -1;
+                    _jumped = false;
+                    _onTargetFrames = 0;
+                    _deathsBefore = _bot.Deaths;
+                    _lastX = player.GlobalPosition.X;
+                    _stuckFrames = 0;
+                }
+
+                return Result.Running;
+
+            default:
+                return RunPlan();
+        }
+    }
+
+    private Result NextPlan()
+    {
+        _planIndex++;
+        if (_planIndex >= _plans.Count) return Result.NotFound;
+        return Reset();
+    }
+
+    private Result Reset()
+    {
+        var player = _bot.PlayerNode;
+        player.GlobalPosition = Start;
+        player.Velocity = Vector2.Zero;
+        player.PlatformController.Enable();
+        _phase = Phase.Reset;
+        _phaseFrames = 0;
+        return Result.Running;
+    }
+
+    private Result RunPlan()
+    {
+        var player = _bot.PlayerNode;
+        var p = _plans[_planIndex];
+        var pos = player.GlobalPosition;
+
+        if (_bot.Deaths > _deathsBefore)
+        {
+            _phase = Phase.DeathWait;
+            _phaseFrames = 0;
+            return NextPlanAfterDeath();
+        }
+
+        var onFloor = player.IsOnFloor();
+        if (onFloor && Mathf.Abs(pos.X - _target.X) <= _radius && Mathf.Abs(pos.Y - _target.Y) <= _radius)
+        {
+            _onTargetFrames++;
+            if (_onTargetFrames >= 3)
+            {
+                _bot.HoldInput("none");
+                return Result.Found;
+            }
+        }
+        else
+        {
+            _onTargetFrames = 0;
+        }
+
+        _stuckFrames = Mathf.Abs(pos.X - _lastX) < 0.01f && onFloor ? _stuckFrames + 1 : 0;
+        _lastX = pos.X;
+        if (_f > MaxPlanFrames || _stuckFrames > 30 || pos.Y > Mathf.Max(Start.Y, _target.Y) + 80)
+        {
+            return NextPlan();
+        }
+
+        var dx = _target.X - pos.X;
+        var dir = Mathf.Abs(dx) > 1.0f ? (dx > 0 ? "right" : "left") : "";
+        var keys = new List<string>();
+
+        if (_bot.CurrentState == "GrabbingWall")
+        {
+            keys.Add("up");
+            keys.Add("grab");
+        }
+        else if (_airStart < 0)
+        {
+            if (!onFloor && _f > 0)
+            {
+                _airStart = _f; // Walked off a ledge.
+            }
+            else if (!_jumped && p.J1 > 0 && Mathf.Abs(dx) <= p.D)
+            {
+                _jumped = true;
+                _airStart = _f;
+                keys.Add("jump");
+                if (p.HDelay == 0 && dir != "") keys.Add(dir);
+            }
+            else if (dir != "")
+            {
+                keys.Add(dir);
+            }
+        }
+
+        if (_airStart >= 0 && _bot.CurrentState != "GrabbingWall" && !(_f == _airStart && _jumped))
+        {
+            var k = _f - _airStart;
+            if (_jumped && k < p.J1) keys.Add("jump");
+            var djAt = (_jumped ? p.J1 : 0) + p.Dj;
+            if (p.Dj >= 0 && k >= djAt && k < djAt + 14) keys.Add("jump");
+            if (k >= p.HDelay && dir != "") keys.Add(dir);
+            if (p.Grab) keys.Add("grab");
+            if (p.DashAt >= 0 && k == p.DashAt)
+            {
+                keys.Add("dash");
+                if (p.DashDir.Contains('u')) keys.Add("up");
+                if (!p.DashDir.Contains('h')) keys.Remove(dir);
+            }
+
+            if (onFloor && k > 2)
+            {
+                // Landed: keep walking toward the target, but no second jump.
+                keys.Clear();
+                if (dir != "") keys.Add(dir);
+            }
+        }
+
+        _bot.HoldInput(keys.Count == 0 ? "none" : string.Join('+', keys));
+        _f++;
+        return Result.Running;
+    }
+
+    private Result NextPlanAfterDeath()
+    {
+        _planIndex++;
+        if (_planIndex >= _plans.Count) return Result.NotFound;
+        // Reset happens once the death teleport is done (Phase.DeathWait).
+        return Result.Running;
+    }
+}
