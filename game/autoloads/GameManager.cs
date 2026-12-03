@@ -90,7 +90,10 @@ public partial class GameManager : Node
     public void SetCurrentCheckpointAndSave(Checkpoint checkpoint)
     {
         CurrentCheckpoint = checkpoint;
-        _gameStateManager.GameState.PlayerPositionState.LastCheckpointName = checkpoint.Name;
+        // Store the path within the level, since many checkpoints share the name "Checkpoint".
+        // The "./" prefix marks it as a path, also for checkpoints directly under the level root.
+        _gameStateManager.GameState.PlayerPositionState.LastCheckpointName =
+            "./" + GetTree().CurrentScene.GetPathTo(checkpoint);
         _gameSaveSlotManager.SaveGameToCurrentSlot();
     }
 
@@ -209,6 +212,18 @@ public partial class GameManager : Node
 
     private Checkpoint GetCheckpointByName(string name)
     {
+        if (string.IsNullOrEmpty(name))
+        {
+            return null;
+        }
+
+        // Saves store the checkpoint's path within the level, e.g. "./Rooms/LeftRoom1/Checkpoint".
+        if (name.Contains('/'))
+        {
+            return GetTree().CurrentScene.GetNodeOrNull<Checkpoint>(name);
+        }
+
+        // Older saves only stored the node name: use the first checkpoint with that name.
         var checkpoints = GetTree().GetNodesInGroup("checkpoints").OfType<Checkpoint>();
 
         foreach (var p in checkpoints)
