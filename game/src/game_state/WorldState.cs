@@ -8,4 +8,5 @@ public class WorldState
     public HometownWesternForestState HometownWesternForestState = new();
     public HometownState HometownState = new();
     public HometownUndergroundState HometownUndergroundState = new();
+    public BrokenBridgeState BrokenBridgeState = new();
 }

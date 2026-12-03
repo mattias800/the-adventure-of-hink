@@ -1,0 +1,26 @@
+# Issue #1: every gap in the broken bridge needs the dash (searched without it, from each edge).
+level res://world/world_01/left/broken_bridge/broken_bridge.tscn
+skills double_jump wall_jump climb dash
+state WorldState.BrokenBridgeState.HasSeenBrokenBridge true
+spawn 130,128
+waituntil floor max 60
+# The burned bridge.
+unreachable 268,132
+# The stone piers can't be climbed, so no grabbing a pier to skip the dash.
+teleport 410,128
+waituntil floor max 60
+unreachable 532,116
+teleport 540,112
+waituntil floor max 60
+unreachable 660,100
+teleport 668,96
+waituntil floor max 60
+unreachable 812,100
+# The bats.
+teleport 820,96
+waituntil floor max 60
+unreachable 1200,100
+# The stone step to the fort.
+teleport 1288,96
+waituntil floor max 60
+unreachable 1310,44

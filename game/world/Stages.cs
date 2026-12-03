@@ -13,7 +13,8 @@ public enum Stage
     HometownUnderground,
     WesternWindMill,
     WesternWindMillInterior,
-    TestStage
+    TestStage,
+    BrokenBridge
 }
 
 public static class Stages
@@ -96,6 +97,14 @@ public static class Stages
                 "Test forest",
                 "Test forest",
                 "res://world/world_01/level_02/level_02.tscn"
+            )
+        },
+        {
+            Stage.BrokenBridge,
+            new StageInfo(
+                "Broken bridge",
+                "Broken bridge",
+                "res://world/world_01/left/broken_bridge/broken_bridge.tscn"
             )
         }
     };

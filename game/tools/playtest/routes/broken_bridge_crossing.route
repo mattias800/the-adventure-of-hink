@@ -1,0 +1,44 @@
+# Issue #1: the broken bridge, played from the north bank to the fort and out to the south bank.
+# Every gap is crossed with the dash; broken_bridge_needs_dash.route proves it can't be done without.
+level res://world/world_01/left/broken_bridge/broken_bridge.tscn
+skills double_jump wall_jump climb dash
+state WorldState.Overworld01State.HasEverVisited true
+spawn NorthPortal
+dialogue
+expect said=They_burned_it_down flag=WorldState.BrokenBridgeState.HasSeenBrokenBridge
+# Room 1: the burned bridge.
+reach 130,132 r=4
+reach 268,132 dash
+# Room 2: the stone piers.
+reach 410,132 r=4
+reach 532,116 dash
+reach 540,116 r=3
+reach 660,100 dash
+reach 668,100 r=3
+reach 812,100 dash
+expect alive
+# Room 3: bounce on each bat, double jump at the top and dash onto the next one.
+reach 846,100 r=3
+hold right+jump 15
+hold right 10
+hold right until vy<-100 max 60
+hold right 29
+hold right+jump 15
+hold right+dash 2
+hold right until vy<-100 max 90
+hold right 29
+hold right+jump 15
+hold right+dash 2
+hold right until vy<-100 max 90
+hold right until floor max 90
+expect alive x>1180
+# Room 4: dash up the stone step, and on to the fort.
+reach 1288,100 r=4
+reach 1310,44 dash
+hold right until x>1430 max 120
+dialogue
+expect said=Where_did_all_the_soldiers_go flag=WorldState.BrokenBridgeState.HasReachedFort
+waituntil enabled max 120
+hold right until scene=res://world/overworld_01/overworld_01.tscn max 300
+waituntil enabled max 120
+expect y>255
