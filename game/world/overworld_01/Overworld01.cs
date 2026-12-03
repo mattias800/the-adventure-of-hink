@@ -59,14 +59,14 @@ public partial class Overworld01 : Node2D
         await Hink("Phew... I made it out.");
         await Hink("So the tunnel comes out under the old windmill.");
 
-        _cameraManager.SetCameraTarget(_villageView);
-        await Wait(1.5);
+        await _cameraManager.PanTo(_villageView, 3.5);
+        await Wait(1.0);
         await Hink("...");
         await Hink("The village... it's burning.");
         await Hink("Grandpa, everyone... I hope they're hiding somewhere safe.");
 
-        _cameraManager.SetCameraTarget(_gameManager.Player);
-        await Wait(1.0);
+        await _cameraManager.PanTo(_gameManager.Player, 2.5);
+        await Wait(0.5);
         await Hink("I can't fight them on my own.");
         await Hink("The old fort, south across the river! There are soldiers there.");
         await Hink("They have to help us!");

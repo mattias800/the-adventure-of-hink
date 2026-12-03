@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Threading.Tasks;
 using Godot;
 
 namespace Theadventureofhink.autoloads;
@@ -42,6 +43,9 @@ public partial class CameraManager : Node
     {
         Camera.SetCameraTarget(target);
     }
+
+    /// <summary>Slowly pans the camera to a target (see <see cref="Camera.PanTo"/>).</summary>
+    public Task PanTo(Node2D target, double seconds) => Camera.PanTo(target, seconds);
 
     public void SetCamera(Camera c)
     {

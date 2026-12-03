@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 using Theadventureofhink.autoloads;
 using Theadventureofhink.utils;
 
@@ -92,6 +93,21 @@ public partial class Camera : Camera2D
     {
         Target = t;
         LookAheadTarget = new Vector2(0, 0);
+    }
+
+    /// <summary>
+    /// Glides to a target over the given time, eased in and out, then keeps following it.
+    /// For cutscenes: the normal follow is a fast per-frame lerp.
+    /// </summary>
+    public async Task PanTo(Node2D target, double seconds)
+    {
+        State = CameraState.Idle;
+        var focus = ClampVec2ToLimits(target.GlobalPosition - _halfViewport);
+        var tween = CreateTween().SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+        tween.TweenProperty(this, "global_position", focus, seconds);
+        await ToSignal(tween, Tween.SignalName.Finished);
+        SetCameraTarget(target);
+        State = CameraState.FollowingPlayer;
     }
 
     public void JumpToTarget()
