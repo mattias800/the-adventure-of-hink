@@ -1,0 +1,14 @@
+# Issue #2: the exit shaft after the emerald (tiles x -3..-2, between the stone column and
+# the stone outer wall) is one way: you drop from LeftRoom4 into Room1's left pocket but
+# cannot climb back up.
+level res://world/world_01/center/hometown-western-forest/level_01.tscn
+skills double_jump wall_jump climb
+spawn Rooms/LeftRoom4/Checkpoint
+# Drop down the shaft from the top of the stone column.
+teleport -36,-88
+waituntil floor max 60
+reach -16,44 r=8
+# Back up is impossible from the ledge below the shaft and from the pillar top.
+unreachable -36,-84 r=24
+reach -48,68
+unreachable -36,-84 r=24

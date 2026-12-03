@@ -1,0 +1,25 @@
+# The western forest's left loop, the intended way (issue #2): through the wall-climb gate,
+# across LeftRoom1's low platforms over the spikes, back over the stone platforms B and A,
+# and out along the top to LeftRoom2.
+level res://world/world_01/center/hometown-western-forest/level_01.tscn
+skills double_jump wall_jump climb
+# Gate: Room1's left pocket, then climb the pillar into LeftRoom1.
+spawn -16,132
+waituntil floor max 60
+reach -48,68
+expect checkpoint=./Rooms/LeftRoom1/Checkpoint
+# Low platforms, right to left.
+reach -84,100
+reach -144,100
+reach -188,100
+reach -216,132
+reach -256,132
+reach -288,116
+reach -260,92
+reach -304,68
+# Back right over the stone platforms, up to the top and out.
+reach -240,52
+reach -160,52
+reach -200,28
+reach -336,28 r=8
+expect checkpoint=./Rooms/LeftRoom2/Checkpoint

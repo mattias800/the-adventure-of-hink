@@ -1,0 +1,11 @@
+# Issue #2: LeftRoom1 (the spike room after the wall-climb gate) must be crossed on the low
+# platforms. High platforms A and B are carved stone (not climbable), so no single maneuver
+# from the start, the block or the thin column may reach the top of A.
+level res://world/world_01/center/hometown-western-forest/level_01.tscn
+skills double_jump wall_jump climb
+spawn Rooms/LeftRoom1/Checkpoint
+unreachable -160,52 r=24
+reach -84,100
+unreachable -160,52 r=24
+reach -144,100
+unreachable -160,52 r=24
