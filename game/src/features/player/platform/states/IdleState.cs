@@ -25,6 +25,15 @@ public class IdleState(PlatformController controller) : PlayerState("Idle", cont
             Controller.DashesLeft = Controller.NumDashes;
             Controller.CoyoteTimeFromGroundLeft = Controller.CoyoteTimeLimit;
             Controller.EmitSignal(PlatformController.SignalName.PlayerStoppedMovingOnGround);
+
+            // Jump pressed on the very frame Hink walks off a ledge: a coyote jump, not lost.
+            if (Input.IsActionJustPressed("jump"))
+            {
+                Controller.TriggerJump(PlatformController.JumpSource.Ground);
+                Controller.Player.Velocity = new Vector2(direction * Controller.Speed, -Controller.JumpVelocity);
+                return;
+            }
+
             Controller.ChangeState(new FallingState(Controller));
         }
         else
