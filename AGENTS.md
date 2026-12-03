@@ -18,7 +18,11 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - The Godot project is in `game/`, not the repo root.
 - Build C#: `cd game && dotnet build`. There are about 11 old warnings; 0 errors is the bar.
 - Addon: Dialogue Manager 4.2.0 (`game/addons/dialogue_manager`). See "Dialogue" below.
-- Design notes from the owner: `game/journey.txt` (story beats) and `game/ideas.txt` (backlog).
+- Design notes from the owner: `game/journey.txt` (story beats) and `game/ideas.txt` (ideas).
+- The work backlog is in GitHub issues (`gh issue list`). When the owner asks for issues only,
+  create them and do not implement.
+- Music: tracks are listed in `game/autoloads/Tracks.cs` and played with `MusicManager.PlayTrack`
+  from a level's `_Ready`. The owner suggests generating new music with Solmara.
 
 ## Verifying changes without a window
 
@@ -53,6 +57,9 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - **`GameStateManager.GameState` is replaced when a save slot loads.** Never cache a reference
   to `GameState` or any part of it (such as `PlayerSkillsState`) in a long-lived node; read it
   through `GameStateManager` each time. This caused "skills don't work after loading a save".
+- Godot runs a child's `_Ready` before its parent's. If a parent configures a child in its own
+  `_Ready` (as `Emerald` sets its `Collectible`'s `Instance`), the child must defer anything that
+  depends on that config (`CallDeferred`).
 - Game state classes are plain C# (JSON-serialized), not `GodotObject`s, so GDScript can't
   read them. Dialogue reaches them through `DialogueStateHelper` (C#) and
   `dialogue_state.gd`.
