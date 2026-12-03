@@ -21,6 +21,12 @@ public partial class Collectible : Area2D
         _gameStateManager = GetNode<GameStateManager>(Singletons.GameStateManager);
         _sound = GetNode<AudioStreamPlayer2D>("Sound");
 
+        // Deferred: a parent like Emerald sets Instance in its own _Ready, which runs after ours.
+        CallDeferred(MethodName.RemoveIfAlreadyCollected);
+    }
+
+    private void RemoveIfAlreadyCollected()
+    {
         if (_gameStateManager.GameState.CollectiblesState.HasBeenCollected(Instance))
         {
             QueueFree();
