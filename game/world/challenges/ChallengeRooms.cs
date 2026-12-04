@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Theadventureofhink.autoloads;
+using Theadventureofhink.entities.challenge;
 using Theadventureofhink.game_state;
 
 namespace Theadventureofhink.world.challenges;
@@ -68,6 +69,12 @@ public partial class ChallengeRooms : Node2D
         }
 
         _timer.Text = FormatTime(_time);
+        var berryNodes = GetTree().GetNodesInGroup("berries");
+        if (berryNodes.Count > 0)
+        {
+            var got = berryNodes.OfType<Berry>().Count(b => b.Collected || b.Held);
+            _timer.Text += $"\n{got}/{berryNodes.Count} *";
+        }
 
         if (_titleTime > 0)
         {
@@ -110,6 +117,8 @@ public partial class ChallengeRooms : Node2D
     private void EnterRoom(int room)
     {
         _currentRoom = room;
+        // Berries carried out of the last room are kept.
+        GetTree().CallGroup("berries", "Keep");
         _gameStateManager.GameState.PlayerState.PlayerSkillsState.CanDash.SetValue(!NoDashRooms.Contains(room));
         // Flip blocks swap on every dash, also in other rooms: start each room from its designed state.
         GetTree().CallGroup("flip_blocks", "ResetState");
@@ -151,6 +160,12 @@ public partial class ChallengeRooms : Node2D
             $"Time  {FormatTime(_time)}",
             $"Deaths  {total}"
         };
+        var berries = GetTree().GetNodesInGroup("berries").OfType<Berry>().ToList();
+        if (berries.Count > 0)
+        {
+            GetTree().CallGroup("berries", "Keep");
+            lines.Add($"Berries  {berries.Count(b => b.Collected)} / {berries.Count}");
+        }
         if (total > 0)
         {
             var worst = _deathsPerRoom.OrderByDescending(kv => kv.Value).First();
@@ -185,7 +200,7 @@ public partial class ChallengeRooms : Node2D
     private void ShowPanel(string text)
     {
         var font = GD.Load<FontFile>("res://assets/fonts/PeaberryBase.ttf");
-        var panel = new ColorRect { Color = new Color(0, 0, 0, 0.7f), Position = new Vector2(70, 45), Size = new Vector2(180, 90) };
+        var panel = new ColorRect { Color = new Color(0, 0, 0, 0.7f), Position = new Vector2(70, 40), Size = new Vector2(180, 100) };
         _hud.AddChild(panel);
         var label = MakeLabel(font, Vector2.Zero);
         label.Size = panel.Size;

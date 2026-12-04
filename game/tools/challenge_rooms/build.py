@@ -23,7 +23,7 @@ MAP = os.path.join(GAME, 'world', 'challenges', 'challenge_rooms_map.txt')
 TILE = 8
 
 TILE_CHARS = set('#bSM^v<>')
-ENTITY_CHARS = set('@c=wjrukgE')
+ENTITY_CHARS = set('@c=wjrukgEzZFD*')
 
 
 class Room:
@@ -179,6 +179,10 @@ def write_scene(rooms):
         ('Script', 'res://entities/challenge/TouchSwitch.cs', None),
         ('Script', 'res://entities/challenge/SwitchGate.cs', None),
         ('Script', 'res://entities/challenge/GoalFlag.cs', None),
+        ('Script', 'res://entities/challenge/ZipMover.cs', None),
+        ('Script', 'res://entities/challenge/FallingBlock.cs', None),
+        ('Script', 'res://entities/challenge/DashBlock.cs', None),
+        ('Script', 'res://entities/challenge/Berry.cs', None),
     ]
     ids = {}
     out = ['[gd_scene format=3]', '']
@@ -298,6 +302,35 @@ def write_scene(rooms):
                       f'position = {v2(px + x * TILE, py + y * TILE)}',
                       f'script = {res("res://entities/challenge/SwitchGate.cs")}',
                       f'Size = {v2(w * TILE, h * TILE)}', '']
+        zips, ends = rects(r, 'z'), rects(r, 'Z')
+        if len(zips) != len(ends):
+            sys.exit(f'{r.file}: {len(zips)} zip movers (z) but {len(ends)} track ends (Z)')
+        for i, (x, y, w, h) in enumerate(zips, 1):
+            # Each zip mover goes to the nearest free track end of the same size, in its row or column.
+            same = [e for e in ends if e[2] == w and e[3] == h and (e[0] == x or e[1] == y)]
+            if not same:
+                sys.exit(f'{r.file}: no track end (Z) the size of the zip mover at {x},{y}')
+            e = min(same, key=lambda e: (e[0] - x) ** 2 + (e[1] - y) ** 2)
+            ends.remove(e)
+            nodes += [f'[node name="Zip{i}" type="Node2D" parent="{m}"]',
+                      f'position = {v2(px + x * TILE, py + y * TILE)}',
+                      f'script = {res("res://entities/challenge/ZipMover.cs")}',
+                      f'Size = {v2(w * TILE, h * TILE)}',
+                      f'Target = {v2((e[0] - x) * TILE, (e[1] - y) * TILE)}', '']
+        for i, (x, y, w, h) in enumerate(rects(r, 'F'), 1):
+            nodes += [f'[node name="Falling{i}" type="Node2D" parent="{m}"]',
+                      f'position = {v2(px + x * TILE, py + y * TILE)}',
+                      f'script = {res("res://entities/challenge/FallingBlock.cs")}',
+                      f'Size = {v2(w * TILE, h * TILE)}', '']
+        for i, (x, y, w, h) in enumerate(rects(r, 'D'), 1):
+            nodes += [f'[node name="DashBlock{i}" type="Node2D" parent="{m}"]',
+                      f'position = {v2(px + x * TILE, py + y * TILE)}',
+                      f'script = {res("res://entities/challenge/DashBlock.cs")}',
+                      f'Size = {v2(w * TILE, h * TILE)}', '']
+        for i, (x, y) in enumerate(cells(r, '*'), 1):
+            nodes += [f'[node name="Berry{i}" type="Node2D" parent="{m}"]',
+                      f'position = {v2(*center(x, y))}',
+                      f'script = {res("res://entities/challenge/Berry.cs")}', '']
         for i, (x, y) in enumerate(cells(r, 'E'), 1):
             gx, gy = px + x * TILE + 4, py + y * TILE + 8
             nodes += [f'[node name="Goal" type="Area2D" parent="{m}"]',
