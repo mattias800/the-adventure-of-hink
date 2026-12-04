@@ -59,6 +59,7 @@ public partial class PlatformController : Node2D
     public float WallGrabTimeLimit = 2.0f;
     public float WallClimbSpeed = 40.0f;
     public float CoyoteTimeLimit = 0.15f;
+    public float JumpBufferTime = 0.1f;
 
     public float Gravity;
 
@@ -90,6 +91,9 @@ public partial class PlatformController : Node2D
     public bool IsAgainstWall = false;
     public float CoyoteTimeFromGroundLeft;
     public float CoyoteTimeFromWallLeft;
+
+    /// <summary>Time left in which a jump pressed in the air, that did nothing, still jumps on landing.</summary>
+    public float JumpBufferLeft;
     public Vector2 NormalForLastWallTouched = Vector2.Zero;
     public float VelocityIntoWall;
 
@@ -112,7 +116,61 @@ public partial class PlatformController : Node2D
     public override void _PhysicsProcess(double delta)
     {
         _currentState?.PhysicsProcess(delta, PlayerSkillsState);
+        if (Player.IsOnWall())
+        {
+            // A coyote wall jump (just after letting go of a wall) pushes away from this wall.
+            NormalForLastWallTouched = Player.GetWallNormal();
+        }
+
         UpdatePlayerDirection();
+        UpdateTint();
+    }
+
+    /// <summary>
+    /// A jump pressed in the air is remembered for a moment (<see cref="JumpBufferTime"/>). Called by
+    /// the air states before they handle input; a jump that happens clears it again.
+    /// </summary>
+    public void BufferJump(double delta)
+    {
+        if (Input.IsActionJustPressed("jump"))
+        {
+            JumpBufferLeft = JumpBufferTime;
+        }
+        else if (JumpBufferLeft > 0)
+        {
+            JumpBufferLeft -= (float)delta;
+        }
+    }
+
+    /// <summary>A buffered jump fires on landing, as long as jump is still held (so it jumps full height).</summary>
+    public bool ConsumeBufferedJump()
+    {
+        var buffered = JumpBufferLeft > 0 && Input.IsActionPressed("jump");
+        JumpBufferLeft = 0;
+        return buffered;
+    }
+
+    /// <summary>
+    /// Shows what Hink has left, like Celeste's hair: a blue tint in the air once the dash is used,
+    /// and red flashes when his grip is about to give out.
+    /// </summary>
+    private void UpdateTint()
+    {
+        var tint = Colors.White;
+        if (Enabled && _currentState is GrabbingWallState && WallGrabTimeLeft < 0.6f)
+        {
+            if (Mathf.PosMod(Time.GetTicksMsec() / 100, 2) == 0)
+            {
+                tint = new Color(1f, 0.45f, 0.45f);
+            }
+        }
+        else if (Enabled && PlayerSkillsState.CanDash.Value && DashesLeft <= 0 && !Player.IsOnFloor() &&
+                 _currentState is not DashingState)
+        {
+            tint = new Color(0.55f, 0.7f, 1f);
+        }
+
+        AnimatedSprite.Modulate = tint;
     }
 
     public void ChangeState(PlayerState newState)
@@ -156,6 +214,7 @@ public partial class PlatformController : Node2D
 
     public void TriggerJump(JumpSource jumpSource)
     {
+        JumpBufferLeft = 0;
         switch (jumpSource)
         {
             case JumpSource.Ground:

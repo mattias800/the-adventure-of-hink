@@ -40,7 +40,10 @@ public class IdleState(PlatformController controller) : PlayerState("Idle", cont
         {
             bool isJumpAllowed = Controller.Player.IsOnFloor() || Controller.TimeSinceNoGround < 0.1;
 
-            if (Input.IsActionJustPressed("jump") && isJumpAllowed)
+            // A jump pressed just before landing counts too (jump buffering).
+            var jumpPressed = Input.IsActionJustPressed("jump") || Controller.ConsumeBufferedJump();
+
+            if (jumpPressed && isJumpAllowed)
             {
                 Controller.EmitSignal(PlatformController.SignalName.PlayerStoppedMovingOnGround);
                 Controller.TriggerJump(PlatformController.JumpSource.Ground);

@@ -20,6 +20,7 @@ public class JumpingState : PlayerState
 
     public override void PhysicsProcess(double delta, PlayerSkillsState playerSkillsState)
     {
+        Controller.BufferJump(delta);
         Controller.TimeUntilJumpVelocityResetAllowed -= (float)delta;
         Controller.TimeUntilJumpHorizontalControl -= (float)delta;
         Controller.Player.Velocity += new Vector2(0, Controller.Gravity * (float)delta);

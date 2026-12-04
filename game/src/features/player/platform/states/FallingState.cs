@@ -16,6 +16,7 @@ public class FallingState(PlatformController controller) : PlayerState("Falling"
 
     public override void PhysicsProcess(double delta, PlayerSkillsState playerSkillsState)
     {
+        Controller.BufferJump(delta);
         Controller.TimeUntilJumpVelocityResetAllowed -= (float)delta;
         Controller.TimeUntilJumpHorizontalControl -= (float)delta;
         Controller.TimeSinceNoGround += (float)delta;

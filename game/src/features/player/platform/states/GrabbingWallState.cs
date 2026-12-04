@@ -30,7 +30,8 @@ public class GrabbingWallState(PlatformController controller) : PlayerState("Gra
 
         if (ray.IsColliding() && !Controller.WallClimbableProvider.IsWallClimbable(ray, Controller.VelocityIntoWall))
         {
-            // Player is no longer in climbable wall.
+            // Player is no longer in climbable wall. A jump right after still counts as a wall jump.
+            Controller.CoyoteTimeFromWallLeft = Controller.CoyoteTimeLimit;
             Controller.ChangeState(new FallingState(Controller));
             return;
         }
