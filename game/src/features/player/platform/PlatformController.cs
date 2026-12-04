@@ -215,6 +215,10 @@ public partial class PlatformController : Node2D
     public void TriggerJump(JumpSource jumpSource)
     {
         JumpBufferLeft = 0;
+        // Any jump ends coyote time. Left running, it gave a free ground jump later in the fall
+        // (walk off a ledge, double jump at once, then jump again while falling).
+        CoyoteTimeFromGroundLeft = 0;
+        CoyoteTimeFromWallLeft = 0;
         switch (jumpSource)
         {
             case JumpSource.Ground:
@@ -249,6 +253,8 @@ public partial class PlatformController : Node2D
 
     public void TriggerDash()
     {
+        CoyoteTimeFromGroundLeft = 0;
+        CoyoteTimeFromWallLeft = 0;
         // DashingState.Enter sets the direction, plays the sound and uses up the dash.
         ChangeState(new DashingState(this));
     }

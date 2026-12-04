@@ -133,6 +133,16 @@ anything here that turns out to be wrong. Keep entries short and factual.
   Anything in group `reset_on_respawn` gets `ResetState()` on respawn and before each playtest
   search try.
 - Jumping on the frame Hink walks off a ledge is a coyote jump (it used to be lost).
+- Any jump or dash ends coyote time. Before, coyote time survived a double jump and gave a free
+  ground jump (full refill) later in the fall: the bot found it as a mid-air "refill" with nothing near.
+- Jump buffering: a jump pressed up to 0.1 s before landing (with no double jump left) fires on
+  landing if jump is still held. A coyote wall jump pushes away from the last wall touched
+  (`NormalForLastWallTouched` was never set, so it went straight up). Losing grip where grass meets
+  stone gives wall coyote time.
+- Stamina refills on every fresh grab (let go, grab again). A Celeste-style "only on the ground"
+  stamina broke the broken bridge's cliff climb, so it was kept as is: limit climbing with stone or
+  masonry, not with stamina.
+- Hink is tinted blue in the air once the dash is used, and flashes red when his grip is about to go.
 - The owner welcomes level design changes ("not holy", aim: Celeste-like). Propose and make them.
 - When saving a resource from a running game (not the editor) with `ResourceSaver.save`, UIDs
   are dropped from the file header and `ext_resource` lines. Put them back before committing.
