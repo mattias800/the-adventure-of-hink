@@ -32,6 +32,7 @@ Setup (anywhere in the file):
 | `skills double_jump wall_jump climb dash` / `skills all` | Skills to have. |
 | `state WorldState.HometownState.WellIsOpen true` | Set a `BooleanState` in the game state before the level loads. |
 | `allow_death` | Don't fail when the player dies. |
+| `origin Path/To/Node` | Positions in the route count from this node: the top-left corner of its rectangle collision shape (a room), or its position. Positions in logs are printed the same way. Keeps a room's route valid when the rooms before it move. |
 
 Commands (run in order):
 
@@ -48,6 +49,10 @@ Commands (run in order):
 | `teleport x,y` | Move the player. |
 | `log`, `trace N` | Print position, velocity and movement state (every other frame for `trace`). |
 | `shot NAME` | Save a screenshot (needs a window and `out=DIR`). |
+
+Positions (`x,y` in `spawn`, `teleport`, `reach`, `unreachable` and `near=`) can also be written
+`@col,row`: the centre of that tile cell, which is where Hink stands when the cell just above a floor.
+With `origin`, both forms and the `x`/`y` conditions are relative to it.
 
 Conditions: `x<N x>N y<=N vx>N vy<N`, `floor`, `wall`, `enabled`, `alive`, `state=GrabbingWall`,
 `near=x,y,r`, `checkpoint=./Rooms/Room/Checkpoint`, `gone=Path/To/Node` (collected or freed), `visible=Path/To/Node`,

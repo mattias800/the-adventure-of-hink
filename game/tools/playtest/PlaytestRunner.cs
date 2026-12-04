@@ -74,6 +74,11 @@ public partial class PlaytestBot : Node
     private string _level;
     private string _startPortal = "StartPortal";
     private string _spawn;
+
+    /// <summary>The "origin" node path: coordinates in the route are relative to it (see ResolveOrigin).</summary>
+    private string _originPath;
+
+    private Vector2 _origin;
     private readonly HashSet<string> _held = new();
     private string _shotPending;
 
@@ -147,6 +152,9 @@ public partial class PlaytestBot : Node
                     break;
                 case "spawn":
                     _spawn = p[1];
+                    break;
+                case "origin":
+                    _originPath = p[1];
                     break;
                 case "allow_death":
                     _allowDeath = true;
@@ -234,14 +242,14 @@ public partial class PlaytestBot : Node
 
     private void Spawn()
     {
+        ResolveOrigin();
         if (string.IsNullOrEmpty(_spawn)) return;
 
         Vector2 pos;
         var scene = GetTree().CurrentScene;
         if (_spawn.Contains(','))
         {
-            var xy = _spawn.Split(',');
-            pos = new Vector2(F(xy[0]), F(xy[1]));
+            pos = Point(_spawn);
         }
         else
         {
@@ -360,10 +368,9 @@ public partial class PlaytestBot : Node
                 // unreachable x,y ...: passes only when the whole search fails.
                 if (_commandFrame == 0)
                 {
-                    var xy = c[1].Split(',');
                     var opts = c.Skip(2).ToArray();
                     var r = opts.FirstOrDefault(o => o.StartsWith("r="));
-                    _reach = new ReachSearch(this, new Vector2(F(xy[0]), F(xy[1])), r != null ? F(r[2..]) : 6f,
+                    _reach = new ReachSearch(this, Point(c[1]), r != null ? F(r[2..]) : 6f,
                         allowGrab: !opts.Contains("nograb"),
                         allowDash: opts.Contains("dash"));
                 }
@@ -371,15 +378,16 @@ public partial class PlaytestBot : Node
                 var result = _reach.Step();
                 if (result == ReachSearch.Result.Running) return false;
                 var found = result == ReachSearch.Result.Found;
+                var from = Pos(_reach.Start);
                 if (c[0] == "reach")
                 {
                     if (found) Log($"reached {c[1]}: {_reach.Describe()} ({_reach.Tries} tries)");
-                    else Fail($"cannot reach {c[1]} from {_reach.Start} ({_reach.Tries} tries)");
+                    else Fail($"cannot reach {c[1]} from {from} ({_reach.Tries} tries)");
                 }
                 else
                 {
-                    if (found) Fail($"{c[1]} should be unreachable but: {_reach.Describe()} from {_reach.Start}");
-                    else Log($"ok: {c[1]} unreachable from {_reach.Start} ({_reach.Tries} tries)");
+                    if (found) Fail($"{c[1]} should be unreachable but: {_reach.Describe()} from {from}");
+                    else Log($"ok: {c[1]} unreachable from {from} ({_reach.Tries} tries)");
                 }
 
                 _reach = null;
@@ -390,8 +398,7 @@ public partial class PlaytestBot : Node
 
             case "teleport":
             {
-                var xy = c[1].Split(',');
-                Player.GlobalPosition = new Vector2(F(xy[0]), F(xy[1]));
+                Player.GlobalPosition = Point(c[1]);
                 Player.Velocity = Vector2.Zero;
                 return true;
             }
@@ -567,8 +574,9 @@ public partial class PlaytestBot : Node
         if (cond.StartsWith("near="))
         {
             // near=x,y,r
-            var p = cond[5..].Split(',');
-            return pos.DistanceTo(new Vector2(F(p[0]), F(p[1]))) <= F(p[2]);
+            var p = cond[5..];
+            var comma = p.LastIndexOf(',');
+            return pos.DistanceTo(Point(p[..comma])) <= F(p[(comma + 1)..]);
         }
 
         foreach (var op in new[] { "<=", ">=", "<", ">" })
@@ -579,8 +587,8 @@ public partial class PlaytestBot : Node
             var v = F(cond[(i + op.Length)..]);
             var a = axis switch
             {
-                "x" => pos.X,
-                "y" => pos.Y,
+                "x" => pos.X - _origin.X,
+                "y" => pos.Y - _origin.Y,
                 "vx" => Player.Velocity.X,
                 "vy" => Player.Velocity.Y,
                 _ => float.NaN
@@ -649,7 +657,47 @@ public partial class PlaytestBot : Node
 
     private string StateName() => Player.PlatformController?.CurrentStateName ?? "?";
 
-    private string Pos() => FormattableString.Invariant($"({Player.GlobalPosition.X:0.0}, {Player.GlobalPosition.Y:0.0})");
+    private string Pos() => Pos(Player.GlobalPosition);
+
+    /// <summary>A position as the route writes it: relative to the origin, if the route has one.</summary>
+    private string Pos(Vector2 global)
+    {
+        var p = global - _origin;
+        return FormattableString.Invariant($"({p.X:0.0}, {p.Y:0.0})");
+    }
+
+    /// <summary>
+    /// A point in the route: "x,y" in pixels, or "@col,row" for the centre of a tile cell (where Hink
+    /// stands when that cell is just above the floor). Both are relative to the origin, if any.
+    /// </summary>
+    private Vector2 Point(string s)
+    {
+        var cell = s.StartsWith('@');
+        var xy = (cell ? s[1..] : s).Split(',');
+        var v = new Vector2(F(xy[0]), F(xy[1]));
+        return _origin + (cell ? v * 8 + new Vector2(4, 4) : v);
+    }
+
+    /// <summary>
+    /// "origin Rooms/Room04": route coordinates count from the top-left corner of that node's rectangle
+    /// collision shape (a room), or from the node's position. Keeps a room's route valid when the
+    /// rooms before it move.
+    /// </summary>
+    private void ResolveOrigin()
+    {
+        if (string.IsNullOrEmpty(_originPath)) return;
+        var node = GetTree().CurrentScene.GetNodeOrNull<Node2D>(_originPath);
+        if (node == null)
+        {
+            Fail("origin node not found: " + _originPath);
+            return;
+        }
+
+        var shape = node.GetChildren().OfType<CollisionShape2D>().FirstOrDefault();
+        _origin = shape?.Shape is RectangleShape2D rect
+            ? shape.GlobalPosition - rect.Size / 2
+            : node.GlobalPosition;
+    }
 
     private static int Frames(string s) =>
         s.EndsWith('s') ? (int)Math.Round(F(s[..^1]) * 60) : int.Parse(s, CultureInfo.InvariantCulture);

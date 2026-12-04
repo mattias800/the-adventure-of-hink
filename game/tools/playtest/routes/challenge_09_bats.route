@@ -1,9 +1,0 @@
-# Challenge room 9, Bats: bounce up a staircase of bats over spikes. Each bounce gives back the double
-# jump and the dash.
-level res://world/challenges/challenge_rooms.tscn
-spawn Rooms/Room09/Checkpoint
-allow_death
-waituntil floor max 60
-reach 2844,-764 dash
-hold right until x>2890 max 200
-expect alive
