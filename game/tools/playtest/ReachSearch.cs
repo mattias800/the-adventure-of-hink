@@ -32,6 +32,9 @@ public class ReachSearch
 
     private const int MaxPlanFrames = 360;
 
+    /// <summary>Nodes with SaveSearchState() and RestoreSearchState(), called at the start of a search and before each try.</summary>
+    public const string SearchStateGroup = "search_state";
+
     private readonly PlaytestBot _bot;
     private readonly Vector2 _target;
     private readonly float _radius;
@@ -113,6 +116,9 @@ public class ReachSearch
                 if (player.IsOnFloor() && player.Enabled && _phaseFrames > 3)
                 {
                     Start = player.GlobalPosition;
+                    // Things whose state the player changes on the way (flip blocks, switches) are
+                    // put back to how they are now before every try, not to the level's start state.
+                    player.GetTree().CallGroup(SearchStateGroup, "SaveSearchState");
                     return NextPlan();
                 }
 
@@ -170,6 +176,7 @@ public class ReachSearch
         player.PlatformController.Enable();
         // Crumbled platforms come back, so every try sees the level as it was.
         player.GetTree().CallGroup("reset_on_respawn", "ResetState");
+        player.GetTree().CallGroup(SearchStateGroup, "RestoreSearchState");
         return Result.NotFound;
     }
 
@@ -181,6 +188,7 @@ public class ReachSearch
         player.PlatformController.Enable();
         // Crumbled platforms come back, so every try sees the level as it was.
         player.GetTree().CallGroup("reset_on_respawn", "ResetState");
+        player.GetTree().CallGroup(SearchStateGroup, "RestoreSearchState");
         _phase = Phase.Reset;
         _phaseFrames = 0;
         return Result.Running;

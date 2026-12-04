@@ -61,8 +61,10 @@ condition with `!` to negate it (`!visible=VillageSmoke`).
 `.dialogue` files are compiled when Godot imports them, not when a scene runs: after editing one,
 run `Godot --headless --import --path .` before playtesting, or the old text is used.
 
-The search starts each attempt by teleporting the player back and setting it idle, so it can't
-test things that depend on other moving objects' timing. A `reach` finds *one* single maneuver
+The search starts each attempt by teleporting the player back and setting it idle, calling
+`ResetState()` on group `reset_on_respawn` and then `RestoreSearchState()` on group `search_state`
+(state saved when the search started, such as which flip blocks are solid and which switches are lit).
+It can't test things that depend on other moving objects' timing. A `reach` finds *one* single maneuver
 (one ground jump plus double jump, grab or dash): chain several `reach` lines for longer paths.
 When the double jump or dash comes back mid-air (a bat, a jump pad, or a coyote jump after
 walking off a ledge), the maneuver's timeline restarts like a fresh ground jump. So `unreachable`
