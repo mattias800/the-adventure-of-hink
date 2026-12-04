@@ -1,0 +1,26 @@
+; title: Starry
+; entry: right 18
+; exit: top 4
+SSSS...SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSS...SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSS...SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+SDDDDDDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+SDDDDDDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+SDDDDDDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+SDDDDDDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+S.......................SSSS...........S
+S.......................SSSS...........S
+S.......................SSSS...........S
+S.*.....................SSSS...........S
+S.......................SSSS...........S
+S....DDDD...............SSSS...........S
+S....DDDD...............DDDD...........S
+S....DDDD...............DDDD...........S
+S....DDDD...............DDDD...........S
+S.......................DDDD...........S
+S.......................DDDD...........S
+S.......................DDDD............
+S.......................DDDD............
+S.......................DDDD.........@..
+S.............#########################S
+S^^^^^^^^^^^^^#########################S

@@ -1,0 +1,22 @@
+# Challenge room 8, Falling: falling blocks drop a moment after you land on them. Hop up a staircase
+# of them before each one falls, dash across to one more, and ride it down: a wall hangs from the
+# ceiling to just above the spikes, and only the block, landed on the spikes, lets you get under it.
+level res://world/challenges/challenge_rooms.tscn
+origin Rooms/Room08
+spawn Rooms/Room08/Checkpoint
+allow_death
+waituntil floor max 60
+reach @30,14 nograb
+reach @24,10 nograb
+reach @30,6 nograb
+reach @35,4 nograb
+log
+reach @15,7 dash r=10
+waituntil floor y>150 max 120
+log
+hold left+jump 4
+hold left+dash 3
+hold left until floor max 60
+log
+hold left until x<-4 max 60
+expect alive

@@ -1,0 +1,23 @@
+# Challenge room 9, Starry: dash into a starry block and you fly straight through it, coming out with
+# the dash back. A wall with a starry door, then a floating block over spikes and one in the
+# ceiling: come out of that one under the exit, not in the stone beside it.
+level res://world/challenges/challenge_rooms.tscn
+origin Rooms/Room09
+spawn Rooms/Room09/Checkpoint
+allow_death
+waituntil floor max 60
+# The wall can't be jumped or climbed: dash through the door.
+unreachable @18,20
+wait 10
+waituntil enabled max 300
+hold left until x<236 max 120
+hold left+jump 3
+hold left+dash 3
+hold left until floor max 60
+expect x<190
+# Up through both blocks, and out.
+reach @5,1 dash r=12
+hold jump 10
+hold none 1
+hold jump until y<-8 max 60
+expect alive

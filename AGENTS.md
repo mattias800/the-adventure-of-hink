@@ -178,11 +178,21 @@ anything here that turns out to be wrong. Keep entries short and factual.
 
 ## Challenge rooms
 
-- `world/challenges/`: a Celeste-style chapter of 14 single-screen rooms, built from ASCII maps by
+- `world/challenges/`: a Celeste-style chapter of 11 single-screen rooms, built from ASCII maps by
   `tools/challenge_rooms/build.py`. See `world/challenges/README.md` (playing, room format, rebuilding).
   Run the scene directly (F6); Tab / Shift+Tab skip rooms.
 - New mechanics in `entities/challenge/` (dash crystal, red/blue flip blocks that swap on every dash,
-  touch switches and a gate, goal flag) are drawn in code, no art.
+  touch switches and a gate, zip movers, falling blocks, starry blocks you dash through, berries,
+  goal flag) are drawn in code, no art.
+- Owner feedback on the first version: rooms were "start left, one challenge, go right" and 90% empty.
+  From room 4 on, every room has several steps, uses the whole screen and varies its entry and exit
+  sides. Keep new rooms that way.
+- Room routes start with `origin Rooms/RoomNN` and use `@col,row` cells, so they survive earlier rooms
+  moving. Rooms 1 to 3 still use absolute positions.
+- Spikes kill through a 6x6 box in the tile's middle, so spikes level with the floor beside them kill on
+  takeoff; put them a row lower. One-tile passages snag Hink (exactly his width): use two.
+- Riding a zip mover doesn't show in Hink's velocity: time a jump off it in frames, not with `vy<`.
+- A sideways dash carries about 50 px; vertical rises: jump 19, double jump 19, dash about 45.
 - An `Area2D` near the player must be on collision layer 0 (mask 1 to see the player): the player's
   squish rays collide with areas, and two areas on both sides would kill him.
 - Things the player changes on the way (flip blocks, switches) join group `search_state` with

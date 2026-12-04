@@ -1,0 +1,30 @@
+# Challenge room 6, Crumble: down a staircase of crumbling planks over spikes, past a wall that hangs
+# from the ceiling. A spiked pillar guards the exit: without the bat nothing gets over it (checked with
+# the bat removed); bouncing on the bat gives a fresh double jump and dash high enough to cross.
+level res://world/challenges/challenge_rooms.tscn
+origin Rooms/Room06
+spawn Rooms/Room06/Checkpoint
+allow_death
+waituntil floor max 60
+reach @29,7 nograb
+reach @23,10 nograb
+reach @15,13 nograb
+# Up, over and down onto the bat (it kills from the side, so come from above).
+hold left 4
+hold jump 12
+hold none 1
+hold jump 8
+hold up+dash 3
+hold left until x<94 max 60
+hold none until vy>30 max 60
+hold jump until vy<-100 max 60
+# The bounce, the double jump at the top, and a dash over the pillar.
+hold right+jump 10
+hold jump 2
+hold none 1
+hold jump 15
+hold left+dash 3
+hold left until floor max 120
+expect x<36
+hold left until x<-4 max 60
+expect alive

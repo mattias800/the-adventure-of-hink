@@ -1,0 +1,30 @@
+# Challenge room 7, Zip (no dash): zip movers shoot to the end of their track when you stand on them.
+# Ride one across the spikes, one up the shaft, and jump off the last one while it rises: that jump
+# carries its speed, and nothing else reaches the exit.
+level res://world/challenges/challenge_rooms.tscn
+origin Rooms/Room07
+spawn Rooms/Room07/Checkpoint
+allow_death
+waituntil floor max 60
+expect !skill=dash
+hold left until x<262 max 60
+hold none 4
+log
+waituntil x<90 max 120
+wait 4
+# Over to the next one before this one goes back.
+hold left+jump 12
+hold left 2
+hold left+jump until floor max 60
+hold none until y<60 max 120
+log
+# Along the top, down onto the last one, and jump while it rises.
+hold right until x>236 max 200
+hold right until floor y>80 max 60
+wait 14
+log
+hold jump until y<-8 max 60
+# Steer onto the ledge in the room above.
+hold jump+right until floor max 120
+log
+expect alive

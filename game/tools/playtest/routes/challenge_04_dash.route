@@ -1,0 +1,25 @@
+# Challenge room 4, Dash: a pit too wide to jump under a low ceiling (falling in is safe), then a
+# grass wall over spikes with a masonry band: climb to the band, let go, dash up, grab above.
+level res://world/challenges/challenge_rooms.tscn
+origin Rooms/Room04
+spawn Rooms/Room04/Checkpoint
+allow_death
+waituntil floor max 60
+expect skill=dash
+unreachable @25,17
+reach @25,17 dash
+log
+# Over the spikes to the wall, up to the masonry.
+hold right until x>223 max 60
+hold right+jump 14
+hold right 4
+hold right+jump+grab until state=GrabbingWall max 60
+log
+hold up+grab until !state=GrabbingWall max 200
+log
+hold up+dash 3
+hold right+up+grab until state=GrabbingWall max 30
+log
+hold up+grab until y<-2 max 200
+log
+expect alive

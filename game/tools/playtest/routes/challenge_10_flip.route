@@ -1,0 +1,31 @@
+# Challenge room 10, Flip: every dash swaps the red and blue blocks. Two switches open the gate in
+# front of the exit: one past the blocks over the spikes, one at the far end of the top, behind two
+# more blocks. On the way back the colours have swapped again.
+level res://world/challenges/challenge_rooms.tscn
+origin Rooms/Room10
+spawn Rooms/Room10/Checkpoint
+allow_death
+waituntil floor max 60
+reach @14,18 nograb
+reach @20,16 dash
+reach @26,18 dash
+reach @33,18
+# Climb the grass pillar onto the top shelf.
+hold right until wall max 60
+hold right+jump+grab until state=GrabbingWall max 40
+hold up+grab until !state=GrabbingWall max 200
+waituntil floor max 30
+log
+reach @25,8
+reach @16,9 dash
+reach @9,9 dash
+reach @2,8
+log
+# Back: the blocks have swapped again.
+reach @16,9 dash
+reach @25,8
+reach @35,8
+hold right+jump 14
+hold none 1
+hold right+jump until x>316 max 60
+expect alive

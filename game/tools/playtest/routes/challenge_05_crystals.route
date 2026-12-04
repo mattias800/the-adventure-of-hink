@@ -1,0 +1,31 @@
+# Challenge room 5, Crystals: three floors in an S. Bottom: one dash is not enough to cross the
+# spikes, a crystal gives a second. Middle: dash, crystal, dash to a grass wall. Top: back left over
+# spikes with two crystals, to the exit.
+level res://world/challenges/challenge_rooms.tscn
+origin Rooms/Room05
+spawn Rooms/Room05/Checkpoint
+allow_death
+waituntil floor max 60
+reach @32,20
+reach @9,20 dash r=16
+# Up the grass on the left, then a wall jump onto the middle floor.
+hold left until wall max 90
+hold left+jump+grab until state=GrabbingWall max 60
+hold up+grab until y<76 max 300
+hold right+jump 10
+hold right until floor max 60
+expect y<94
+# Middle floor: jump, dash, crystal, dash, grab the wall, climb on top.
+hold right until x>74 max 60
+hold right+jump 8
+hold right+dash 3
+hold right 8
+hold right+dash 3
+hold right+grab until state=GrabbingWall max 40
+hold up+grab until !state=GrabbingWall max 200
+waituntil floor max 60
+expect y<64
+# Top floor: off the edge, dash, two crystals, the exit.
+reach @3,5 dash r=16
+hold left+jump until x<-4 max 120
+expect alive

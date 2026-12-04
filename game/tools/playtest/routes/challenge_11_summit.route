@@ -1,0 +1,29 @@
+# Challenge room 11, Summit: a bit of everything on the way to the flag. Two crumbling planks, a dash
+# through the starry block in the wall, a crystal, a falling block, and the pillar with the flag.
+level res://world/challenges/challenge_rooms.tscn
+origin Rooms/Room11
+spawn Rooms/Room11/Checkpoint
+allow_death
+waituntil floor max 60
+reach @10,8 nograb
+reach @15,11 nograb
+# Through the starry block: it gives the dash back.
+hold right+jump 2
+hold right 2
+hold right+dash 3
+hold right until x>186 max 40
+log
+hold right 3
+hold up+dash 3
+hold right 6
+log
+hold right+dash 3
+hold none until floor max 60
+log
+# Off the falling block before it drops, onto the pillar and the flag.
+hold right+jump 12
+hold right 2
+hold right+jump until floor max 60
+log
+hold right until x>300 max 60
+expect alive
