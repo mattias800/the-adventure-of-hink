@@ -1,0 +1,26 @@
+; title: Flip Climb
+; entry: left 18
+; exit: right 2
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSS..........................S
+SSSSSSSSSSSSS...........................
+SSSSSSSSSSSSS...........................
+SSSSSSSSSSSSS...........................
+SSSSSSSSSSSSS........uuu..SSSSSSSSSSSSSS
+SSSSSSSSSSSSS.............SSSSSSSSSSSSSS
+SSSSSSSSSSSSS.............SSSSSSSSSSSSSS
+SSSSSSSSSSSSS.............SSSSSSSSSSSSSS
+SSSSSSSSSSSSS..rrr........SSSSSSSSSSSSSS
+SSSSSSSSSSSSS.............SSSSSSSSSSSSSS
+SSSSSSSSSSSSS.............SSSSSSSSSSSSSS
+SSSSSSSSSSSSS.............SSSSSSSSSSSSSS
+SSSSSSSSSSSSS........uuu..SSSSSSSSSSSSSS
+SSSSSSSSSSSSS.............SSSSSSSSSSSSSS
+SSSSSSSSSSSSS.............SSSSSSSSSSSSSS
+S.........................SSSSSSSSSSSSSS
+S..............rrr........SSSSSSSSSSSSSS
+..........................SSSSSSSSSSSSSS
+..........................SSSSSSSSSSSSSS
+...@......................SSSSSSSSSSSSSS
+########################################
+########################################

@@ -110,3 +110,14 @@ up, down, left, right) on the level's `Spikes` layer, and decorations on its `De
 `Decor` and `Backdrop` layers. Saving needs
 an existing `tile_map_data = PackedByteArray(...)` line in the scene; for a new layer write
 `PackedByteArray("AAA=")` first. Example: `world/world_01/left/broken_bridge/broken_bridge_map.txt`.
+
+## Challenge rooms builder (`tools/challenge_rooms/`)
+
+Builds `world/challenges/challenge_rooms.tscn` from the ASCII room maps in `world/challenges/rooms/`:
+places the rooms one after another, adds rooms, checkpoints and entities, then paints the tiles with
+the tile tool. See `world/challenges/README.md`.
+
+```sh
+GODOT=/path/to/Godot python3 tools/challenge_rooms/build.py --paint
+python3 tools/challenge_rooms/build.py --dry     # check the maps and print where each room is
+```

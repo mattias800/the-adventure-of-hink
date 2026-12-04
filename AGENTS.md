@@ -176,6 +176,25 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - Grabbing a climbable wall gives the dash back, and so does a wall jump. With masonry bands in a
   grass wall: climb to the band, let go, dash up (about 50 px) and grab the grass above.
 
+## Challenge rooms
+
+- `world/challenges/`: a Celeste-style chapter of 14 single-screen rooms, built from ASCII maps by
+  `tools/challenge_rooms/build.py`. See `world/challenges/README.md` (playing, room format, rebuilding).
+  Run the scene directly (F6); Tab / Shift+Tab skip rooms.
+- New mechanics in `entities/challenge/` (dash crystal, red/blue flip blocks that swap on every dash,
+  touch switches and a gate, goal flag) are drawn in code, no art.
+- An `Area2D` near the player must be on collision layer 0 (mask 1 to see the player): the player's
+  squish rays collide with areas, and two areas on both sides would kill him.
+- Things the player changes on the way (flip blocks, switches) join group `search_state` with
+  `SaveSearchState()` / `RestoreSearchState()`: the playtest search saves them when it starts and
+  restores them before each try. `reset_on_respawn` alone would put them back to the level's start
+  state before every try, so the bot would solve a different room.
+- To prove a platform or object is needed, remove it from the room map, rebuild, run `unreachable`,
+  and put it back.
+- The search tries one dash direction per plan, so a room that needs dashes in different directions
+  (crystal chains) is scripted with `hold` lines and `log` to tune. A dash takes about 9 frames to
+  end: a dash pressed before that is ignored, so put `hold <dir> 6` or more between two dashes.
+
 ## Portals and checkpoints
 
 - Portals implement `IPortal`. `BlockingPortal` (used on the world map) is a solid body whose
