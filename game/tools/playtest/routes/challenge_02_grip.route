@@ -1,0 +1,13 @@
+# Challenge room 2, Grip: the plateau under the exit has a stone face; climb the grass pillar instead.
+level res://world/challenges/challenge_rooms.tscn
+spawn Rooms/Room02/Checkpoint
+waituntil floor max 60
+reach 380,148
+reach 540,148
+unreachable 588,68
+teleport 380,148
+waituntil floor max 60
+reach 460,60
+reach 588,68
+hold right until x>650 max 200
+expect alive

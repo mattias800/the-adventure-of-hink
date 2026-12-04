@@ -1,0 +1,17 @@
+# Challenge room 4, Leap: the dash. A pit too wide to jump (falling in is safe), then an up-dash
+# over spikes to a stone ledge.
+level res://world/challenges/challenge_rooms.tscn
+spawn Rooms/Room04/Checkpoint
+allow_death
+waituntil floor max 60
+expect skill=dash
+unreachable 1172,-212
+reach 1172,-212 dash
+unreachable 1260,-276
+wait 10
+waituntil enabled max 300
+teleport 1172,-212
+waituntil floor max 60
+reach 1260,-276 dash
+hold right until x>1290 max 200
+expect alive

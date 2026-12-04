@@ -1,0 +1,14 @@
+# Challenge room 12, Swap: red and blue platforms over spikes. Jump toward the ghost platform and dash:
+# it turns solid (and the one you left vanishes).
+level res://world/challenges/challenge_rooms.tscn
+spawn Rooms/Room12/Checkpoint
+allow_death
+waituntil floor max 60
+reach 3604,-772
+unreachable 3660,-788 nograb
+reach 3660,-788 dash
+reach 3716,-772 dash
+reach 3764,-796 dash
+reach 3812,-764
+hold right until x>3850 max 200
+expect alive

@@ -1,0 +1,33 @@
+# Challenge room 10, Errands: the gate opens when both switches are lit. One is on the stone shelf
+# behind you (climb the pillar), the other hangs over the spikes.
+# (The search resets switches before every try, so all after the first climb is scripted.)
+level res://world/challenges/challenge_rooms.tscn
+spawn Rooms/Room10/Checkpoint
+allow_death
+waituntil floor max 60
+reach 2988,-852
+# Hop left onto the shelf and light the first switch.
+hold left+jump 16
+hold left until floor max 60
+hold left until x<2912 max 60
+expect alive y<-850
+# Back onto the pillar, then down its far side.
+hold right until x>2938 max 60
+hold right+jump 16
+hold right 2
+hold right+jump 12
+hold right until floor max 60
+expect alive y<-850 x>2970
+hold right until x>3012 max 60
+waituntil floor max 90
+expect alive y>-770 x>3000
+# Jump, double jump, dash up-right through the second switch, then drift onto the far side.
+hold right until x>3014 max 30
+hold right+jump 16
+hold right 2
+hold right+jump 14
+hold right+up+dash 3
+hold right until floor max 120
+expect alive x>3130
+hold right until x>3220 max 200
+expect alive x>3220

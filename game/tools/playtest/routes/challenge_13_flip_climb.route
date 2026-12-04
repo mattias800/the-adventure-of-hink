@@ -1,0 +1,14 @@
+# Challenge room 13, Flip Climb: jump up through the ghost platform above, then dash so it turns solid
+# under you. Up the shaft, colour by colour.
+level res://world/challenges/challenge_rooms.tscn
+spawn Rooms/Room13/Checkpoint
+allow_death
+waituntil floor max 60
+reach 3972,-796
+unreachable 4020,-828 nograb
+reach 4020,-828 dash
+reach 3972,-860 dash
+reach 4020,-892 dash
+reach 4084,-892
+hold right until x>4170 max 200
+expect alive

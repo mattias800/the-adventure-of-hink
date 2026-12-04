@@ -1,0 +1,12 @@
+# Challenge room 6, Crystal: a gap too wide for one dash, with a crystal halfway (falling in is safe),
+# then up to a stone ledge over spikes with a second crystal.
+level res://world/challenges/challenge_rooms.tscn
+spawn Rooms/Room06/Checkpoint
+allow_death
+waituntil floor max 60
+reach 1812,-404 dash
+hold left until x<1806 max 30
+waituntil floor max 30
+reach 1892,-476 dash
+hold right until x>1930 max 200
+expect alive

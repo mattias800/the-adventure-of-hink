@@ -1,0 +1,23 @@
+# Challenge room 11, Flip: every dash swaps red and blue blocks. Dash through the red wall (the blue
+# one turns solid), then through the blue one. Last, a red wall with a blue one right behind it: dash,
+# take the crystal between them, dash again.
+level res://world/challenges/challenge_rooms.tscn
+spawn Rooms/Room11/Checkpoint
+allow_death
+waituntil floor max 60
+hold right until wall max 120
+expect x<3320
+reach 3364,-764 dash
+hold right until wall max 120
+expect x<3420
+hold right+jump 6
+hold right+dash 3
+hold right until wall max 120
+hold right until floor max 60
+expect alive x>3440 x<3460
+hold right+jump 6
+hold right+dash 3
+hold right 8
+hold right+dash 3
+hold right until x>3530 max 120
+expect alive x>3530

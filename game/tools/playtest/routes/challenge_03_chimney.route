@@ -1,0 +1,30 @@
+# Challenge room 3, Chimney: climb the shaft. Stone bands send you to the other wall; rest on the bridges.
+level res://world/challenges/challenge_rooms.tscn
+spawn Rooms/Room03/Checkpoint
+waituntil floor max 60
+expect !skill=dash
+# Up the right wall, then a wall jump and a double jump to the left bridge.
+hold right until wall max 120
+hold right+jump+grab until state=GrabbingWall max 40
+hold up+grab until !state=GrabbingWall max 200
+log
+hold left+jump 12
+hold left 4
+hold left+jump 12
+hold left until floor max 60
+log
+# Up the left wall from the bridge, then across to the right bridge.
+hold left+jump+grab until state=GrabbingWall max 40
+hold up+grab until !state=GrabbingWall max 200
+log
+hold right+jump 12
+hold right 4
+hold right+jump 12
+hold right until floor max 60
+log
+# Up the right wall to the top, and out.
+hold right+jump+grab until state=GrabbingWall max 40
+hold up+grab until !state=GrabbingWall max 300
+log
+hold right until x>970 max 200
+expect alive

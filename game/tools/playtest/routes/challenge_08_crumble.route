@@ -1,0 +1,13 @@
+# Challenge room 8, Crumble: planks over spikes break soon after you land, and spikes in the ceiling
+# keep the hops low. Keep moving, up to the stone ledge.
+level res://world/challenges/challenge_rooms.tscn
+spawn Rooms/Room08/Checkpoint
+allow_death
+waituntil floor max 60
+reach 2324,-620
+reach 2372,-644
+reach 2420,-620
+reach 2468,-652
+reach 2532,-676
+hold right until x>2570 max 200
+expect alive

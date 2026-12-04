@@ -1,0 +1,9 @@
+# Challenge room 1, First Steps: a 4-tile step needs the double jump, then a spike pit.
+level res://world/challenges/challenge_rooms.tscn
+spawn Rooms/Room01/Checkpoint
+waituntil floor max 60
+expect !skill=dash
+reach 108,116
+reach 228,116
+hold right until x>330 max 200
+expect alive
