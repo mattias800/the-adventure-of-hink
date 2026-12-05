@@ -85,6 +85,9 @@ cell Hink stands in), `c` crystal, `=` crumbling planks (a run is one plank), `w
 Things learnt while building them:
 - Spikes kill through a 6×6 box in the middle of the tile. Spikes level with a floor you stand on,
   right next to it, kill on takeoff: put them a row lower than the floor beside them.
+- The owner found the hardness in tight spike margins frustrating, not fun (room 5's top floor had
+  four rows of air between spikes and ceiling). Make the maneuver the challenge: give a dash
+  corridor over spikes at least five rows of air, and keep the spikes a row below the ledges.
 - Leave at least two tiles for any passage Hink climbs or falls through: one tile is exactly his
   width, and he gets stuck on its corners.
 - A horizontal dash carries only about 50 px, so crystals in a chain sit 6 or 7 tiles apart.

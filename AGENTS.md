@@ -191,6 +191,8 @@ anything here that turns out to be wrong. Keep entries short and factual.
   moving. Rooms 1 to 3 still use absolute positions.
 - Spikes kill through a 6x6 box in the tile's middle, so spikes level with the floor beside them kill on
   takeoff; put them a row lower. One-tile passages snag Hink (exactly his width): use two.
+- Owner feedback: rooms were too hard only because of tiny margins over spikes. Make the maneuver the
+  challenge, not the pixel margin: at least five rows of air in a dash corridor over spikes.
 - Riding a zip mover doesn't show in Hink's velocity: time a jump off it in frames, not with `vy<`.
 - A sideways dash carries about 50 px; vertical rises: jump 19, double jump 19, dash about 45.
 - An `Area2D` near the player must be on collision layer 0 (mask 1 to see the player): the player's
