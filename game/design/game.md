@@ -74,14 +74,7 @@ soldiers left. Grandpa: "You sure are growing up fast!"
 - **Grandpa knew.** He is one of the last who remembers what the emblems are for, which is why the
   attackers take him: they need him to find the rest. He hid in the cellar ("I'll find you when this
   is over"), and he's gone when Hink comes back.
-- **Act 1, the village** (done): the basics, the attack, the escape, the dash.
-- **Act 2, the fort:** the soldiers have gone to the mountains. Hink finds the boomerang emblem in
-  the armory.
-- **Act 3, the mountains:** the attackers' dig site. Hink rescues grandpa, who tells him the truth:
-  the goal grows from "save grandpa" to "save everything".
-- **Act 4, the open map:** gather or protect the remaining emblems. Some lizardfolk may become
-  allies. The optional regions open.
-- **Act 5, inside the mountain:** the finale, every mechanic combined.
+- The acts, chapter by chapter: see the **chapter outline** below.
 
 The heavier undercurrent, under light dialogue: **growing up** (Hink never gets his ceremony and
 earns his emblems himself), **forgotten traditions** (a ritual everyone performs and nobody
@@ -114,14 +107,7 @@ The proposal does the same:
   crystals, flip blocks, switches and gates, zip movers, falling blocks, starry blocks, jump pads,
   moving platforms.
 
-| Region | Mechanics |
-|---|---|
-| Forest, village | the basics |
-| River and gorge | crumbling planks, bats, maybe water currents |
-| The fort | switches and gates, flip blocks, the boomerang |
-| The mountains | wind (`ideas.txt`), zip movers as lifts and mine carts, falling rocks |
-| Caves and ruins | starry blocks as "relic stone", crystals, darkness |
-| The finale | all of them |
+Which chapter brings which mechanic: see the **chapter outline**.
 
 ### The saw blade boomerang
 
@@ -133,12 +119,96 @@ A platforming tool more than a weapon:
 - **It cuts ropes**: drops bridges, releases counterweights and platforms.
 - **Later upgrade:** recall it in mid-flight, or let it pull Hink (the hookshot idea).
 
+## Chapter outline
+
+*Proposal, for the owner to review (2026-12-06).* The whole game at a glance, so pacing, the order
+mechanics come in and the story beats can be checked before anything is built. Room counts are the
+main path; each chapter also has 2 or 3 emeralds and a sealed door of hard rooms.
+
+| # | Chapter | Act | New mechanics | Emblem | Rooms | Status |
+|---|---|---|---|---|---|---|
+| 1 | Home | 1 | the basics, bats, jump pads, moving platforms | double jump, wall jump + climb, dash | ~25 | exists |
+| 2 | The broken bridge | 2 | crumbling planks, masonry | | ~10 | exists (5 rooms) |
+| 3 | The old fort | 2 | switches and gates, flip blocks, the boomerang | boomerang | ~12 | |
+| - | Interlude: the village | 2 | | | - | |
+| 4 | The mountain pass | 3 | wind, dash crystals | | ~10 | |
+| 5 | The dig site | 3 | zip movers (mine carts, lifts), falling blocks (cave-ins), cutting ropes | | ~12 | |
+| 6 | The sunken ruins | 4 | starry blocks (relic stone), darkness | | ~8 | |
+| 7 | The dying north | 4 | platforms that fade on a timer | | ~8 | |
+| 8 | The storm peak | 4 | strong wind, the boomerang upgrade | boomerang pull | ~8 | |
+| 9 | Inside the mountain | 5 | everything; then no emblems | (all lost) | ~12 | |
+
+About 100 main-path rooms, of which about 30 exist. Chapters 6 to 8 can be played in any order: the
+map opens up there, Chrono Trigger style. The lizardfolk (the scout, archer, spearman and gladiator
+sprites exist) are mostly met in cutscenes, since the platforming has no combat.
+
+### Chapter by chapter
+
+**1. Home** (exists: western forest, village, eastern forest, fields, underground, windmill).
+Hink gets his first emblems, the village is attacked, he escapes through the well and finds the dash.
+*To add:* hints of the larger story. A small tremor while grandpa talks about the ceremony, grandpa
+being vague about what the emblems are for, and old carvings in the underground that look like the
+emblems.
+
+**2. The broken bridge** (exists). The attackers burned the bridge behind them. Down the gorge,
+across the river, up to the fort. *To add:* grow it from 5 to about 10 rooms with the same ideas.
+
+**3. The old fort.** Silent, gate shut. Hink gets in over the walls. Inside: signs of a fight, and the
+soldiers gone north. Fort machinery: switches open gates, and red and blue blocks are the fort's
+old mechanism (re-skinned flip blocks). In the armory, a **young lizardfolk scout** is trapped under
+rubble from a tremor, trying to take the boomerang emblem. Hink frees them; they run. Hink takes the
+boomerang: the second half of the chapter uses it on switches and wooden walls. From the lookout,
+smoke over the north-east mountains.
+
+**Interlude: the village.** Hink goes home. The fires are out and the survivors are back, but the
+cellar is empty: grandpa was taken. The first rebuilding starts (the emerald payoff). A short story
+stop, no rooms.
+
+**4. The mountain pass.** Wind pushes Hink, and crystals glow in the rock (proposal: the seal's
+power leaking out, which ties the crystals to the story). The soldiers' camp: they are getting ready
+to attack the dig site, and their captain talks about the lizardfolk as monsters (fear of strangers).
+Hink goes on alone.
+
+**5. The dig site.** The lizardfolk are digging into the old ruins and forcing grandpa to guide them.
+Mine carts and lifts (zip movers), cave-ins (falling blocks), and the boomerang cuts ropes. A big
+tremor traps lizardfolk and Hink alike; the scout from the fort helps Hink and grandpa out. Grandpa
+tells the truth: the emblems, the seal, the wardens. Three keystones of the seal must be renewed
+before it fails. The lizardfolk elder agrees, uneasily: the goals start to line up.
+
+**6. The sunken ruins** (any order). A flooded city of the old people, the first keystone. Relic
+stone you dash through (starry blocks) and dark halls lit by Hink's own glow or the crystals.
+
+**7. The dying north** (any order). The lizardfolk's homeland, with the scout along. The ground is
+dying: platforms fade and come back on a timer. The second keystone, and the scout's goodbye to
+their home: a quiet, serious chapter.
+
+**8. The storm peak** (any order). The highest point of the map, in a storm: strong gusts. The
+boomerang's upgrade (it pulls Hink to where it sticks) and the third keystone.
+
+**9. Inside the mountain.** Soldiers, lizardfolk, Hink and grandpa at the mountain together. Down
+through the old people's halls, every mechanic combined, to the seal. Grandpa uses the emblems to
+remake it and stays below as the warden. Hink climbs out without his emblems: easy rooms, plain
+jump. Epilogue: the rebuilt village, with the lizardfolk's houses beside it. After the credits, back
+on the map before the finale with the emblems, for the optional content.
+
+**Optional content:** a sealed door in every chapter (hard), emerald detours (a bit harder than the
+main path), and a post-game set (insane), opened after the credits.
+
+### Building it: the skeleton first
+
+Before any chapter is finished, build a **playable skeleton of the whole game**: every new chapter
+as 3 to 5 plain rooms (built with the room builder, tested by the bot), the world map connections,
+and the cutscenes as placeholder text. Then the owner can play from the village to the ending and
+judge the pacing and the story before the real levels are built. After that, chapters are finished
+one at a time, in order: real rooms, real cutscenes, then art and music, then a playtest with
+someone who hasn't seen it.
+
 ## Making levels
 
 Rooms are ASCII maps, the tools paint them, and the playtest bot plays them and proves the skips are
-closed. With a main path of about 3 hours, that is something like **6 to 8 chapters of 12 to 15 rooms**,
-plus optional rooms. Build
-chapters as chains of rooms, like the challenge rooms, and do the art separately.
+closed. With a main path of about 3 hours, that is about **100 rooms in 9 chapters** (see the outline),
+plus optional rooms. Build chapters as chains of rooms, like the challenge rooms, and do the art
+separately.
 
 ## The owner's answers
 
