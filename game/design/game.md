@@ -91,14 +91,19 @@ A platforming tool more than a weapon:
 ## Making levels
 
 Rooms are ASCII maps, the tools paint them, and the playtest bot plays them and proves the skips are
-closed. That makes something like **6 chapters of about 12 rooms** realistic for one person. Build
+closed. With a main path of about 3 hours, that is something like **6 to 8 chapters of 12 to 15 rooms**,
+plus optional rooms. Build
 chapters as chains of rooms, like the challenge rooms, and do the art separately.
 
 ## Open questions
 
 Only the owner can answer these. Rough answers are enough.
 
-1. **Length:** about 2, 5 or 10 hours? This decides almost everything else.
+1. **Length:** *Leaning (owner, 2026-12-06):* about 5 hours. 2 hours would keep the scope small, but
+   a game finished in under 2 hours can be refunded on Steam after playing it all. Proposal: a main
+   path of about 3 hours (about 80 to 100 rooms at 1 to 3 minutes each for a first-time player), and
+   optional rooms and emeralds that take thorough players to 5 or more. To check the numbers, time
+   real playthroughs (the challenge rooms show time and deaths).
 2. **Difficulty:** Celeste-hard all the way, or a gentle main path with hard optional rooms? Who
    should be able to finish it?
 3. **Tone:** light and funny, or serious? The dialogue so far is light.
