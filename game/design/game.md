@@ -1,7 +1,7 @@
 # The Adventure of Hink: the whole game
 
-**Status: a proposal.** Nothing here is decided yet. The open questions at the end come first: the
-answers will change the rest. Story so far: `journey.txt`. Act 2 in detail: `act_2.md`.
+**Status:** the owner answered the open questions (at the end, marked *Decided*). The rest is a
+proposal until marked otherwise. Story so far: `journey.txt`. Act 2 in detail: `act_2.md`.
 
 The idea from the start: *Chrono Trigger meets Celeste*. A world map is the hub you travel on, and
 platforming levels take the place of the RPG battles.
@@ -32,6 +32,7 @@ Three things pull the player:
 
 A level is played to **open a path, not to be the path**:
 
+- Levels can have a secret exit that opens a hidden part of the map (Super Mario World).
 - When you finish a level, its connection on the world map stays open. After the broken bridge, a
   rope bridge goes across and you just walk over it on the map.
 - Playing a level again is a choice (for its emeralds), and you can enter it from either end.
@@ -139,9 +140,9 @@ closed. With a main path of about 3 hours, that is something like **6 to 8 chapt
 plus optional rooms. Build
 chapters as chains of rooms, like the challenge rooms, and do the art separately.
 
-## Open questions
+## The owner's answers
 
-Only the owner can answer these. Rough answers are enough.
+The questions that shaped this plan, with the owner's answers.
 
 1. **Length:** *Leaning (owner, 2026-12-06):* about 5 hours. 2 hours would keep the scope small, but
    a game finished in under 2 hours can be refunded on Steam after playing it all. Proposal: a main
@@ -166,11 +167,13 @@ Only the owner can answer these. Rough answers are enough.
    relationship, and relevant to what is happening.
 4. **Hink's goal:** *Decided:* rescuing grandpa is one goal, inside a larger overarching story (see
    the story draft).
-5. **Choices:** real branches, where one path means missing the other? Or a linear story with
-   optional areas?
+5. **Choices:** *Decided (owner, 2026-12-06):* a linear story; it keeps the scope down. The nuance
+   is carried by the writing, and freedom comes from optional areas and secrets.
 6. **The attackers:** *Decided:* partly sympathetic; their goals and Hink's line up over the story.
    The final enemy is not a person or a group (see the story draft).
 7. **The ending:** *Decided:* bittersweet: the emblems are used up, grandpa stays as warden, the
    lizardfolk lose their homeland but settle beside the village (see the story draft).
-8. **World map:** keep a walkable top-down map, or a map of connected stops (like Super Mario
-   World)? A walkable map costs more for every region.
+8. **World map:** *Decided (owner, 2026-12-06):* keep the walkable top-down map for now, in the
+   spirit of Chrono Trigger and Super Mario World: it can hold secrets and things that open up. A
+   level can have a **secret exit** that leads to a hidden area of the world map. (The broken
+   bridge already has two exits, its north and south portals, so levels with several exits work.)
