@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Builds the challenge rooms scene from the ASCII room maps in world/challenges/rooms/*.txt.
+Builds a scene of rooms from ASCII room maps: the challenge rooms (world/challenges/rooms/*.txt), or a
+story chapter (world/chapters/NN_name/rooms/*.txt, see world/chapters/README.md).
 
     python3 tools/challenge_rooms/build.py            # from game/: writes the scene and the map
     GODOT=/path/to/Godot python3 tools/challenge_rooms/build.py --paint   # ...and paints the tiles
     python3 tools/challenge_rooms/build.py --dry      # only check the rooms and print where they are
+    python3 tools/challenge_rooms/build.py world/chapters/03_old_fort --paint   # a chapter
 
 The rooms are placed one after the other, in file name order: each room's entry opening is put
 against the previous room's exit opening. Writes world/challenges/challenge_rooms.tscn (all nodes)
@@ -23,7 +25,45 @@ MAP = os.path.join(GAME, 'world', 'challenges', 'challenge_rooms_map.txt')
 TILE = 8
 
 TILE_CHARS = set('#bSM^v<>')
-ENTITY_CHARS = set('@c=wjrukgEzZFD*')
+ENTITY_CHARS = set('@c=wjrukgEzZFD*Wfh')
+
+# A chapter's settings (world/chapters/NN_name/chapter.txt), or None for the challenge rooms.
+CHAPTER = None
+SKILLS = {'double_jump', 'wall_jump', 'climb', 'dash', 'boomerang', 'boomerang_pull', 'none'}
+
+
+def res_path(path):
+    return 'res://' + os.path.relpath(path, GAME).replace(os.sep, '/')
+
+
+def read_chapter(folder):
+    """The chapter.txt settings: id, title, skills, music, exit_portal, color, ending."""
+    c = {'dir': folder, 'id': os.path.basename(folder).split('_', 1)[1], 'title': '', 'skills': [],
+         'music': 'HinkTheGame', 'exit_portal': '', 'color': '0.13 0.15 0.22', 'ending': False}
+    for line in open(os.path.join(folder, 'chapter.txt'), encoding='utf-8').read().splitlines():
+        if not line.startswith(';'):
+            continue
+        key, _, value = line[1:].strip().partition(':')
+        key, value = key.strip(), value.strip()
+        if key == 'skills':
+            c['skills'] = value.split()
+            for sk in c['skills']:
+                if sk not in SKILLS:
+                    sys.exit(f'chapter.txt: unknown skill {sk}')
+        elif key == 'ending':
+            c['ending'] = True
+        elif key in c:
+            c[key] = value
+        else:
+            sys.exit(f'chapter.txt: unknown setting {key}')
+    c['dialogue'] = os.path.join(folder, 'chapter.dialogue')
+    titles = set()
+    if os.path.exists(c['dialogue']):
+        for line in open(c['dialogue'], encoding='utf-8').read().splitlines():
+            if line.startswith('~ '):
+                titles.add(line[2:].strip())
+    c['titles'] = titles
+    return c
 
 
 class Room:
@@ -34,6 +74,11 @@ class Room:
         self.entry = None
         self.exit = None
         self.no_dash = False
+        self.story = ''
+        self.grant = ''
+        self.wind = 0.0
+        self.gusts = (0.0, 0.0)
+        self.dark = False
         rows = []
         for line in open(path).read().splitlines():
             if line.startswith(';'):
@@ -46,6 +91,19 @@ class Room:
                     setattr(self, key, (side, int(at)))
                 elif key == 'no_dash':
                     self.no_dash = True
+                elif key == 'story':
+                    self.story = value
+                elif key == 'grant':
+                    if value not in SKILLS:
+                        sys.exit(f'{self.file}: unknown skill {value}')
+                    self.grant = value
+                elif key == 'wind':
+                    self.wind = float(value)
+                elif key == 'gusts':
+                    on, off = value.split()
+                    self.gusts = (float(on), float(off))
+                elif key == 'dark':
+                    self.dark = True
                 else:
                     sys.exit(f'{self.file}: unknown setting {key}')
             elif line.strip():
@@ -164,8 +222,9 @@ def v2(x, y):
 
 
 def write_scene(rooms):
+    root_script = 'res://world/chapters/Chapter.cs' if CHAPTER else 'res://world/challenges/ChallengeRooms.cs'
     ext = [
-        ('Script', 'res://world/challenges/ChallengeRooms.cs', None),
+        ('Script', root_script, None),
         ('TileSet', 'res://tilesets/Platform01.tres', 'uid://ppgp41y1bsbf'),
         ('PackedScene', 'res://src/features/camera/camera.tscn', 'uid://bidfps3q756ep'),
         ('PackedScene', 'res://src/features/rooms/room.tscn', 'uid://b1dm5eit0mavg'),
@@ -183,7 +242,11 @@ def write_scene(rooms):
         ('Script', 'res://entities/challenge/FallingBlock.cs', None),
         ('Script', 'res://entities/challenge/DashBlock.cs', None),
         ('Script', 'res://entities/challenge/Berry.cs', None),
+        ('Script', 'res://entities/challenge/WoodWall.cs', None),
+        ('Script', 'res://entities/challenge/FadingBlock.cs', None),
     ]
+    if CHAPTER and os.path.exists(CHAPTER['dialogue']):
+        ext.append(('Resource', res_path(CHAPTER['dialogue']), None))
     ids = {}
     out = ['[gd_scene format=3]', '']
     for i, (kind, path, uid) in enumerate(ext, 1):
@@ -206,12 +269,55 @@ def write_scene(rooms):
     nodes = []
     titles = ', '.join('"' + r.title.replace('"', '') + '"' for r in rooms)
     no_dash = ', '.join(str(i) for i, r in enumerate(rooms) if r.no_dash)
-    nodes += [
-        '[node name="ChallengeRooms" type="Node2D" groups=["platformers"]]',
-        f'script = {res("res://world/challenges/ChallengeRooms.cs")}',
-        f'RoomTitles = PackedStringArray({titles})',
-        f'NoDashRooms = PackedInt32Array({no_dash})',
-        '',
+    def strings(values):
+        return 'PackedStringArray(' + ', '.join('"' + v.replace('"', '') + '"' for v in values) + ')'
+
+    def floats(values):
+        return 'PackedFloat32Array(' + ', '.join(f'{v:g}' for v in values) + ')'
+
+    if CHAPTER:
+        c = CHAPTER
+        for r in rooms:
+            if r.story and r.story not in c['titles']:
+                sys.exit(f'{r.file}: story {r.story} is not a title in chapter.dialogue')
+        for t in ('intro', 'outro'):
+            if t not in c['titles']:
+                sys.exit(f'chapter.dialogue has no ~ {t}')
+        if not rooms[-1].exit:
+            sys.exit(f'{rooms[-1].file}: the last room of a chapter needs an exit')
+        header = [
+            f'[node name="Chapter" type="Node2D" groups=["platformers"]]',
+            f'script = {res(root_script)}',
+            f'ChapterId = "{c["id"]}"',
+            f'Title = "{c["title"]}"',
+            f'Skills = {strings(c["skills"])}',
+            f'Music = {TRACKS.index(c["music"])}',
+        ]
+        if os.path.exists(c['dialogue']):
+            header.append(f'Dialogue = {res(res_path(c["dialogue"]))}')
+        header += [
+            f'ExitPortal = "{c["exit_portal"]}"',
+            f'Ending = {"true" if c["ending"] else "false"}',
+            f'RoomTitles = PackedStringArray({titles})',
+            f'RoomStories = {strings([r.story for r in rooms])}',
+            f'RoomGrants = {strings([r.grant for r in rooms])}',
+            f'RoomWind = {floats([r.wind for r in rooms])}',
+            f'RoomGustOn = {floats([r.gusts[0] for r in rooms])}',
+            f'RoomGustOff = {floats([r.gusts[1] for r in rooms])}',
+            f'DarkRooms = PackedInt32Array({", ".join(str(i) for i, r in enumerate(rooms) if r.dark)})',
+            f'NoDashRooms = PackedInt32Array({no_dash})',
+            '',
+        ]
+    else:
+        header = [
+            '[node name="ChallengeRooms" type="Node2D" groups=["platformers"]]',
+            f'script = {res(root_script)}',
+            f'RoomTitles = PackedStringArray({titles})',
+            f'NoDashRooms = PackedInt32Array({no_dash})',
+            '',
+        ]
+    color = CHAPTER['color'].split() if CHAPTER else ['0.13', '0.15', '0.22']
+    nodes += header + [
         f'[node name="Camera" parent="." instance={res("res://src/features/camera/camera.tscn")}]',
         '',
         '[node name="Background" type="CanvasLayer" parent="."]',
@@ -223,7 +329,7 @@ def write_scene(rooms):
         'anchor_bottom = 1.0',
         'grow_horizontal = 2',
         'grow_vertical = 2',
-        'color = Color(0.13, 0.15, 0.22, 1)',
+        f'color = Color({color[0]}, {color[1]}, {color[2]}, 1)',
         '',
     ]
     for layer in ('Ground', 'Spikes'):
@@ -327,6 +433,18 @@ def write_scene(rooms):
                       f'position = {v2(px + x * TILE, py + y * TILE)}',
                       f'script = {res("res://entities/challenge/DashBlock.cs")}',
                       f'Size = {v2(w * TILE, h * TILE)}', '']
+        for i, (x, y, w, h) in enumerate(rects(r, 'W'), 1):
+            nodes += [f'[node name="Wood{i}" type="Node2D" parent="{m}"]',
+                      f'position = {v2(px + x * TILE, py + y * TILE)}',
+                      f'script = {res("res://entities/challenge/WoodWall.cs")}',
+                      f'Size = {v2(w * TILE, h * TILE)}', '']
+        for ch, opposite in (('f', 'false'), ('h', 'true')):
+            for i, (x, y, w, h) in enumerate(rects(r, ch), 1):
+                nodes += [f'[node name="Fading{"B" if opposite == "true" else "A"}{i}" type="Node2D" parent="{m}"]',
+                          f'position = {v2(px + x * TILE, py + y * TILE)}',
+                          f'script = {res("res://entities/challenge/FadingBlock.cs")}',
+                          f'Size = {v2(w * TILE, h * TILE)}',
+                          f'Opposite = {opposite}', '']
         for i, (x, y) in enumerate(cells(r, '*'), 1):
             nodes += [f'[node name="Berry{i}" type="Node2D" parent="{m}"]',
                       f'position = {v2(*center(x, y))}',
@@ -341,11 +459,26 @@ def write_scene(rooms):
                       f'shape = {shape(16, 24)}', '',
                       f'[node name="Flag" type="Node2D" parent="{m}/Goal"]',
                       f'script = {res("res://entities/challenge/GoalFlag.cs")}', '']
-            nodes.append(f'@connect body_entered {m}/Goal')
+            nodes.append(f'@connect body_entered {m}/Goal OnPlayerReachedGoal')
 
     # The level is entered at the first room's checkpoint. The portal has no shape: never an exit.
     nodes += [f'[node name="StartPortal" parent="." instance={res("res://src/features/portals/portal_area.tscn")}]',
               f'position = {v2(*first_spawn)}', '']
+
+    if CHAPTER:
+        # The chapter ends at the last room's exit opening: an area over its three cells.
+        last = rooms[-1]
+        side, at = last.exit
+        cx = [x for x, _ in last.opening(side, at)]
+        cy = [y for _, y in last.opening(side, at)]
+        x0, y0 = (last.ox + min(cx)) * TILE, (last.oy + min(cy)) * TILE
+        w, h = (max(cx) - min(cx) + 1) * TILE, (max(cy) - min(cy) + 1) * TILE
+        nodes += ['[node name="Exit" type="Area2D" parent="."]',
+                  f'position = {v2(x0 + w / 2, y0 + h / 2)}',
+                  'collision_layer = 0', '',
+                  '[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]',
+                  f'shape = {shape(w, h)}', '']
+        nodes.append('@connect body_entered Exit OnPlayerReachedExit')
 
     for key, (w, h) in shapes.items():
         out += [f'[sub_resource type="RectangleShape2D" id="{key}"]', f'size = {v2(w, h)}', '']
@@ -353,8 +486,8 @@ def write_scene(rooms):
     connections = []
     for n in nodes:
         if n.startswith('@connect'):
-            _, sig, path = n.split()
-            connections.append(f'[connection signal="{sig}" from="{path}" to="." method="OnPlayerReachedGoal"]')
+            _, sig, path, method = n.split()
+            connections.append(f'[connection signal="{sig}" from="{path}" to="." method="{method}"]')
         else:
             out.append(n)
     out += connections
@@ -362,7 +495,20 @@ def write_scene(rooms):
         f.write('\n'.join(out).rstrip('\n') + '\n')
 
 
+TRACKS = ['EarlyMorning', 'HinkTheGame', 'SoftBall', 'WhisperingShadows', 'VillageAttack', 'Underground']
+
+
 def main():
+    global ROOMS_DIR, SCENE, MAP, CHAPTER
+    folders = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if folders:
+        folder = os.path.normpath(os.path.join(GAME, folders[0]))
+        CHAPTER = read_chapter(folder)
+        if CHAPTER['music'] not in TRACKS:
+            sys.exit(f'chapter.txt: unknown music {CHAPTER["music"]} (one of {", ".join(TRACKS)})')
+        ROOMS_DIR = os.path.join(folder, 'rooms')
+        SCENE = os.path.join(folder, 'chapter.tscn')
+        MAP = os.path.join(folder, 'chapter_map.txt')
     paths = sorted(glob.glob(os.path.join(ROOMS_DIR, '*.txt')))
     rooms = [Room(p) for p in paths]
     place(rooms)
@@ -373,9 +519,9 @@ def main():
         print(f'{r.name}  {r.title:20} cells {r.ox},{r.oy}  px {r.ox * TILE},{r.oy * TILE}  {r.w}x{r.h}')
     if '--paint' in sys.argv:
         godot = os.environ.get('GODOT', 'godot')
-        ops = f'map:{minx},{miny}:res://world/challenges/challenge_rooms_map.txt;save_all'
+        ops = f'map:{minx},{miny}:{res_path(MAP)};save_all'
         subprocess.run([godot, '--headless', '--path', GAME, 'res://tools/tiles/tile_tool.tscn', '--',
-                        'scene=res://world/challenges/challenge_rooms.tscn', f'ops={ops}'], check=True)
+                        f'scene={res_path(SCENE)}', f'ops={ops}'], check=True)
 
 
 if __name__ == '__main__':

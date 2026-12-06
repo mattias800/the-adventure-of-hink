@@ -135,6 +135,8 @@ public partial class PlaytestBot : Node
                             case "wall_jump": skills.CanWallJump.SetValue(true); break;
                             case "climb": skills.CanClimbWalls.SetValue(true); break;
                             case "dash": skills.CanDash.SetValue(true); break;
+                            case "boomerang": skills.CanThrowBoomerang.SetValue(true); break;
+                            case "boomerang_pull": skills.CanBoomerangPull.SetValue(true); break;
                             case "all":
                                 skills.CanDoubleJump.SetValue(true);
                                 skills.CanWallJump.SetValue(true);
@@ -143,6 +145,14 @@ public partial class PlaytestBot : Node
                                 break;
                             default: Fail("unknown skill " + s); break;
                         }
+                    }
+
+                    break;
+                case "chapters":
+                    // chapters old_fort interlude: these chapters count as done (ChaptersState).
+                    foreach (var id in p.Skip(1))
+                    {
+                        _gsm.GameState.ChaptersState.Complete(id);
                     }
 
                     break;
@@ -527,6 +537,8 @@ public partial class PlaytestBot : Node
                 "double_jump" => s.CanDoubleJump.Value,
                 "wall_jump" => s.CanWallJump.Value,
                 "climb" => s.CanClimbWalls.Value,
+                "boomerang" => s.CanThrowBoomerang.Value,
+                "boomerang_pull" => s.CanBoomerangPull.Value,
                 _ => false
             };
         }

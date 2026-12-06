@@ -29,7 +29,8 @@ Setup (anywhere in the file):
 | `level res://...tscn` | Level to load. |
 | `portal Name` | Portal to enter at (default `StartPortal`). |
 | `spawn x,y` / `spawn Path/To/Node` | Move the player there once the level is running (a `Checkpoint` also becomes the respawn point). Only once per route: use `teleport` later on. |
-| `skills double_jump wall_jump climb dash` / `skills all` | Skills to have. |
+| `skills double_jump wall_jump climb dash boomerang` / `skills all` | Skills to have (`all` is the four movement skills, not the boomerang). Hold `throw` to throw the boomerang. |
+| `chapters old_fort interlude` | These chapters count as done (`ChaptersState`), so their map portals show and story moments are past. |
 | `state WorldState.HometownState.WellIsOpen true` | Set a `BooleanState` in the game state before the level loads. |
 | `allow_death` | Don't fail when the player dies. |
 | `origin Path/To/Node` | Positions in the route count from this node: the top-left corner of its rectangle collision shape (a room), or its position. Positions in logs are printed the same way. Keeps a room's route valid when the rooms before it move. |

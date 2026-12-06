@@ -7,4 +7,5 @@ public class GameState
     public CollectiblesState CollectiblesState = new();
     public PlayerPositionState PlayerPositionState = new();
     public CharactersState CharactersState = new();
+    public ChaptersState ChaptersState = new();
 }

@@ -14,7 +14,15 @@ public enum Stage
     WesternWindMill,
     WesternWindMillInterior,
     TestStage,
-    BrokenBridge
+    BrokenBridge,
+    // The chapters after the broken bridge (game/design/game.md), built by tools/challenge_rooms/build.py.
+    OldFort,
+    MountainPass,
+    DigSite,
+    SunkenRuins,
+    DyingNorth,
+    StormPeak,
+    InsideTheMountain
 }
 
 public static class Stages
@@ -105,6 +113,62 @@ public static class Stages
                 "Broken bridge",
                 "Broken bridge",
                 "res://world/world_01/left/broken_bridge/broken_bridge.tscn"
+            )
+        },
+        {
+            Stage.OldFort,
+            new StageInfo(
+                "The old fort",
+                "The old fort",
+                "res://world/chapters/03_old_fort/chapter.tscn"
+            )
+        },
+        {
+            Stage.MountainPass,
+            new StageInfo(
+                "The mountain pass",
+                "The mountain pass",
+                "res://world/chapters/04_mountain_pass/chapter.tscn"
+            )
+        },
+        {
+            Stage.DigSite,
+            new StageInfo(
+                "The dig site",
+                "The dig site",
+                "res://world/chapters/05_dig_site/chapter.tscn"
+            )
+        },
+        {
+            Stage.SunkenRuins,
+            new StageInfo(
+                "The sunken ruins",
+                "The sunken ruins",
+                "res://world/chapters/06_sunken_ruins/chapter.tscn"
+            )
+        },
+        {
+            Stage.DyingNorth,
+            new StageInfo(
+                "The dying north",
+                "The dying north",
+                "res://world/chapters/07_dying_north/chapter.tscn"
+            )
+        },
+        {
+            Stage.StormPeak,
+            new StageInfo(
+                "The storm peak",
+                "The storm peak",
+                "res://world/chapters/08_storm_peak/chapter.tscn"
+            )
+        },
+        {
+            Stage.InsideTheMountain,
+            new StageInfo(
+                "Inside the mountain",
+                "Inside the mountain",
+                "res://world/chapters/09_inside_the_mountain/chapter.tscn"
             )
         }
     };

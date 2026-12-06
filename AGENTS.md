@@ -214,6 +214,40 @@ anything here that turns out to be wrong. Keep entries short and factual.
   (crystal chains) is scripted with `hold` lines and `log` to tune. A dash takes about 9 frames to
   end: a dash pressed before that is ignored, so put `hold <dir> 6` or more between two dashes.
 
+## Story chapters (the skeleton)
+
+- `world/chapters/NN_name/`: chapters 3 to 9 as plain rooms, built by the same builder with a folder
+  argument (`build.py world/chapters/03_old_fort --paint`). See `world/chapters/README.md`. The root
+  script is `Chapter.cs` (story per room, emblem grants, wind, darkness, the exit to the map).
+- Done chapters are in `GameState.ChaptersState`; map portals show once their `Requires` chapters are
+  done. Routes set that up with `chapters id1 id2`; a chapter's own id skips its story.
+- Import (`--headless --import`) after creating or editing a `.dialogue` file, before painting or
+  playing: otherwise "No loader found" or the old text.
+- An open room edge leaks into the neighbouring room: the gatehouse's open top-right let Hink skip its
+  gate. Close room edges with a wall where a skip would matter.
+- The boomerang sticks only in `W` wood (`WoodWall`, group `wood`) and makes a small one-way foothold;
+  other walls bounce it back. Its foothold is about 11 px above where Hink's feet were when he threw:
+  throw at the top of a jump, then double jump to get above the blade and land on it. Throwing again
+  frees the stuck blade, so footholds can be chained up a wood wall. With the pull upgrade, throw
+  again pulls Hink to the stuck blade instead (`PulledState`, gives the dash back), unless he is close
+  and above it (on its foothold or jumping from it): then it throws anew, so chaining still works.
+- The blade flies only about 40 px before it turns back: wood meant for a throw must be within about
+  45 px of where Hink can throw from. Wait for it to stick (about 10 frames) before throwing again.
+- Wind is `PlatformController.Wind` (px/s), set by the chapter per room; it doesn't push while Hink
+  grabs a wall. The gust phase is in `search_state`, so the bot's search replays it. Hink runs at
+  80 px/s: wind of 90 blew him backwards out of the room. Keep headwinds about 20 to 25, gusts about
+  45 to 50, and pillars in gusty rooms about 6 tiles wide.
+- In wind, the bot's `reach` failed onto a far ledge that a scripted jump made easily: script those.
+- Fading blocks restart their clock on respawn, and the bot's search doesn't wait: a `reach` onto them
+  fails if they fade mid-try. Put a `wait N` before it (try a few values in parallel; any that passes
+  is deterministic).
+- A `reach` from a high ledge to a far spot on the floor often fails: `hold right until x>N` to drop
+  down first.
+- Routes keep the `origin` room's offset after the scene changes: positions checked on the world map
+  are relative to that room too (subtract its pixel position).
+- To launch Godot from PowerShell with `Start-Process`, set `DOTNET_ROOT` and `PATH` in the same call,
+  or it fails with "failed to load .NET runtime".
+
 ## Portals and checkpoints
 
 - Portals implement `IPortal`. `BlockingPortal` (used on the world map) is a solid body whose
