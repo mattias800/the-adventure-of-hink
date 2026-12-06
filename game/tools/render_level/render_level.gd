@@ -63,6 +63,19 @@ func _render() -> void:
 		if p:
 			p.visible = args.get("player", "0") == "1"
 
+	# On the world map: every road and place open, as at the end of the game.
+	if args.get("paths", "") == "all":
+		await get_tree().process_frame
+		for path in level.find_children("*", "Node2D", true, false):
+			if path.get_parent() and path.get_parent().name == "Paths":
+				for part in ["Road", "Bridge"]:
+					if path.has_node(part):
+						path.get_node(part).visible = true
+				if path.has_node("Closed"):
+					path.get_node("Closed").visible = false
+		for portal in get_tree().get_nodes_in_group("portals"):
+			portal.visible = true
+
 	for i in 10:
 		await RenderingServer.frame_post_draw
 	vp.get_texture().get_image().save_png(args["out"])

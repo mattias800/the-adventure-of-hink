@@ -91,7 +91,8 @@ Godot --path . res://tools/render_level/render_level.tscn -- level=res://...tscn
 ```
 
 The overlay shows rooms (yellow), checkpoints (green), portals (magenta), non-climbable solid tiles
-(red) and a grid every 8 tiles labelled with tile coordinates.
+(red) and a grid every 8 tiles labelled with tile coordinates. For the world map, `paths=all` draws
+every road and place open, as at the end of the game (otherwise only what is open at the start).
 
 ## Tile tool (`tools/tiles/`)
 
