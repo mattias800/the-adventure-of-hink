@@ -31,6 +31,9 @@ size = Vector2(16, 40)
 [sub_resource type="RectangleShape2D" id="Shape_8x24"]
 size = Vector2(8, 24)
 
+[sub_resource type="RectangleShape2D" id="Shape_16x72"]
+size = Vector2(16, 72)
+
 [node name="Chapter" type="Node2D" groups=["platformers"]]
 script = ExtResource("1_res")
 ChapterId = "inside_the_mountain"
@@ -39,6 +42,7 @@ Skills = PackedStringArray("double_jump", "wall_jump", "climb", "dash", "boomera
 Music = 5
 Dialogue = ExtResource("21_res")
 ExitPortal = "InsideTheMountainPortal"
+EntryPortal = "InsideTheMountainPortal"
 Ending = true
 RoomTitles = PackedStringArray("The old halls", "The deep", "The seal", "The way out")
 RoomStories = PackedStringArray("", "", "seal", "")
@@ -173,4 +177,12 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
 shape = SubResource("Shape_8x24")
 
+[node name="Entrance" type="Area2D" parent="."]
+position = Vector2(-8, 172)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance"]
+shape = SubResource("Shape_16x72")
+
 [connection signal="body_entered" from="Exit" to="." method="OnPlayerReachedExit"]
+[connection signal="body_entered" from="Entrance" to="." method="OnPlayerLeftByEntrance"]

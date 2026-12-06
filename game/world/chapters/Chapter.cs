@@ -34,6 +34,9 @@ public partial class Chapter : Node2D
 
     [Export] public string ExitPortal = "";
 
+    /// <summary>The world map portal Hink goes back to when he walks out through the first room's entry.</summary>
+    [Export] public string EntryPortal = "";
+
     /// <summary>The last chapter: after the outro, the end screen, then back to the map.</summary>
     [Export] public bool Ending;
 
@@ -242,6 +245,19 @@ public partial class Chapter : Node2D
         }
 
         _gameManager.LoadNextStageAndSave(ExitStage, ExitPortal);
+    }
+
+    /// <summary>Called by the area outside the first room's entry: back to the map, the chapter not done.</summary>
+    public void OnPlayerLeftByEntrance(Node2D body)
+    {
+        if (!body.IsInGroup("player") || _leaving || string.IsNullOrEmpty(EntryPortal))
+        {
+            return;
+        }
+
+        _leaving = true;
+        _gameManager.Player.PlatformController.Wind = Vector2.Zero;
+        _gameManager.LoadNextStageAndSave(ExitStage, EntryPortal);
     }
 
     private async Task Play(string title)

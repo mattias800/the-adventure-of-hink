@@ -37,9 +37,10 @@ def res_path(path):
 
 
 def read_chapter(folder):
-    """The chapter.txt settings: id, title, skills, music, exit_portal, color, ending."""
+    """The chapter.txt settings: id, title, skills, music, exit_portal, entry_portal, color, ending."""
     c = {'dir': folder, 'id': os.path.basename(folder).split('_', 1)[1], 'title': '', 'skills': [],
-         'music': 'HinkTheGame', 'exit_portal': '', 'color': '0.13 0.15 0.22', 'ending': False}
+         'music': 'HinkTheGame', 'exit_portal': '', 'entry_portal': '', 'color': '0.13 0.15 0.22',
+         'ending': False}
     for line in open(os.path.join(folder, 'chapter.txt'), encoding='utf-8').read().splitlines():
         if not line.startswith(';'):
             continue
@@ -56,6 +57,7 @@ def read_chapter(folder):
             c[key] = value
         else:
             sys.exit(f'chapter.txt: unknown setting {key}')
+    c['entry_portal'] = c['entry_portal'] or c['exit_portal']
     c['dialogue'] = os.path.join(folder, 'chapter.dialogue')
     titles = set()
     if os.path.exists(c['dialogue']):
@@ -297,6 +299,7 @@ def write_scene(rooms):
             header.append(f'Dialogue = {res(res_path(c["dialogue"]))}')
         header += [
             f'ExitPortal = "{c["exit_portal"]}"',
+            f'EntryPortal = "{c["entry_portal"]}"',
             f'Ending = {"true" if c["ending"] else "false"}',
             f'RoomTitles = PackedStringArray({titles})',
             f'RoomStories = {strings([r.story for r in rooms])}',
@@ -479,6 +482,25 @@ def write_scene(rooms):
                   '[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]',
                   f'shape = {shape(w, h)}', '']
         nodes.append('@connect body_entered Exit OnPlayerReachedExit')
+
+        # Walking back out through the first room's entry leads back to the map. The area is just outside
+        # the opening and reaches down, so it catches Hink as he drops out of it.
+        first = rooms[0]
+        side, at = first.entry
+        cx = [x for x, _ in first.opening(side, at)]
+        cy = [y for _, y in first.opening(side, at)]
+        dx, dy = {'left': (-2, 0), 'right': (1, 0), 'top': (0, -2), 'bottom': (0, 1)}[side]
+        x0, y0 = (first.ox + min(cx) + dx) * TILE, (first.oy + min(cy) + dy) * TILE
+        if side in ('left', 'right'):
+            w, h = 2 * TILE, 9 * TILE
+        else:
+            w, h = 3 * TILE, 2 * TILE
+        nodes += ['[node name="Entrance" type="Area2D" parent="."]',
+                  f'position = {v2(x0 + w / 2, y0 + h / 2)}',
+                  'collision_layer = 0', '',
+                  '[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance"]',
+                  f'shape = {shape(w, h)}', '']
+        nodes.append('@connect body_entered Entrance OnPlayerLeftByEntrance')
 
     for key, (w, h) in shapes.items():
         out += [f'[sub_resource type="RectangleShape2D" id="{key}"]', f'size = {v2(w, h)}', '']

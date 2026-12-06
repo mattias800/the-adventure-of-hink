@@ -1,0 +1,13 @@
+# Walking back out through a chapter's entrance (the first room's entry) leads back to the world map,
+# at the chapter's portal. Before, Hink fell out of the fort's first room and never got out.
+level res://world/chapters/03_old_fort/chapter.tscn
+skills double_jump wall_jump climb dash
+state WorldState.Overworld01State.HasEverVisited true
+chapters broken_bridge
+spawn Rooms/Room01/Checkpoint
+dialogue
+waituntil enabled max 120
+hold left until !enabled max 200
+waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
+waituntil enabled max 120
+expect at=OldFortPortal

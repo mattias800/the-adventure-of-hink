@@ -43,6 +43,8 @@ NN_name/
 ; skills: double_jump wall_jump climb dash      emblems Hink has in this chapter
 ; music: WhisperingShadows                      a Tracks.Track name
 ; exit_portal: OldFortPortal                    where the exit leads on the world map
+; entry_portal: OldFortPortal                   where walking back out of the first room leads
+                                                (default: exit_portal)
 ; color: 0.27 0.29 0.36                         background colour
 ; ending                                        the last chapter: end screen after the outro
 ```
@@ -62,7 +64,9 @@ The room format is the challenge rooms' (see `world/challenges/README.md`), with
 New characters: `W` wooden wall (the boomerang sticks in it), `f` and `h` fading blocks (solid for
 2 s, gone for 1.5 s; `h` is in the opposite phase).
 
-The last room's exit is the chapter's exit: it plays `outro`, marks the chapter done and goes to the
+Walking back out through the first room's entry leaves the chapter (not done) to `entry_portal` on
+the map: the builder puts an `Entrance` area just outside that opening. The last room's exit is the
+chapter's exit: it plays `outro`, marks the chapter done and goes to the
 world map. The builder checks that the dialogue titles exist; import the project after editing a
 `.dialogue` file (`Godot --headless --import`) or the game uses the old one.
 
