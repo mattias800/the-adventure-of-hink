@@ -1,0 +1,111 @@
+# The Adventure of Hink: the whole game
+
+**Status: a proposal.** Nothing here is decided yet. The open questions at the end come first: the
+answers will change the rest. Story so far: `journey.txt`. Act 2 in detail: `act_2.md`.
+
+The idea from the start: *Chrono Trigger meets Celeste*. A world map is the hub you travel on, and
+platforming levels take the place of the RPG battles.
+
+## Structure
+
+Chrono Trigger and Celeste are both mostly **linear stories with freedom added late**. Neither is a
+Metroidvania (many upgrades, areas you come back to when you can open them). A Metroidvania is the
+most expensive structure to design and to test, so this proposal avoids it:
+
+- Chapters come in a fixed order. Each chapter is a chain of rooms, and a region of the world map.
+- The world map is the hub: you walk it, look at what's changed, and choose where to go when there is
+  a choice.
+- In the second half (after act 3) the map opens up: optional regions and revisits.
+
+## Why explore
+
+Three things pull the player:
+
+1. **The story** pulls forward.
+2. **Emeralds** pull sideways, and they need a payoff the player can see. Proposal: emeralds pay to
+   **rebuild the burned village**. Each one brings back a house, a shop, the mill, and the hub heals
+   as you play.
+3. **Hard optional rooms.** Each chapter has a sealed door that opens when you have its emeralds.
+   Behind it is a chain of hard rooms, like `world/challenges/`.
+
+## Going back, and shortcuts
+
+A level is played to **open a path, not to be the path**:
+
+- When you finish a level, its connection on the world map stays open. After the broken bridge, a
+  rope bridge goes across and you just walk over it on the map.
+- Playing a level again is a choice (for its emeralds), and you can enter it from either end.
+- Inside long levels: Celeste-style shortcuts, such as a door that opens from the far side, near a
+  checkpoint.
+- If the map gets big: fast travel later (a ferry, the windmills).
+
+So most levels never need to be playable backwards, which also halves the testing.
+
+## Story draft
+
+What exists: the attack, the escape through the well, the dash in the underground, the silent fort,
+attackers from the caves in the north-east mountains. What's missing is *why*. A draft:
+
+- The tunnels under the village are ruins of an old people. The dash came from there: Hink's
+  abilities are their relics. The attackers (the lizardfolk) are digging for relics, and they
+  attacked the village because of what's under the well.
+- **Hink's personal stake:** his father is taken in the attack.
+- **Act 1, the village** (done): the basics, the attack, the escape, the dash.
+- **Act 2, the fort:** the soldiers have left to chase the attackers. Hink finds the boomerang, also
+  a relic, in the armory.
+- **Act 3, the mountains and caves:** the attackers' dig site. The turn: they were driven out of
+  their own home, and they aren't simply evil.
+- **Act 4, the deepest ruin:** a final chapter that combines every mechanic. Hink rescues his father.
+- After act 3 the map opens with optional regions, Chrono Trigger style.
+
+## Abilities and mechanics
+
+Celeste has one ability (the dash), and every chapter brings mechanics in the environment instead.
+The proposal does the same:
+
+- **Abilities:** the four Hink has (double jump, wall jump, climb, dash), then the **saw blade
+  boomerang** as the last big one, with one or two upgrades of it later.
+- **Everything else is a regional mechanic.** Already built: crumbling planks, jumpy bats, dash
+  crystals, flip blocks, switches and gates, zip movers, falling blocks, starry blocks, jump pads,
+  moving platforms.
+
+| Region | Mechanics |
+|---|---|
+| Forest, village | the basics |
+| River and gorge | crumbling planks, bats, maybe water currents |
+| The fort | switches and gates, flip blocks, the boomerang |
+| The mountains | wind (`ideas.txt`), zip movers as lifts and mine carts, falling rocks |
+| Caves and ruins | starry blocks as "relic stone", crystals, darkness |
+| The finale | all of them |
+
+### The saw blade boomerang
+
+A platforming tool more than a weapon:
+
+- **It sticks in wood.** Thrown into a wooden wall, it becomes a foothold Hink can stand on and jump
+  from (the "cling boomerang" in `ideas.txt`).
+- **It hits switches**: the fort's gates and lifts.
+- **It cuts ropes**: drops bridges, releases counterweights and platforms.
+- **Later upgrade:** recall it in mid-flight, or let it pull Hink (the hookshot idea).
+
+## Making levels
+
+Rooms are ASCII maps, the tools paint them, and the playtest bot plays them and proves the skips are
+closed. That makes something like **6 chapters of about 12 rooms** realistic for one person. Build
+chapters as chains of rooms, like the challenge rooms, and do the art separately.
+
+## Open questions
+
+Only the owner can answer these. Rough answers are enough.
+
+1. **Length:** about 2, 5 or 10 hours? This decides almost everything else.
+2. **Difficulty:** Celeste-hard all the way, or a gentle main path with hard optional rooms? Who
+   should be able to finish it?
+3. **Tone:** light and funny, or serious? The dialogue so far is light.
+4. **Hink's goal:** save his father, save the village, or adventure for its own sake?
+5. **Choices:** real branches, where one path means missing the other? Or a linear story with
+   optional areas?
+6. **The attackers:** simply bad, or something more?
+7. **The ending:** what happens?
+8. **World map:** keep a walkable top-down map, or a map of connected stops (like Super Mario
+   World)? A walkable map costs more for every region.

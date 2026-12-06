@@ -27,6 +27,8 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - Build C#: `cd game && dotnet build`. There are about 11 old warnings; 0 errors is the bar.
 - Addon: Dialogue Manager 4.2.0 (`game/addons/dialogue_manager`). See "Dialogue" below.
 - Design notes from the owner: `game/journey.txt` (story beats) and `game/ideas.txt` (ideas).
+- The whole-game plan is `game/design/game.md`: a proposal (structure, story, abilities, regions)
+  with open questions for the owner. Read it before designing new chapters; update it as decisions are made.
 - The work backlog is in GitHub issues (`gh issue list`). When the owner asks for issues only,
   create them and do not implement.
 - Music: tracks are listed in `game/autoloads/Tracks.cs`, with an `AudioStreamPlayer` each in

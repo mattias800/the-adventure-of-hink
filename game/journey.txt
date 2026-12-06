@@ -8,5 +8,5 @@
 8. On the world map, sees the village burning. Goes for help at the old fort, south across the river.
 9. The bridge is burned: cross the gorge with the dash (level: broken bridge).
 10. The fort is silent and shut. Find another way in.
-(Design for 7 and on: design/act_2.md)
+(Design for 7 and on: design/act_2.md. The whole game, a proposal: design/game.md)
 
