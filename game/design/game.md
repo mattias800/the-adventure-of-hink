@@ -86,9 +86,21 @@ The heavier undercurrent, under light dialogue: **growing up** (Hink never gets 
 earns his emblems himself), **forgotten traditions** (a ritual everyone performs and nobody
 understands), and **fear of strangers** (refugees and villagers made enemies by fear).
 
-Open: what does the bittersweet ending cost? Ideas: the emblems are used up to remake the seal, so
-Hink gives up the abilities he earned (growing up: letting go); grandpa stays below as the new
-warden; the lizardfolk's homeland can't be saved, but they find a new home beside the village.
+**The ending** (*decided, owner 2026-12-06:* all three costs):
+
+- The emblems are used up to remake the seal: Hink gives up the abilities he earned (growing up
+  is letting go).
+- Grandpa stays below as the new warden.
+- The lizardfolk's homeland can't be saved, but they find a new home beside the rebuilt village
+  (the emeralds' rebuilding can include their houses).
+
+Proposals that follow from it:
+
+- **The last climb without emblems.** After the seal is remade, Hink climbs out of the mountain with
+  only his plain jump: easy rooms, but the player feels what he gave up.
+- **Optional content after the credits.** Losing the emblems would lock players out of the hard and
+  insane rooms. Like Celeste, after the credits the game puts Hink back on the map before the
+  finale, with his emblems, to finish what's left.
 
 ## Abilities and mechanics
 
@@ -158,6 +170,7 @@ Only the owner can answer these. Rough answers are enough.
    optional areas?
 6. **The attackers:** *Decided:* partly sympathetic; their goals and Hink's line up over the story.
    The final enemy is not a person or a group (see the story draft).
-7. **The ending:** *Decided:* bittersweet. Open: what it costs (see the story draft).
+7. **The ending:** *Decided:* bittersweet: the emblems are used up, grandpa stays as warden, the
+   lizardfolk lose their homeland but settle beside the village (see the story draft).
 8. **World map:** keep a walkable top-down map, or a map of connected stops (like Super Mario
    World)? A walkable map costs more for every region.
