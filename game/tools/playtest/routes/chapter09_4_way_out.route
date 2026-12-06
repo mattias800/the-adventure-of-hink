@@ -1,0 +1,23 @@
+# Inside the mountain, room 4: out with a plain jump, the epilogue, the end, and back on the map with
+# the emblems.
+level res://world/chapters/09_inside_the_mountain/chapter.tscn
+origin Rooms/Room04
+skills double_jump wall_jump climb dash boomerang boomerang_pull
+chapters sunken_ruins dying_north storm_peak
+allow_death
+spawn Rooms/Room04/Checkpoint
+dialogue
+waituntil enabled max 120
+expect !skill=dash !skill=double_jump
+reach @12,10
+reach @19,8
+reach @24,6
+reach @31,4
+reach @36,2
+hold right until !enabled max 300
+dialogue
+expect said=always
+waituntil scene=res://world/overworld_01/overworld_01.tscn max 900
+waituntil enabled max 120
+expect skill=dash skill=boomerang_pull
+expect x>-618 x<-586 y>-92 y<-60

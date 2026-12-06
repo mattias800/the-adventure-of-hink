@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dwduwpec6gfqe"
+path="res://.godot/imported/chapter.dialogue-6196b9d1ae71609ab9f9b8d9dd325d80.tres"
+
+[deps]
+
+source_file="res://world/chapters/09_inside_the_mountain/chapter.dialogue"
+dest_files=["res://.godot/imported/chapter.dialogue-6196b9d1ae71609ab9f9b8d9dd325d80.tres"]
+
+[params]
+
+defaults=true

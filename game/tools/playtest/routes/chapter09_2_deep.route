@@ -1,0 +1,12 @@
+# Inside the mountain, room 2 (dark): fading ground, then dash through the relic stone.
+level res://world/chapters/09_inside_the_mountain/chapter.tscn
+origin Rooms/Room02
+skills double_jump wall_jump climb dash boomerang boomerang_pull
+chapters inside_the_mountain
+allow_death
+spawn Rooms/Room02/Checkpoint
+waituntil floor max 60
+reach @10,12 nograb
+reach @31,12 dash
+hold right until x>330 max 200
+expect alive

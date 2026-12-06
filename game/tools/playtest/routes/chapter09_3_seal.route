@@ -1,0 +1,13 @@
+# Inside the mountain, room 3: the seal is remade with the emblems; Hink has none left.
+level res://world/chapters/09_inside_the_mountain/chapter.tscn
+origin Rooms/Room03
+skills double_jump wall_jump climb dash boomerang boomerang_pull
+chapters sunken_ruins dying_north storm_peak
+allow_death
+spawn Rooms/Room03/Checkpoint
+dialogue
+expect said=i_know_you_will
+waituntil enabled max 120
+expect !skill=dash !skill=double_jump !skill=boomerang
+hold right until x>330 max 400
+expect alive !skill=dash

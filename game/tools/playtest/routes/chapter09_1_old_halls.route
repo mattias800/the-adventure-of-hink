@@ -1,0 +1,14 @@
+# Inside the mountain, room 1: red and blue blocks over spikes; every dash swaps them.
+level res://world/chapters/09_inside_the_mountain/chapter.tscn
+origin Rooms/Room01
+skills double_jump wall_jump climb dash boomerang boomerang_pull
+chapters inside_the_mountain
+allow_death
+spawn Rooms/Room01/Checkpoint
+waituntil floor max 60
+reach @11,17
+reach @19,15 dash
+reach @27,13 dash
+reach @35,11
+hold right until x>330 max 200
+expect alive

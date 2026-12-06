@@ -1,0 +1,6 @@
+; title: Inside the mountain
+; skills: double_jump wall_jump climb dash boomerang boomerang_pull
+; music: Underground
+; exit_portal: InsideTheMountainPortal
+; color: 0.18 0.16 0.24
+; ending
