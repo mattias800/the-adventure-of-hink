@@ -1,12 +1,10 @@
-# The world map: the dying north's portal, in a clearing at the forest's edge west of the sunken
-# ruins, can be walked to from the meadow, and leads into the chapter.
+# The world map: the dying north's portal leads into the chapter.
 level res://world/overworld_01/overworld_01.tscn
 skills all
 state WorldState.Overworld01State.HasEverVisited true
 chapters broken_bridge old_fort interlude mountain_pass dig_site
-spawn -150,24
+spawn DyingNorthPortal
 wait 10
-hold left until x<-197 max 200
-log
+hold up 20
 hold interact 2
 waituntil scene=res://world/chapters/07_dying_north/chapter.tscn max 300

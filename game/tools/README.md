@@ -28,7 +28,7 @@ Setup (anywhere in the file):
 |---|---|
 | `level res://...tscn` | Level to load. |
 | `portal Name` | Portal to enter at (default `StartPortal`). |
-| `spawn x,y` / `spawn Path/To/Node` | Move the player there once the level is running (a `Checkpoint` also becomes the respawn point). Only once per route: use `teleport` later on. |
+| `spawn x,y` / `spawn Path/To/Node` / `spawn PortalName` | Move the player there once the level is running (a `Checkpoint` also becomes the respawn point; a portal named anywhere in the scene puts him at its spawn point). Only once per route: use `teleport` later on. |
 | `skills double_jump wall_jump climb dash boomerang` / `skills all` | Skills to have (`all` is the four movement skills, not the boomerang). Hold `throw` to throw the boomerang. |
 | `chapters old_fort interlude` | These chapters count as done (`ChaptersState`), so their map portals show and story moments are past. |
 | `state WorldState.HometownState.WellIsOpen true` | Set a `BooleanState` in the game state before the level loads. |
@@ -56,13 +56,13 @@ Positions (`x,y` in `spawn`, `teleport`, `reach`, `unreachable` and `near=`) can
 With `origin`, both forms and the `x`/`y` conditions are relative to it.
 
 Conditions: `x<N x>N y<=N vx>N vy<N`, `floor`, `wall`, `enabled`, `alive`, `state=GrabbingWall`,
-`near=x,y,r`, `checkpoint=./Rooms/Room/Checkpoint`, `gone=Path/To/Node` (collected or freed), `visible=Path/To/Node`,
+`near=x,y,r`, `at=PortalName` (within 12 px of where that portal puts Hink, ignoring `origin`: use it to check where a chapter's exit lands on the world map), `checkpoint=./Rooms/Room/Checkpoint`, `gone=Path/To/Node` (collected or freed), `visible=Path/To/Node`,
 `skill=dash`, `scene=res://...tscn`, `music=VillageAttack` (the track the music manager plays),
 `flag=WorldState.HometownState.WellIsOpen` (a game state
 `BooleanState` is true), `said=Some_words` (a dialogue line shown during a `dialogue` command
 contained the words; underscores are spaces; `verbose=1` prints every line; a collected emerald
 says `said=shiny`, its node isn't freed). Prefix any
-condition with `!` to negate it (`!visible=VillageSmoke`).
+condition with `!` to negate it (`!visible=WorldMap/VillageSmoke`).
 
 `.dialogue` files are compiled when Godot imports them, not when a scene runs: after editing one,
 run `Godot --headless --import --path .` before playtesting, or the old text is used.
@@ -126,4 +126,16 @@ the tile tool. See `world/challenges/README.md`.
 ```sh
 GODOT=/path/to/Godot python3 tools/challenge_rooms/build.py --paint
 python3 tools/challenge_rooms/build.py --dry     # check the maps and print where each room is
+```
+
+## World map builder (`tools/world_map/`)
+
+Builds the world map (`world/overworld_01/world_map.tscn`) from `world/overworld_01/world_map.txt`:
+checks that the story's route through the map works (what can be walked to after each chapter), then
+writes tiles, collision, gates that open with the story, portals and their markers. See
+`world/overworld_01/README.md`.
+
+```sh
+GODOT=/path/to/Godot python3 tools/world_map/build.py --paint
+python3 tools/world_map/build.py --dry     # only check the route
 ```

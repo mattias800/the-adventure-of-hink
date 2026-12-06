@@ -13,6 +13,7 @@ public partial class Overworld01 : Node2D
     private CameraManager _cameraManager;
     private GameManager _gameManager;
     private Node2D _villageSmoke;
+    private Node2D _digSiteSmoke;
     private Node2D _villageView;
 
     // Over once Hink is back from the old fort (the interlude): the fires are out by then.
@@ -26,11 +27,17 @@ public partial class Overworld01 : Node2D
         _gameStateManager = GetNode<GameStateManager>(Singletons.GameStateManager);
         _cameraManager = GetNode<CameraManager>(Singletons.CameraManager);
         _gameManager = GetNode<GameManager>(Singletons.GameManager);
-        _villageSmoke = GetNode<Node2D>("VillageSmoke");
-        _villageView = GetNode<Node2D>("VillageView");
+        _villageSmoke = GetNode<Node2D>("WorldMap/VillageSmoke");
+        _digSiteSmoke = GetNode<Node2D>("WorldMap/DigSiteSmoke");
+        _villageView = GetNode<Node2D>("WorldMap/VillageView");
 
         // Once the village has been attacked, smoke rises from it.
         _villageSmoke.Visible = VillageIsUnderAttack;
+
+        // Hink sees smoke over the mountains from the old fort's lookout: it shows on the map from then
+        // on, above the dig site, until he has been there. It leads him on (world/overworld_01/README.md).
+        var chapters = _gameStateManager.GameState.ChaptersState;
+        _digSiteSmoke.Visible = chapters.IsCompleted("old_fort") && !chapters.IsCompleted("dig_site");
 
         _musicManager.PlayTrack(Tracks.Track.WhisperingShadows);
     }

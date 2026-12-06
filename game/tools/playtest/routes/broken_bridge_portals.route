@@ -3,9 +3,9 @@
 level res://world/overworld_01/overworld_01.tscn
 skills double_jump wall_jump climb dash
 state WorldState.Overworld01State.HasEverVisited true
-spawn -56,226
+spawn BrokenBridgeNorthPortal
 wait 10
-hold down 20
+hold right 20
 hold interact 2
 waituntil scene=res://world/world_01/left/broken_bridge/broken_bridge.tscn max 300
 dialogue
@@ -16,8 +16,8 @@ waituntil floor max 60
 hold right 30
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
 waituntil enabled max 120
-expect y>255
-hold up 20
+expect at=BrokenBridgeSouthPortal
+hold right 20
 hold interact 2
 waituntil scene=res://world/world_01/left/broken_bridge/broken_bridge.tscn max 300
 waituntil enabled max 120
@@ -27,4 +27,4 @@ waituntil floor max 60
 hold left 30
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
 waituntil enabled max 120
-expect y<240
+expect at=BrokenBridgeNorthPortal

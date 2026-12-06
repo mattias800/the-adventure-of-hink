@@ -1,12 +1,12 @@
-# The world map: once the broken bridge is crossed, the old fort shows up south of it and leads
-# into the chapter.
+# The world map: once the broken bridge is crossed, the old fort shows up at the end of the road
+# on the south bank and leads into the chapter.
 level res://world/overworld_01/overworld_01.tscn
 skills all
 state WorldState.Overworld01State.HasEverVisited true
 state WorldState.BrokenBridgeState.HasReachedFort true
-spawn -56,268
+spawn OldFortPortal
 wait 10
-hold down 20
+hold right 20
 hold interact 2
 waituntil scene=res://world/chapters/03_old_fort/chapter.tscn max 300
 dialogue

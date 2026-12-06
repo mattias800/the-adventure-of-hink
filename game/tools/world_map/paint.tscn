@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/world_map/paint.gd" id="1"]
+
+[node name="Paint" type="Node"]
+script = ExtResource("1")

@@ -1,6 +1,7 @@
 using Godot;
 using Theadventureofhink.autoloads;
 using Theadventureofhink.entities.portals;
+using Theadventureofhink.features.world_map;
 using Theadventureofhink.game_state;
 using Theadventureofhink.world;
 
@@ -39,22 +40,8 @@ public partial class BlockingPortal : StaticBody2D, IPortal
         }
     }
 
-    private bool RequirementsMet()
-    {
-        var state = GetNode<GameStateManager>(Singletons.GameStateManager).GameState;
-        foreach (var id in Requires.Split(',', System.StringSplitOptions.RemoveEmptyEntries | System.StringSplitOptions.TrimEntries))
-        {
-            var done = id == "broken_bridge"
-                ? state.WorldState.BrokenBridgeState.HasReachedFort.Value || state.ChaptersState.IsCompleted(id)
-                : state.ChaptersState.IsCompleted(id);
-            if (!done)
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
+    private bool RequirementsMet() =>
+        MapRequirements.Met(GetNode<GameStateManager>(Singletons.GameStateManager).GameState, Requires);
 
     public override void _Process(double delta)
     {

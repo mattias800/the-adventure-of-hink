@@ -45,4 +45,4 @@ reach 250,108
 reach 180,76 dash
 hold left until scene=res://world/overworld_01/overworld_01.tscn max 400
 waituntil enabled max 120
-expect y<240
+expect at=BrokenBridgeNorthPortal

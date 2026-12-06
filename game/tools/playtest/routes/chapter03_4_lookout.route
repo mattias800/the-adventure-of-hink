@@ -17,4 +17,4 @@ dialogue
 expect said=going_home_first
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
 waituntil enabled max 120
-expect y>260 y<275
+expect at=OldFortPortal

@@ -15,4 +15,4 @@ dialogue
 expect said=getting_grandpa_out
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
 waituntil enabled max 120
-expect x>-570 x<-538 y>8 y<40
+expect at=DigSitePortal

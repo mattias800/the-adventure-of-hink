@@ -251,11 +251,28 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - To launch Godot from PowerShell with `Start-Process`, set `DOTNET_ROOT` and `PATH` in the same call,
   or it fails with "failed to load .NET runtime".
 
+## World map
+
+- Built from `game/world/overworld_01/world_map.txt` (ASCII, 16 px tiles) by `tools/world_map/build.py`
+  into `world_map.tscn`; read `world/overworld_01/README.md`. Edit the map file and rebuild, never the
+  generated scene. The old hand-drawn map (`overworld_stage.tscn` and the `overworld_01_alt*` scenes)
+  is no longer used.
+- Owner's rule: **the world guides the player, it doesn't tell them where to go**. Gates that belong
+  to the world (no bridge, felled trees, palisades) open with the story, roads lead to the next place,
+  chapter exits face the road onward, and smoke and landmarks pull. A place is only on the map once it
+  can be walked to. The `check` lines in the map's header prove the route; keep them up to date when
+  the map or the story order changes.
+- The map's tile layers have collision off; collision is the generated `Blockers` and gate bodies.
+- Its portals are in `WorldMap/Portals` (found by name through group `portals`). Routes use
+  `spawn PortalName` and `expect at=PortalName` instead of map coordinates, so they survive map edits.
+- `GODOT=` for the Python builders must be the Godot `.exe` (Windows Python can't run a bash wrapper),
+  with `DOTNET_ROOT` exported in the same shell.
+
 ## Portals and checkpoints
 
 - Portals implement `IPortal`. `BlockingPortal` (used on the world map) is a solid body whose
-  origin is where its label bubble shows. The player spawns at its `SpawnPoint` child marker,
-  so move that marker in the editor to change where you arrive.
+  origin is where its label bubble shows. The player spawns at its `SpawnPoint` child marker. On the
+  world map, the side Hink arrives on is set in `world_map.txt` (see "World map").
 - Checkpoints are saved as their path within the level (`./Rooms/LeftRoom1/Checkpoint`),
   because most are simply named `Checkpoint`. A save holding a bare name (older saves) falls
   back to the first checkpoint with that name.

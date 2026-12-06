@@ -20,4 +20,4 @@ expect said=always
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 900
 waituntil enabled max 120
 expect skill=dash skill=boomerang_pull
-expect x>-618 x<-586 y>-92 y<-60
+expect at=InsideTheMountainPortal

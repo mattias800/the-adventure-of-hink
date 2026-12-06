@@ -17,6 +17,16 @@ most expensive structure to design and to test, so this proposal avoids it:
   a choice.
 - In the second half (after act 3) the map opens up: optional regions and revisits.
 
+## The world map
+
+*Decided (owner, 2026-12-06):* the world should guide the player rather than tell them where to go,
+so the world map is designed like a level, not only the levels. Built: `world/overworld_01/README.md`
+(how the map leads the player, and the route chapter by chapter). Home is in the middle, the river and
+the old fort to the south, the ridge and the high valley with the mountain to the north, and the
+three keystone regions fan out from the valley: the sunken ruins in the lake to the west, the dying
+north beyond the dead pines, and the storm peak to the east. Not yet: secrets and secret exits that
+open hidden parts of the map, and fast travel.
+
 ## Why explore
 
 Three things pull the player:

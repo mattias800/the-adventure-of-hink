@@ -63,4 +63,4 @@ expect said=Where_did_all_the_soldiers_go flag=WorldState.BrokenBridgeState.HasR
 waituntil enabled max 120
 hold right until scene=res://world/overworld_01/overworld_01.tscn max 400
 waituntil enabled max 120
-expect y>255
+expect at=BrokenBridgeSouthPortal

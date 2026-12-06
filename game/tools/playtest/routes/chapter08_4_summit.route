@@ -22,4 +22,4 @@ dialogue
 expect said=without_wind
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
 waituntil enabled max 120
-expect x>-488 x<-456 y>-94 y<-62
+expect at=StormPeakPortal

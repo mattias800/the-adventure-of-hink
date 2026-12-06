@@ -1,0 +1,17 @@
+# The new world map opens with the story (world/overworld_01/README.md): after the broken bridge a
+# rope bridge crosses the river, and after the interlude the felled trees are gone and the road leads
+# to the mountain pass. Smoke over the dig site pulls Hink on.
+level res://world/overworld_01/overworld_01.tscn
+skills double_jump wall_jump climb dash boomerang
+state WorldState.Overworld01State.HasEverVisited true
+chapters broken_bridge old_fort interlude
+spawn 200,296
+wait 10
+hold down until y>380 max 120
+expect y>380
+expect visible=WorldMap/DigSiteSmoke
+# From the eastern forest (cell 28,16), east past where the trees were, to the foot of the mountain pass.
+teleport 456,264
+wait 10
+hold right until x>600 max 200
+expect x>600
