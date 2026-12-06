@@ -43,8 +43,18 @@ So most levels never need to be playable backwards, which also halves the testin
 
 ## Story draft
 
-*Decided (owner, 2026-12-06):* rescuing grandpa is one of the goals, inside a larger overarching
-story, as fantasy stories usually have. The rest of this section is a **proposal**.
+*Decided (owner, 2026-12-06):*
+
+- Rescuing grandpa is one of the goals, inside a larger overarching story, as fantasy stories
+  usually have.
+- **The forgotten wardens** (below) is the core of the story.
+- **Nuance in the conflict:** the lizardfolk are partly sympathetic. At first their goals and
+  Hink's conflict; as the story goes on, they line up more and more. The enemy at the end is not a
+  person or a group: it is a thing, a concept, the obstacles in the way of the goal (the failing
+  seal and what is under the mountain).
+- **The ending is bittersweet.**
+
+The details below are still a proposal.
 
 What the game already has: the abilities are **emblems**, and the village gives them to its children
 at a **ceremony** (Hink's was "tomorrow"). There are old ruins under the village, through the well.
@@ -58,7 +68,8 @@ soldiers left. Grandpa: "You sure are growing up fast!"
   nobody understands anymore.
 - The seal is **failing**: the ground shakes and the land in the north is dying. The **lizardfolk**
   lived there and were driven out. They are desperate, not evil, and believe that taking every
-  emblem lets them stop it, or control it. Someone among them, or someone using them, wants more.
+  emblem lets them stop it. Their way (take the emblems by force) and Hink's (protect his village)
+  clash at first, and line up as both learn what the seal is.
 - **Grandpa knew.** He is one of the last who remembers what the emblems are for, which is why the
   attackers take him: they need him to find the rest. He hid in the cellar ("I'll find you when this
   is over"), and he's gone when Hink comes back.
@@ -75,8 +86,9 @@ The heavier undercurrent, under light dialogue: **growing up** (Hink never gets 
 earns his emblems himself), **forgotten traditions** (a ritual everyone performs and nobody
 understands), and **fear of strangers** (refugees and villagers made enemies by fear).
 
-Open: the failing seal as the core, or a classic villain who wants the power? Do the lizardfolk
-become partly sympathetic? A happy or bittersweet ending?
+Open: what does the bittersweet ending cost? Ideas: the emblems are used up to remake the seal, so
+Hink gives up the abilities he earned (growing up: letting go); grandpa stays below as the new
+warden; the lizardfolk's homeland can't be saved, but they find a new home beside the village.
 
 ## Abilities and mechanics
 
@@ -144,7 +156,8 @@ Only the owner can answer these. Rough answers are enough.
    the story draft).
 5. **Choices:** real branches, where one path means missing the other? Or a linear story with
    optional areas?
-6. **The attackers:** simply bad, or something more?
-7. **The ending:** what happens?
+6. **The attackers:** *Decided:* partly sympathetic; their goals and Hink's line up over the story.
+   The final enemy is not a person or a group (see the story draft).
+7. **The ending:** *Decided:* bittersweet. Open: what it costs (see the story draft).
 8. **World map:** keep a walkable top-down map, or a map of connected stops (like Super Mario
    World)? A walkable map costs more for every region.
