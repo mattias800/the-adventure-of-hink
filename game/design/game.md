@@ -129,14 +129,14 @@ main path; each chapter also has 2 or 3 emeralds and a sealed door of hard rooms
 |---|---|---|---|---|---|---|
 | 1 | Home | 1 | the basics, bats, jump pads, moving platforms | double jump, wall jump + climb, dash | ~25 | exists |
 | 2 | The broken bridge | 2 | crumbling planks, masonry | | ~10 | exists (5 rooms) |
-| 3 | The old fort | 2 | switches and gates, flip blocks, the boomerang | boomerang | ~12 | |
-| - | Interlude: the village | 2 | | | - | |
-| 4 | The mountain pass | 3 | wind, dash crystals | | ~10 | |
-| 5 | The dig site | 3 | zip movers (mine carts, lifts), falling blocks (cave-ins), cutting ropes | | ~12 | |
-| 6 | The sunken ruins | 4 | starry blocks (relic stone), darkness | | ~8 | |
-| 7 | The dying north | 4 | platforms that fade on a timer | | ~8 | |
-| 8 | The storm peak | 4 | strong wind, the boomerang upgrade | boomerang pull | ~8 | |
-| 9 | Inside the mountain | 5 | everything; then no emblems | (all lost) | ~12 | |
+| 3 | The old fort | 2 | switches and gates, flip blocks, the boomerang | boomerang | ~12 | skeleton (4 rooms) |
+| - | Interlude: the village | 2 | | | - | skeleton (dialogue) |
+| 4 | The mountain pass | 3 | wind, dash crystals | | ~10 | skeleton (4 rooms) |
+| 5 | The dig site | 3 | zip movers (mine carts, lifts), falling blocks (cave-ins), cutting ropes | | ~12 | skeleton (4 rooms, no ropes yet) |
+| 6 | The sunken ruins | 4 | starry blocks (relic stone), darkness | | ~8 | skeleton (3 rooms) |
+| 7 | The dying north | 4 | platforms that fade on a timer | | ~8 | skeleton (3 rooms) |
+| 8 | The storm peak | 4 | strong wind, the boomerang upgrade | boomerang pull | ~8 | skeleton (4 rooms) |
+| 9 | Inside the mountain | 5 | everything; then no emblems | (all lost) | ~12 | skeleton (4 rooms) |
 
 About 100 main-path rooms, of which about 30 exist. Chapters 6 to 8 can be played in any order: the
 map opens up there, Chrono Trigger style. The lizardfolk (the scout, archer, spearman and gladiator
@@ -199,7 +199,9 @@ main path), and a post-game set (insane), opened after the credits.
 Before any chapter is finished, build a **playable skeleton of the whole game**: every new chapter
 as 3 to 5 plain rooms (built with the room builder, tested by the bot), the world map connections,
 and the cutscenes as placeholder text. Then the owner can play from the village to the ending and
-judge the pacing and the story before the real levels are built. After that, chapters are finished
+judge the pacing and the story before the real levels are built. *Built (2026-12-06):* see
+`world/chapters/README.md`. Not in the skeleton yet: cutting ropes, the village's look after the
+attack, emeralds and sealed doors in the new chapters. After that, chapters are finished
 one at a time, in order: real rooms, real cutscenes, then art and music, then a playtest with
 someone who hasn't seen it.
 
