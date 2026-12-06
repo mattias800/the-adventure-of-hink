@@ -1,0 +1,30 @@
+~ intro
+
+Hink: The road up to the mountains. The smoke was somewhere past this pass.
+Hink: Whoa! This wind wants me off the cliff.
+Hink: Hang on, Grandpa. I'm coming.
+=> END
+
+~ camp
+
+Soldier: Halt! Who goes there?
+Hink: Just me! Hink, from the village by the river.
+Captain: A child? Up here? Let him through.
+Captain: Your village... I heard. I'm sorry, lad.
+Hink: They took my grandpa. Have you seen him?
+Captain: We've seen their tracks. They're digging in the old mine over the pass.
+Captain: At first light we go in and clear them out. Every last one of those monsters.
+Hink: Monsters? One of them was stuck in the fort. Just a kid, like me.
+Captain: Don't let that fool you. They burned your home.
+Hink: ...
+Captain: Stay by the fire tonight. We'll bring your grandpa back.
+Hink: (A fight in the mine, with Grandpa right in the middle of it?)
+Hink: (I'm not waiting for first light.)
+=> END
+
+~ outro
+
+Hink: There's the mine. Lights everywhere, and the sound of digging.
+Hink: Why would they dig up there? There's nothing in those mountains but old ruins.
+Hink: Whatever it is, I'm getting Grandpa out before the soldiers get here.
+=> END

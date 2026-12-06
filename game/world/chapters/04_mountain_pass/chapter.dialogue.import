@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b18t67byqli44"
+path="res://.godot/imported/chapter.dialogue-8a1e2063ccf4934c31b3029dc68a90fa.tres"
+
+[deps]
+
+source_file="res://world/chapters/04_mountain_pass/chapter.dialogue"
+dest_files=["res://.godot/imported/chapter.dialogue-8a1e2063ccf4934c31b3029dc68a90fa.tres"]
+
+[params]
+
+defaults=true

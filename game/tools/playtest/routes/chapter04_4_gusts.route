@@ -1,0 +1,18 @@
+# The mountain pass, room 4: gusts come and go; jump in the calm. Then the exit to the world map.
+level res://world/chapters/04_mountain_pass/chapter.tscn
+origin Rooms/Room04
+skills double_jump wall_jump climb dash boomerang
+chapters old_fort interlude
+allow_death
+spawn Rooms/Room04/Checkpoint
+dialogue
+waituntil enabled max 120
+reach @17,11
+reach @28,9
+reach @37,6
+hold right until !enabled max 300
+dialogue
+expect said=getting_grandpa_out
+waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
+waituntil enabled max 120
+expect x>-570 x<-538 y>8 y<40

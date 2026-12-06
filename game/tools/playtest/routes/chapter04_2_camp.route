@@ -1,0 +1,11 @@
+# The mountain pass, room 2: the soldiers' camp (story), then on under the overhang.
+level res://world/chapters/04_mountain_pass/chapter.tscn
+origin Rooms/Room02
+skills double_jump wall_jump climb dash boomerang
+allow_death
+spawn Rooms/Room02/Checkpoint
+dialogue
+expect said=not_waiting_for_first_light
+waituntil enabled max 120
+hold right until x>330 max 400
+expect alive

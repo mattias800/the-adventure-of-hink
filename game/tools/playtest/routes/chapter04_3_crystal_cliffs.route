@@ -1,0 +1,11 @@
+# The mountain pass, room 3: a tailwind, and a crystal over a spiked drop too long for one dash.
+level res://world/chapters/04_mountain_pass/chapter.tscn
+origin Rooms/Room03
+skills double_jump wall_jump climb dash boomerang
+chapters mountain_pass
+allow_death
+spawn Rooms/Room03/Checkpoint
+waituntil floor max 60
+reach @35,14 dash
+hold right until x>330 max 200
+expect alive

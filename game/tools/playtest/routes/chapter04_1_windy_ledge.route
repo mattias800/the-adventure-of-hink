@@ -1,0 +1,19 @@
+# The mountain pass, room 1: a headwind over a staircase of rock pillars and spikes.
+level res://world/chapters/04_mountain_pass/chapter.tscn
+origin Rooms/Room01
+skills double_jump wall_jump climb dash boomerang
+chapters mountain_pass
+allow_death
+spawn Rooms/Room01/Checkpoint
+waituntil floor max 60
+reach @13,16
+reach @20,13
+reach @27,10
+hold right+jump 14
+hold none 1
+hold right+jump 10
+hold right until floor max 60
+log
+expect alive y<70
+hold right until x>330 max 200
+expect alive
