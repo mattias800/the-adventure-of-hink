@@ -51,7 +51,8 @@ public partial class BlockingPortal : StaticBody2D, IPortal
 
         if (_playerIsTouching)
         {
-            if (Input.IsActionPressed("interact"))
+            // On the path map Hink stands on the place: interact or jump goes in.
+            if (Input.IsActionPressed("interact") || Input.IsActionJustPressed("jump"))
             {
                 _gameManager.OnPlayerEnteredPortal(this);
             }

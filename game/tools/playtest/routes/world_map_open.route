@@ -1,18 +1,23 @@
-# The world map opens with the story (world/overworld_01/README.md): after the broken bridge a
-# rope bridge crosses the river, and after the interlude the felled trees are gone and the road leads
-# to the mountain pass. Smoke over the dig site pulls Hink on.
+# The path map opens with the story (world/overworld_01/README.md): after the fort the soldiers'
+# pontoon leads home, and after the interlude the road through the felled trees leads to the pass.
+# The roads draw in when Hink comes to the map. Smoke over the dig site pulls him on.
 level res://world/overworld_01/overworld_01.tscn
 skills double_jump wall_jump climb dash boomerang
 state WorldState.Overworld01State.HasEverVisited true
 chapters broken_bridge old_fort interlude
-# Over the rope bridge (cell 12,17) to the south bank (row 21).
-spawn 200,280
-wait 10
-hold down until y>340 max 120
-expect y>340
+spawn HometownPortal
+waituntil enabled max 1500
 expect visible=WorldMap/DigSiteSmoke
-# From the road east of the village (cell 24,13), east past where the trees were, towards the pass.
-teleport 392,216
-wait 10
-hold right until x>540 max 200
-expect x>540
+# South over the pontoon to where the roads meet in front of the fort (cell 13,16), and back.
+hold down until y>200 max 60
+hold none 90
+expect x>214 x<218 y>262 y<266
+hold up until y<250 max 60
+hold none 90
+expect at=HometownPortal
+# East to the junction (cell 16,11), then north past where the trees were, to the pass (cell 16,8).
+hold right until x>230 max 60
+hold none 40
+hold up until y<170 max 60
+hold none 60
+expect at=MountainPassPortal

@@ -1,0 +1,11 @@
+# A road that has just opened draws in when Hink comes back to the map, and can then be walked:
+# after the broken bridge, the rope bridge from its south end back to its north end.
+level res://world/overworld_01/overworld_01.tscn
+skills double_jump wall_jump climb dash
+state WorldState.Overworld01State.HasEverVisited true
+chapters broken_bridge
+spawn BrokenBridgeSouthPortal
+waituntil enabled max 1500
+hold up until y<250 max 40
+hold none 60
+expect at=BrokenBridgeNorthPortal

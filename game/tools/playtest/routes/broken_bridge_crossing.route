@@ -62,5 +62,5 @@ dialogue
 expect said=Where_did_all_the_soldiers_go flag=WorldState.BrokenBridgeState.HasReachedFort
 waituntil enabled max 120
 hold right until scene=res://world/overworld_01/overworld_01.tscn max 400
-waituntil enabled max 120
+waituntil enabled max 1500
 expect at=BrokenBridgeSouthPortal

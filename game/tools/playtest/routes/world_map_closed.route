@@ -1,16 +1,19 @@
-# The world map at the start (world/overworld_01/README.md): the river has no bridge yet and the
-# road east is blocked by the trees the attackers felled, so the only way on is the broken bridge.
+# The path map at the start (world/overworld_01/README.md): the river has no bridge yet and the
+# felled trees block the road north, so the only way on is the broken bridge.
 level res://world/overworld_01/overworld_01.tscn
 skills double_jump wall_jump climb dash
 state WorldState.Overworld01State.HasEverVisited true
-# On the road where the rope bridge will be (cell 12,17): straight south is the river (row 18).
-spawn 200,280
-wait 10
-hold down 60
-expect y<292
-# On the road east of the village (cell 24,13), east: the felled trees stop Hink (cell 26).
-teleport 392,216
-wait 10
-hold right 120
-expect x<416
+# At the broken bridge's north end (cell 7,13): no road goes on south.
+spawn BrokenBridgeNorthPortal
+waituntil enabled max 300
+hold down 40
+expect at=BrokenBridgeNorthPortal
+# From the village (cell 13,11) east to where the roads meet (cell 16,11): north is the felled trees.
+teleport 216,184
+wait 5
+hold right until x>240 max 60
+hold none 40
+expect x>262 x<266 y>182 y<186
+hold up 40
+expect y>182 y<186
 expect !visible=WorldMap/DigSiteSmoke

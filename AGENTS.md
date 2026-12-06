@@ -257,28 +257,34 @@ anything here that turns out to be wrong. Keep entries short and factual.
   into `world_map.tscn`; read `world/overworld_01/README.md`. Edit the map file and rebuild, never the
   generated scene. The old hand-drawn map (`overworld_stage.tscn` and the `overworld_01_alt*` scenes)
   is no longer used.
-- Owner's rule: **the world guides the player, it doesn't tell them where to go**. Gates that belong
-  to the world (no bridge, felled trees, palisades) open with the story, roads lead to the next place,
-  chapter exits face the road onward, and smoke and landmarks pull. A place is only on the map once it
-  can be walked to. The `check` lines in the map's header prove the route; keep them up to date when
-  the map or the story order changes.
-- The map is walked freely (owner's decision), so places look like places (house, windmill and tent
-  tiles from the tileset, `icon=` in the map's header), not level dots: the owner rejected Super Mario
-  World style markers on a free-walking map. Keep the map small for the 20x11-tile screen, so the next
-  place can be seen from where a chapter drops Hink (the smoking village from the fort's gate).
+- **A compact path map** (owner's decision, 2026-12-06), like Super Mario World or Shovel Knight: Hink
+  moves along roads from stop to stop (`PathMap`, `MapPath`, path mode in `OverworldController`).
+  The owner found walking freely with a linear story confusing ("where now?"), and asked for a map
+  as compact as those games', with room for secret roads and hidden levels. Don't go back to free
+  walking or a big map.
+- Owner's rule: **the world guides the player, it doesn't tell them where to go**. A road opens with
+  the story and is drawn in front of the player the next time he is on the map (seen once, stored as
+  `path:<node name>` in `ChaptersState.Seen`). What blocks a road belongs to the world (no bridge,
+  felled trees, palisades). Places look like places (tileset icons), not level dots.
+- The `stage` lines in the map's header are the story's order; the builder derives from them when
+  each road and place opens, and fails if one is reached too early or never. Keep them up to date.
+- Secret roads: a gate whose requirement is a secret id a level marks done (see the map's README).
 - Walking out of a chapter's first room returns to its map portal (`entry_portal`, the `Entrance` area).
   Before, the open entry let Hink fall out of the fort forever.
-- The map's tile layers have collision off; collision is the generated `Blockers` and gate bodies.
-- Its portals are in `WorldMap/Portals` (found by name through group `portals`). Routes use
-  `spawn PortalName` and `expect at=PortalName` instead of map coordinates, so they survive map edits.
+- A place is a `BlockingPortal` on collision layer 8192 only (the player's portal detector), so Hink
+  stands on it; its `SpawnPoint` is the cell's centre, the stop. Portals are in `WorldMap/Portals`
+  (found by name through group `portals`). Routes use `spawn PortalName`, then `hold interact 2` to go
+  in, and `expect at=PortalName`; to walk, `hold <dir> until ...` then `hold none` (Hink finishes the
+  road on his own).
+- A route that marks chapters done sees their roads drawn in when it reaches the map (a cutscene of a
+  few seconds): wait with `waituntil enabled max 1500`.
 - `GODOT=` for the Python builders must be the Godot `.exe` (Windows Python can't run a bash wrapper),
   with `DOTNET_ROOT` exported in the same shell.
 
 ## Portals and checkpoints
 
-- Portals implement `IPortal`. `BlockingPortal` (used on the world map) is a solid body whose
-  origin is where its label bubble shows. The player spawns at its `SpawnPoint` child marker. On the
-  world map, the side Hink arrives on is set in `world_map.txt` (see "World map").
+- Portals implement `IPortal`. `BlockingPortal` (used on the world map) is a place Hink stands on;
+  its origin is where its label bubble shows, and the player spawns at its `SpawnPoint` child marker.
 - Checkpoints are saved as their path within the level (`./Rooms/LeftRoom1/Checkpoint`),
   because most are simply named `Checkpoint`. A save holding a bare name (older saves) falls
   back to the first checkpoint with that name.

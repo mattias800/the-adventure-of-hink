@@ -27,12 +27,13 @@ three keystone regions fan out from the valley: the sunken ruins in the lake to 
 north beyond the dead pines, and the storm peak to the east. Not yet: secrets and secret exits that
 open hidden parts of the map, and fast travel.
 
-*Owner feedback (2026-12-06):* Super Mario World style level dots made no sense on a map you walk
-freely, and after the fort it still wasn't clear where to go. So places now look like places (houses,
-the windmill, tents, ruins), and the map is compact enough that the next place is on screen: from the
-fort's gate the burnt village smokes right across the river until Hink comes home. The village stays
-burnt on the map (two layers, `Village` and `VillageBurnt`), which the emerald idea below can build on:
-each house could come back as it is rebuilt.
+*Owner feedback (2026-12-06):* walking a big map freely with a linear story didn't work: most of the
+map was travel, and after the fort it still wasn't clear where to go. **Decided (owner):** a compact
+**path map**, like Super Mario World's or Shovel Knight's, with secret roads and hidden levels
+sprinkled in. Built: Hink moves along roads from place to place, and each road that opens is drawn in
+front of the player when he comes back to the map; places look like places (houses, the windmill,
+tents, ruins); the burnt village stays burnt on the map (two layers, `Village` and `VillageBurnt`),
+which the emerald idea below can build on: each house could come back as it is rebuilt.
 
 ## Why explore
 
@@ -262,7 +263,8 @@ The questions that shaped this plan, with the owner's answers.
    The final enemy is not a person or a group (see the story draft).
 7. **The ending:** *Decided:* bittersweet: the emblems are used up, grandpa stays as warden, the
    lizardfolk lose their homeland but settle beside the village (see the story draft).
-8. **World map:** *Decided (owner, 2026-12-06):* keep the walkable top-down map for now, in the
-   spirit of Chrono Trigger and Super Mario World: it can hold secrets and things that open up. A
+8. **World map:** *Decided (owner, 2026-12-06):* a compact path map like Super Mario World's or
+   Shovel Knight's (it replaced the walkable map, see "The world map"): it can hold secrets and things
+   that open up. A
    level can have a **secret exit** that leads to a hidden area of the world map. (The broken
    bridge already has two exits, its north and south portals, so levels with several exits work.)

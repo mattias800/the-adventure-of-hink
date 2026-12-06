@@ -5,6 +5,6 @@ state WorldState.Overworld01State.HasEverVisited true
 chapters broken_bridge old_fort interlude mountain_pass dig_site
 spawn DyingNorthPortal
 wait 10
-hold up 20
+waituntil enabled max 1500
 hold interact 2
 waituntil scene=res://world/chapters/07_dying_north/chapter.tscn max 300

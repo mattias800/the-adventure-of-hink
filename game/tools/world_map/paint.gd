@@ -53,46 +53,52 @@ func _ready() -> void:
 	var soil := soil_map()
 	for g in SOILS:
 		paint(root.get_node("Ash" if g == "," else "Soil"), cells_where(func(c): return soil.get(c, "") == g), g)
-	# A broken bridge's end is a portal out over the water.
-	var bridge := cells_where(func(c): return glyph_at(c) == "b" or \
-		(portals.has(glyph_at(c)) and portals[glyph_at(c)].has("bridge")))
-	paint(root.get_node("Water"), cells_where(func(c): return under.call("~").call(c) or c in bridge), "~")
-	var road := cells_where(under.call("="))
-	for c in cells_where(func(c): return portals.has(glyph_at(c))):
-		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-			if (c + d) in road:
-				road.append(c)
-				break
-	paint(root.get_node("Roads"), road, "=")
-	paint(root.get_node("Bridges"), bridge, "b")
+	var water := cells_where(func(c): return under.call("~").call(c) or glyph_at(c) == "b" or \
+		(portals.has(glyph_at(c)) and portals[glyph_at(c)].has("water")))
+	paint(root.get_node("Water"), water, "~")
 	paint(root.get_node("Trees"), cells_where(func(c): return glyph_at(c) == "T"), "T")
 	paint(root.get_node("DeadTrees"), cells_where(func(c): return glyph_at(c) == "P"), "P")
 	paint(root.get_node("Buildings"), cells_where(func(c): return glyph_at(c) == "#"), "#")
+	paint(root.get_node("Mountains"), cells_where(func(c): return glyph_at(c) in ["^", "V", "S"]), "^")
 
-	# Places look like what they are: the village's houses and an icon for each place.
+	# The village's houses, as it was and burnt.
 	var village := cells_where(func(c): return glyph_at(c) == "H" or \
 		(portals.has(glyph_at(c)) and portals[glyph_at(c)].get("icon") == "village"))
 	for i in village.size():
 		root.get_node("Village").set_cell(village[i], 0, HOUSES[i % HOUSES.size()])
 		root.get_node("VillageBurnt").set_cell(village[i], 0, HOUSES_BURNT[i % HOUSES_BURNT.size()])
-	for c in cells_where(func(c): return portals.has(glyph_at(c))):
-		var icon: String = portals[glyph_at(c)].get("icon", "village")
-		if icon != "village":
-			var xy := icon.split(",")
-			root.get_node("Places").set_cell(c, 0, Vector2i(int(xy[0]), int(xy[1])))
-	paint(root.get_node("Mountains"), cells_where(func(c): return glyph_at(c) in ["^", "V", "S"]), "^")
 
-	for gate in root.get_node("Gates").get_children():
-		var cells := []
-		for shape in gate.get_node("Body").get_children():
-			var r: Rect2 = Rect2(shape.position - shape.shape.size / 2, shape.shape.size)
-			for y in range(int(r.position.y) / 16, int(r.end.y) / 16):
-				for x in range(int(r.position.x) / 16, int(r.end.x) / 16):
-					cells.append(Vector2i(x, y))
-		var glyph: String = glyph_at(cells[0])
-		for part in ["Closed", "Open"]:
-			if gate.has_node(part):
-				paint(gate.get_node(part), cells, gates[glyph][part.to_lower()])
+	# A broken bridge's end: the tile of a bridge that goes on into the water, alone.
+	var scratch := TileMapLayer.new()
+	scratch.tile_set = root.get_node("Bridges").tile_set
+	for c in cells_where(func(c): return portals.has(glyph_at(c)) and portals[glyph_at(c)].has("bridge")):
+		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			if c + d in water:
+				scratch.clear()
+				scratch.set_cells_terrain_connect([c, c + d, c + d * 2], 0, 6)
+				root.get_node("Bridges").set_cell(c, 0, scratch.get_cell_atlas_coords(c), scratch.get_cell_alternative_tile(c))
+				break
+	scratch.free()
+
+	# Each path on its own layers: road, bridge, and what stands there while it is closed.
+	for path in root.get_node("Paths").get_children():
+		var road := []
+		var bridge := []
+		var closed := {}
+		for p: Vector2 in path.get("Points"):
+			var c := Vector2i(int(p.x) / 16, int(p.y) / 16)
+			var g := glyph_at(c)
+			if g == "b" or (gates.has(g) and gates[g]["look"] == "b") or (portals.has(g) and portals[g].has("bridge")):
+				bridge.append(c)
+			else:
+				road.append(c)
+			if gates.has(g) and gates[g]["closed"] != "":
+				closed[gates[g]["closed"]] = closed.get(gates[g]["closed"], []) + [c]
+		paint(path.get_node("Road"), road, "=")
+		if path.has_node("Bridge"):
+			paint(path.get_node("Bridge"), bridge, "b")
+		for look in closed:
+			paint(path.get_node("Closed"), closed[look], look)
 
 	save_layers(root, scene_path)
 	get_tree().quit()
@@ -104,7 +110,7 @@ func read_map(path: String) -> void:
 		if line.begins_with(";"):
 			var words := line.substr(1).split(" ", false)
 			if words.size() > 2 and words[0] == "gate":
-				var g := {"under": ".", "closed": "", "open": ""}
+				var g := {"under": ".", "closed": "", "look": "="}
 				for w in words.slice(3):
 					var kv := w.split("=", true, 1)
 					if kv.size() == 2:
@@ -169,6 +175,23 @@ func paint(layer: TileMapLayer, cells: Array, glyph: String) -> void:
 	var typed: Array[Vector2i] = []
 	typed.assign(cells)
 	layer.set_cells_terrain_connect(typed, t[0], t[1])
+	# A cell on its own (a one-cell bridge or palisade) gets no tile: paint it as the middle of a short
+	# line through it, on a scratch layer, and take that tile. The line runs along its neighbours in
+	# cells, or across the road for what stands on it.
+	for c: Vector2i in cells:
+		if layer.get_cell_source_id(c) != -1:
+			continue
+		var along := Vector2i.DOWN
+		for d in [Vector2i.LEFT, Vector2i.RIGHT]:
+			if c + d in cells or (glyph != "b" and (portals.has(glyph_at(c + d)) or glyph_at(c + d) in ["=", "b"])):
+				along = Vector2i.RIGHT
+		if glyph in ["H", "T", "#"]:
+			along = Vector2i(along.y, along.x)
+		var scratch := TileMapLayer.new()
+		scratch.tile_set = layer.tile_set
+		scratch.set_cells_terrain_connect([c - along, c, c + along], t[0], t[1])
+		layer.set_cell(c, scratch.get_cell_source_id(c), scratch.get_cell_atlas_coords(c), scratch.get_cell_alternative_tile(c))
+		scratch.free()
 
 
 func paint_mountains(layer: TileMapLayer, cells: Array) -> void:
@@ -219,7 +242,8 @@ func save_layers(root: Node, scene_path: String) -> void:
 			continue
 		for i in range(at + 1, lines.size()):
 			if lines[i].begins_with("tile_map_data = "):
-				lines[i] = 'tile_map_data = PackedByteArray("%s")' % Marshalls.raw_to_base64(layer.tile_map_data)
+				var data := layer.tile_map_data
+				lines[i] = 'tile_map_data = PackedByteArray("%s")' % (Marshalls.raw_to_base64(data) if data.size() > 0 else "AAA=")
 				break
 	var f := FileAccess.open(scene_path, FileAccess.WRITE)
 	f.store_string("\n".join(lines))

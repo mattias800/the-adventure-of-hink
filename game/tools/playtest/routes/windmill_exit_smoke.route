@@ -12,13 +12,13 @@ waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
 expect visible=WorldMap/VillageSmoke
 dialogue
 expect said=The_village..._it's_burning said=The_old_fort flag=WorldState.Overworld01State.HasSeenVillageSmoke
-waituntil enabled max 120
+waituntil enabled max 1500
 # Back into the windmill through its portal on the map, and out again: no second cutscene.
-hold down 20
+waituntil enabled max 1500
 hold interact 2
 waituntil scene=res://world/world_01/left/western_windmill/western_windmill_indoors.tscn max 300
 waituntil enabled max 120
 hold interact 2
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
-waituntil enabled max 120
+waituntil enabled max 1500
 expect visible=WorldMap/VillageSmoke

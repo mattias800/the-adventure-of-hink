@@ -14,5 +14,5 @@ hold right until !enabled max 400
 dialogue
 expect said=go_there_together
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
-waituntil enabled max 120
+waituntil enabled max 1500
 expect at=SunkenRuinsPortal

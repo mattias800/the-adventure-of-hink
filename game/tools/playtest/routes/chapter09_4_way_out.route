@@ -18,6 +18,6 @@ hold right until !enabled max 300
 dialogue
 expect said=always
 waituntil scene=res://world/overworld_01/overworld_01.tscn max 900
-waituntil enabled max 120
+waituntil enabled max 1500
 expect skill=dash skill=boomerang_pull
 expect at=InsideTheMountainPortal

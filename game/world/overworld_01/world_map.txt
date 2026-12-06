@@ -1,72 +1,72 @@
-; The world map, in 16 px tiles. tools/world_map/build.py builds world_map.tscn from this file and
+; The world map, a path map in 16 px tiles: Hink moves along the roads from stop to stop (places, and
+; where three or more roads meet). tools/world_map/build.py builds world_map.tscn from this file and
 ; checks the story's route through it (see world/overworld_01/README.md). North is up.
 ;
-; Ground (walkable):  . grass   , dead ground   : field   % ruins   = road   b bridge
-; Blocked:            ~ water   T forest   P dead pines   ^ mountains   H village houses   # fort walls
-;                     x nothing drawn (inside the fort)
-;                     V the mountain's crater (4x2)   S the storm peak (4x2)
-; Gates (blocked until the story opens them):
-; gate r broken_bridge under=~ open=b      the rope bridge, once the broken bridge is crossed
-; gate f interlude under== closed=T        trees the attackers felled, cleared by the interlude
-; gate m mountain_pass under== closed=^    the trail over the ridge, found in the mountain pass
-; gate w dig_site under== closed=H         the lizardfolk's palisades, open after the dig site
+; Roads:    = road   b bridge   (and gates, places)
+; Scenery:  . grass   , dead ground   : field   % ruins   ~ water   T forest   P dead pines
+;           ^ mountains   H village houses   # fort walls   x nothing drawn (inside the fort)
+;           V the mountain's crater (4x2)   S the storm peak (4x2)
 ;
-; Portals (blocked cells; Hink arrives on the side named by spawn). A place looks like what it is:
-; icon is a tile of the tileset's atlas (the windmill, a tent) or village (one of its houses), bridge
-; a broken bridge's end; without either, a road leads into the cell (the forests).
-; portal 0 HometownPortal stage=1 spawn=up icon=village
-; portal 1 HometownWesternForestPortal stage=3 target=StartPortal spawn=right
-; portal 2 HometownFields stage=5 spawn=down icon=33,25
-; portal 3 HometownEasternForestPortal stage=4 spawn=up
-; portal 4 WindmillPortal stage=8 target=ExteriorPortal spawn=up icon=44,25
-; portal 5 BrokenBridgeNorthPortal stage=10 target=NorthPortal spawn=up bridge
-; portal 6 BrokenBridgeSouthPortal stage=10 target=SouthPortal spawn=down bridge
-; portal 7 OldFortPortal stage=11 target=StartPortal spawn=up requires=broken_bridge icon=41,12
-; portal 8 MountainPassPortal stage=12 target=StartPortal spawn=down requires=interlude icon=36,25
-; portal A DigSitePortal stage=13 target=StartPortal spawn=down requires=mountain_pass icon=55,12
-; portal B SunkenRuinsPortal stage=14 target=StartPortal spawn=up requires=dig_site icon=52,29
-; portal C DyingNorthPortal stage=15 target=StartPortal spawn=down requires=dig_site icon=56,29
-; portal D StormPeakPortal stage=16 target=StartPortal spawn=down requires=dig_site icon=50,12
-; portal E InsideTheMountainPortal stage=17 target=StartPortal spawn=down requires=sunken_ruins,dying_north,storm_peak door
+; Gates: road cells that open with the story. A path opens when its gates are open, and shows from the
+; first stage below where it can be walked to. look= draws the open road (b: a bridge), under= is what
+; lies beneath, closed= what stands there until it opens.
+; gate r broken_bridge under=~ look=b      the rope bridge, once the broken bridge is crossed
+; gate o old_fort under=~ look=b           the soldiers' pontoon from the fort to the village
+; gate f interlude closed=T                trees the attackers felled, cleared by the interlude
+; gate m mountain_pass closed=^            the trail over the ridge, found in the mountain pass
+; gate w dig_site closed=H                 the lizardfolk's palisades, open after the dig site
+; gate k sunken_ruins,dying_north,storm_peak   the road to the sealed door
+;
+; Places (portals): stage is the level, target its portal. icon is a tile of Tileset_Arranged.png's
+; atlas, or village (one of its houses); bridge draws a broken bridge's end; water puts it out in the
+; water; door draws the sealed door. A place shows once it can be walked to, or from the start if shown.
+; portal 0 HometownPortal stage=1 icon=village
+; portal 1 HometownWesternForestPortal stage=3 target=StartPortal
+; portal 2 HometownFields stage=5 icon=33,25
+; portal 3 HometownEasternForestPortal stage=4
+; portal 4 WindmillPortal stage=8 target=ExteriorPortal icon=44,25
+; portal 5 BrokenBridgeNorthPortal stage=10 target=NorthPortal bridge
+; portal 6 BrokenBridgeSouthPortal stage=10 target=SouthPortal bridge shown
+; portal 7 OldFortPortal stage=11 target=StartPortal icon=41,12 shown
+; portal 8 MountainPassPortal stage=12 target=StartPortal icon=36,25
+; portal A DigSitePortal stage=13 target=StartPortal icon=55,12
+; portal B SunkenRuinsPortal stage=14 target=StartPortal icon=52,29 water
+; portal C DyingNorthPortal stage=15 target=StartPortal icon=56,29
+; portal D StormPeakPortal stage=16 target=StartPortal icon=50,12
+; portal E InsideTheMountainPortal stage=17 target=StartPortal door
 ;
 ; Smoke over the village from the attack until Hink comes home, and over the dig site once he has
 ; seen it from the fort.
-; smoke VillageSmoke 17,16
-; smoke DigSiteSmoke 30,4
+; smoke VillageSmoke 13,10
+; smoke DigSiteSmoke 16,3
 ;
-; The route: from the windmill, with these chapters done, these portals can (or, with !, can't) be
-; walked to.
-; check -: 0 1 2 3 4 5 !6 !7 !8 !A !B !C !D !E
-; check broken_bridge: 6 7 !8
-; check broken_bridge old_fort: 7 0 !8
-; check broken_bridge old_fort interlude: 8 !A
-; check broken_bridge old_fort interlude mountain_pass: A E !B !C !D
-; check broken_bridge old_fort interlude mountain_pass dig_site: B C D E
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-~PPPPPPPPPPPP^^^^^^^^VVVV^^^^^^^^^^^^^SSSS^^
-~P,,,,C,,,,,P^^^^^^^^VVVV^^^^^^^^^^^^^SSSS^^
-~P,,,,=,,,,,P.........E..............^.D...^
-~P,,,,=,,,,,P.........=..............^.=...^
-~P,,,,======w.........=.......A......w.=...^
-~PPPPPbPPPPPw========================w==...^
-~~~~~~b~~~~~^......................=.^.....^
-~~~~~~b~~~~~^......................=.^.....^
-~~~%%%%%%~~~^^^^^^^^^^^^^^^^^^^^^^^mm^^^^^^^
-~~~%%%B%%~~~^^^^^^^^^^^^^^^^^^^^^^^mm^^^^^^^
-~~~~~~~~~~~~.........::2::ff.......=8......^
-~~~~~~~~~~~~.........:::::ff.......=.......^
-~TTTT................=====ff=========......^
-~TTT1=...............=...=ff...............^
-~TTTT=================..T3TTTTTTTTTTTTTTTTT^
-~TTTT.4...=.=..HH0HHH...TTTTTTTTTTTTTTTTTTT^
-~TTTT.....b.=..HHHHHH...TTTTTTTTTTTTTTTTTTT^
-~~~~~~~~~~5~r~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~r~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~6~r~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~TTT......b=========...........TTTTTTTTTTTTT
-~TTT............###7###........TTTTTTTTTTTTT
-~TTT............#xxxxx#........TTTTTTTTTTTTT
-~TTT............#xxxxx#........TTTTTTTTTTTTT
-~TTT............#######........TTTTTTTTTTTTT
-~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; The story's stages: with these chapters done, walking from the windmill reaches these places (or,
+; with !, doesn't). Every path and place must be reached at some stage.
+; stage -: 0 1 2 3 4 5 !6 !7 !8 !A !B !C !D !E
+; stage broken_bridge: 6 7 !8
+; stage broken_bridge old_fort: 7 0 !8
+; stage broken_bridge old_fort interlude: 8 !A
+; stage broken_bridge old_fort interlude mountain_pass: A !B !C !D !E
+; stage broken_bridge old_fort interlude mountain_pass dig_site: B C D !E
+; stage broken_bridge old_fort interlude mountain_pass dig_site sunken_ruins dying_north storm_peak: E
+^^^^^^^^^^^VVVV^^^^^^^^^^^^^^^
+PPPPPPP^^^^VVVV^^^^^^^^^^SSSS^
+P,C,,,P.....E...........^SSSS^
+P,=,,,P.....k...........^.D..^
+P,====w=========A=======w==..^
+PP=PPPP.........=.......^....^
+~~b~~~^.........=.......^^^^^^
+~~B~~~^^^^^^^^^^m^^^^^^^^^^^^^
+~~~~~~^^^^^^^^^^8^^^^^^^^^^^^^
+TTT........HHHHHf:2:::.TTTTTTT
+TTT........HHHHHf:=:::.TTTTTTT
+TT1=4========0=========3TTTTTT
+TTT....=.....=.........TTTTTTT
+TTT....5.....=.........TTTTTTT
+~~~~~~~r~~~~~o~~~~~~~~~~~~~~~~
+~~~~~~~r~~~~~o~~~~~~~~~~~~~~~~
+TTTT...6======.......TTTTTTTTT
+TTTT.......##7##.....TTTTTTTTT
+TTTT.......#xxx#.....TTTTTTTTT
+TTTT.......#####.....TTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT

@@ -2,6 +2,7 @@ using Godot;
 using System.Threading.Tasks;
 using Theadventureofhink.autoloads;
 using Theadventureofhink.game_state;
+using Theadventureofhink.features.world_map;
 
 public partial class Overworld01 : Node2D
 {
@@ -59,6 +60,16 @@ public partial class Overworld01 : Node2D
         else if (GameStateManager.Once(state.HasEverVisited))
         {
             await _cutsceneManager.PlayFullDialogue(resource, "first_entry", 1.0f);
+        }
+
+        // Roads that opened since Hink was last here are drawn in front of him: the way on.
+        var paths = GetNode<PathMap>("WorldMap/Paths");
+        if (paths.HasNewPaths)
+        {
+            _cutsceneManager.StartDialogue();
+            await Wait(0.8);
+            await paths.RevealNewPaths(_gameManager.Player);
+            _cutsceneManager.EndDialogue();
         }
     }
 

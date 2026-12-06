@@ -1,5 +1,5 @@
-# Back from the old fort, the burnt village still smokes across the river until Hink comes home
-# (the interlude), and it can be seen from the fort's gate. It stays burnt after the interlude.
+# Back from the old fort, the burnt village still smokes across the river until Hink comes home (the
+# interlude), and the soldiers' pontoon that has just opened leads from the fort's gate straight there.
 level res://world/overworld_01/overworld_01.tscn
 skills double_jump wall_jump climb dash boomerang
 state WorldState.Overworld01State.HasEverVisited true
@@ -7,5 +7,10 @@ state WorldState.Overworld01State.HasSeenVillageSmoke true
 state WorldState.HometownState.WellIsOpen true
 chapters broken_bridge old_fort
 spawn OldFortPortal
-wait 10
+waituntil enabled max 1500
 expect visible=WorldMap/VillageSmoke visible=WorldMap/VillageBurnt !visible=WorldMap/Village
+hold up until y<275 max 40
+hold none 30
+hold up until y<250 max 40
+hold none 90
+expect at=HometownPortal
