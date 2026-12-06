@@ -104,8 +104,15 @@ Only the owner can answer these. Rough answers are enough.
    path of about 3 hours (about 80 to 100 rooms at 1 to 3 minutes each for a first-time player), and
    optional rooms and emeralds that take thorough players to 5 or more. To check the numbers, time
    real playthroughs (the challenge rooms show time and deaths).
-2. **Difficulty:** Celeste-hard all the way, or a gentle main path with hard optional rooms? Who
-   should be able to finish it?
+2. **Difficulty:** *Decided (owner, 2026-12-06):* the main path is a decent challenge that most
+   players finish, but not everyone. Optional challenges range from hard to insane. What follows:
+   - The main path ramps up over the game and peaks in the finale, about as hard as Celeste's middle
+     chapters. Each mechanic is shown safely, then tested, then combined (as in `world/challenges/`).
+   - Dying stays cheap: short rooms, a checkpoint at every room's entrance, no lives.
+   - Optional content has tiers: emerald detours are a bit harder than the main path, the sealed door
+     in each chapter is hard, and a post-game set is insane.
+   - The bot proves every main-path room can be done and its skips are closed. For difficulty, only
+     real players tell: playtest each chapter with someone who hasn't seen it.
 3. **Tone:** light and funny, or serious? The dialogue so far is light.
 4. **Hink's goal:** save his father, save the village, or adventure for its own sake?
 5. **Choices:** real branches, where one path means missing the other? Or a linear story with
