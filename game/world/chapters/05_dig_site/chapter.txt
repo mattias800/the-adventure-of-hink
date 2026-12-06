@@ -1,0 +1,5 @@
+; title: The dig site
+; skills: double_jump wall_jump climb dash boomerang
+; music: Underground
+; exit_portal: DigSitePortal
+; color: 0.24 0.2 0.18

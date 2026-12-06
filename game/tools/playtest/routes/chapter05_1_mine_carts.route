@@ -1,0 +1,20 @@
+# The dig site, room 1: ride the cart over the spikes and jump off while it rolls: the ledge is high.
+level res://world/chapters/05_dig_site/chapter.tscn
+origin Rooms/Room01
+skills double_jump wall_jump climb dash boomerang
+chapters dig_site
+allow_death
+spawn Rooms/Room01/Checkpoint
+waituntil floor max 60
+hold right until x>60 max 60
+hold none 2
+log
+waituntil x>230 max 180
+log
+hold right+jump 14
+hold none 1
+hold right+jump until floor max 90
+log
+expect alive y<128
+hold right until x>330 max 200
+expect alive

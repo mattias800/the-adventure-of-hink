@@ -1,0 +1,26 @@
+; title: The way out
+; entry: left 17
+; exit: right 3
+..........SSSS....SS....................
+..........SSSS....SS....................
+..........SSSS....SS....................
+..........SSSS..........................
+..........SSSS..........................
+..........SSSS..........................
+..........SSSSZZZZSSSSSSSSSSSSSSSSSSSSSS
+..........SSSS....SSSSSSSSSSSSSSSSSSSSSS
+..........SSSS....SSSSSSSSSSSSSSSSSSSSSS
+..........SSSS....SSSSSSSSSSSSSSSSSSSSSS
+..........SSSS....SSSSSSSSSSSSSSSSSSSSSS
+..........SSSS....SSSSSSSSSSSSSSSSSSSSSS
+..........SSSS....SSSSSSSSSSSSSSSSSSSSSS
+..........SSSS....SSSSSSSSSSSSSSSSSSSSSS
+..........SSSS....SSSSSSSSSSSSSSSSSSSSSS
+..........SSSS....SSSSSSSSSSSSSSSSSSSSSS
+..................SSSSSSSSSSSSSSSSSSSSSS
+..................SSSSSSSSSSSSSSSSSSSSSS
+..................SSSSSSSSSSSSSSSSSSSSSS
+..@...............SSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSzzzzSSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS

@@ -1,0 +1,14 @@
+# The dig site, room 2: hop up the loose rock before each piece falls.
+level res://world/chapters/05_dig_site/chapter.tscn
+origin Rooms/Room02
+skills double_jump wall_jump climb dash boomerang
+chapters dig_site
+allow_death
+spawn Rooms/Room02/Checkpoint
+waituntil floor max 60
+reach @11,13 nograb
+reach @18,11 nograb
+reach @25,9 nograb
+reach @33,8 nograb
+hold right until x>330 max 200
+expect alive

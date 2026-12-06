@@ -1,0 +1,13 @@
+# The dig site, room 3: Grandpa, the tremor, and the scout.
+level res://world/chapters/05_dig_site/chapter.tscn
+origin Rooms/Room03
+skills double_jump wall_jump climb dash boomerang
+allow_death
+spawn Rooms/Room03/Checkpoint
+dialogue
+expect said=lands_on_yours
+waituntil enabled max 120
+hold right until x>100 max 200
+reach @24,19
+hold right until x>330 max 400
+expect alive

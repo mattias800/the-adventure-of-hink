@@ -1,0 +1,26 @@
+; title: Cave-in
+; entry: left 13
+; exit: right 6
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+...............................SSSSSSSSS
+........................FFF....SSSSSSSSS
+...............................SSSSSSSSS
+.................FFF...........SSSSSSSSS
+...............................SSSSSSSSS
+..........FFF..................SSSSSSSSS
+..@............................SSSSSSSSS
+SSSSSS.........................SSSSSSSSS
+SSSSSS.........................SSSSSSSSS
+SSSSSS.........................SSSSSSSSS
+SSSSSS.........................SSSSSSSSS
+SSSSSS.........................SSSSSSSSS
+SSSSSS^^^^^^^^^^^^^^^^^^^^^^^^^SSSSSSSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS

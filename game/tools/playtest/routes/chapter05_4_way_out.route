@@ -1,0 +1,19 @@
+# The dig site, room 4: the lift up the old shaft (stone, too tall to jump), then out to the map.
+level res://world/chapters/05_dig_site/chapter.tscn
+origin Rooms/Room04
+skills double_jump wall_jump climb dash boomerang
+chapters mountain_pass
+allow_death
+spawn Rooms/Room04/Checkpoint
+dialogue
+waituntil enabled max 120
+hold right until x>120 max 120
+hold none 2
+waituntil y<50 max 300
+log
+hold right until !enabled max 300
+dialogue
+expect said=then_we_will_see
+waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
+waituntil enabled max 120
+expect x>-570 x<-538 y>-26 y<6

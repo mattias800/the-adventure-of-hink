@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://chklpgqq5vana"
+path="res://.godot/imported/chapter.dialogue-780a9d3c3d8cbc7ba0f841d608f0c4fd.tres"
+
+[deps]
+
+source_file="res://world/chapters/05_dig_site/chapter.dialogue"
+dest_files=["res://.godot/imported/chapter.dialogue-780a9d3c3d8cbc7ba0f841d608f0c4fd.tres"]
+
+[params]
+
+defaults=true
