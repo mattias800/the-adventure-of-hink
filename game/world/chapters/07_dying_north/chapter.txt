@@ -1,0 +1,5 @@
+; title: The dying north
+; skills: double_jump wall_jump climb dash boomerang
+; music: WhisperingShadows
+; exit_portal: DyingNorthPortal
+; color: 0.42 0.42 0.42

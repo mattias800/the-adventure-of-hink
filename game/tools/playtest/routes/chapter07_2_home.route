@@ -1,0 +1,13 @@
+# The dying north, room 2: the scout's home (a quiet story stop).
+level res://world/chapters/07_dying_north/chapter.tscn
+origin Rooms/Room02
+skills double_jump wall_jump climb dash boomerang
+allow_death
+spawn Rooms/Room02/Checkpoint
+dialogue
+expect said=up_the_hill
+waituntil enabled max 120
+hold right until x>180 max 300
+reach @30,19
+hold right until x>330 max 400
+expect alive

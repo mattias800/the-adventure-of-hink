@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bswh6r1y6rlkr"
+path="res://.godot/imported/chapter.dialogue-6984dd6f06d059fb033c5dc213e65285.tres"
+
+[deps]
+
+source_file="res://world/chapters/07_dying_north/chapter.dialogue"
+dest_files=["res://.godot/imported/chapter.dialogue-6984dd6f06d059fb033c5dc213e65285.tres"]
+
+[params]
+
+defaults=true

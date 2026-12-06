@@ -1,0 +1,21 @@
+# The dying north, room 3: up the fading ground to the second keystone, then out to the map.
+level res://world/chapters/07_dying_north/chapter.tscn
+origin Rooms/Room03
+skills double_jump wall_jump climb dash boomerang
+chapters dig_site
+allow_death
+spawn Rooms/Room03/Checkpoint
+dialogue
+waituntil enabled max 120
+reach @9,16 nograb
+reach @14,13 nograb
+reach @19,11 nograb
+wait 50
+reach @25,9 nograb
+reach @31,8 nograb
+hold right until !enabled max 300
+dialogue
+expect said=worth_it
+waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
+waituntil enabled max 120
+expect x>-851 x<-819 y>10 y<42

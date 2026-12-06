@@ -1,0 +1,16 @@
+# The dying north, room 1: ground that fades and comes back, in turns, over spikes.
+level res://world/chapters/07_dying_north/chapter.tscn
+origin Rooms/Room01
+skills double_jump wall_jump climb dash boomerang
+chapters dying_north
+allow_death
+spawn Rooms/Room01/Checkpoint
+waituntil floor max 60
+wait 180
+reach @10,17 nograb
+reach @16,15 nograb
+reach @22,13 nograb
+reach @28,11 nograb
+reach @35,10 nograb
+hold right until x>330 max 200
+expect alive
