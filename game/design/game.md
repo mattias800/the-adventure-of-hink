@@ -119,6 +119,9 @@ Only the owner can answer these. Rough answers are enough.
    underlying themes and the overarching story can be heavier. **When something serious happens,
    there are no jokes:** the characters react the way normal people would in a serious situation.
    The village attack already works this way (the blacksmith's fireplace joke comes before it turns).
+   Light-hearted doesn't mean only jokes: people tease each other, are loving, get angry or annoyed,
+   like normal people among friends. Dialogue should be natural, true to the moment and the
+   relationship, and relevant to what is happening.
 4. **Hink's goal:** save his father, save the village, or adventure for its own sake?
 5. **Choices:** real branches, where one path means missing the other? Or a linear story with
    optional areas?

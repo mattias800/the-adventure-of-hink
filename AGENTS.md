@@ -105,7 +105,9 @@ anything here that turns out to be wrong. Keep entries short and factual.
 - `CutsceneManager.PlayDialogueResource` awaits the addon's `dialogue_ended` signal.
   Short lines can be built at runtime with `create_resource_from_text`.
 - Writing dialogue (owner's rule): mostly light-hearted, but when something serious happens there are
-  **no jokes**; characters react like normal people would. Hink's family is **Grandpa** (not a father,
+  **no jokes**; characters react like normal people would. Light-hearted means natural, not only
+  jokes: people tease, are loving, angry or annoyed, like friends do. Every line should fit the
+  moment and the relationship and be relevant to what is happening. Hink's family is **Grandpa** (not a father,
   despite `journey.txt`), and abilities are called **emblems** in dialogue.
 - The dialogue balloon shows at the bottom; set `DialogueBalloon.ShowAtTop` while a line would
   cover what it talks about (reset it after).
