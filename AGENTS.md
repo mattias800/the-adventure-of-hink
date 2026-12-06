@@ -25,6 +25,9 @@ anything here that turns out to be wrong. Keep entries short and factual.
   and splat it (`& $godot @args`) to pass `-- key=value` user args to Godot.
 - The Godot project is in `game/`, not the repo root.
 - Build C#: `cd game && dotnet build`. There are about 11 old warnings; 0 errors is the bar.
+- Controls (`project.godot` input map): keyboard arrows/WASD, Space jump, Z dash, X grab, C interact,
+  V throw. Gamepad: A jump, X dash, Y interact, right trigger grab, B or right bumper throw. Give every
+  new action a gamepad button too.
 - Addon: Dialogue Manager 4.2.0 (`game/addons/dialogue_manager`). See "Dialogue" below.
 - Design notes from the owner: `game/journey.txt` (story beats) and `game/ideas.txt` (ideas).
 - The whole-game plan is `game/design/game.md`: a proposal (structure, story, abilities, regions)
