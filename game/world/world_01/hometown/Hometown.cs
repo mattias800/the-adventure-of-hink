@@ -15,11 +15,13 @@ public partial class Hometown : Node2D
 
     private MusicManager _musicManager;
     private GameStateManager _gameStateManager;
+    private CutsceneManager _cutsceneManager;
 
     public override void _Ready()
     {
         _musicManager = GetNode<MusicManager>(Singletons.MusicManager);
         _gameStateManager = GetNode<GameStateManager>(Singletons.GameStateManager);
+        _cutsceneManager = GetNode<CutsceneManager>(Singletons.CutsceneManager);
 
         _room = GetNode<Room>("Rooms/Room");
         _room2 = GetNode<Room>("Rooms/Room2");
@@ -43,10 +45,30 @@ public partial class Hometown : Node2D
         _musicManager.PlayTrack(SurfaceTrack);
     }
 
-    /// <summary>Once the village is under attack, the calm village theme gives way to the attack track.</summary>
-    private Tracks.Track SurfaceTrack => _gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value
-        ? Tracks.Track.VillageAttack
+    /// <summary>
+    /// Once the village is under attack, the calm village theme gives way to the attack track. After the
+    /// old fort (the attackers are long gone), a quieter one.
+    /// </summary>
+    private Tracks.Track SurfaceTrack =>
+        _gameStateManager.GameState.ChaptersState.IsCompleted("old_fort") ? Tracks.Track.EarlyMorning
+        : _gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value ? Tracks.Track.VillageAttack
         : Tracks.Track.SoftBall;
+
+    /// <summary>
+    /// The interlude (game/design/game.md): back home after the old fort, Hink learns that grandpa was
+    /// taken. A story stop with no rooms.
+    /// </summary>
+    public async void OnPlayerEnterScene()
+    {
+        var chapters = _gameStateManager.GameState.ChaptersState;
+        if (chapters.IsCompleted("old_fort") && !chapters.IsCompleted("interlude"))
+        {
+            var dialogue = GD.Load<Resource>("res://world/chapters/interlude.dialogue");
+            await _cutsceneManager.PlayFullDialogue(dialogue, "interlude", 0.8f);
+            chapters.Complete("interlude");
+            _musicManager.PlayTrack(SurfaceTrack);
+        }
+    }
 
     public void OnUndergroundCameraTriggered(Node2D body)
     {

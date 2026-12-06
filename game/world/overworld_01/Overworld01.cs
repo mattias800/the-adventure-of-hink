@@ -15,7 +15,9 @@ public partial class Overworld01 : Node2D
     private Node2D _villageSmoke;
     private Node2D _villageView;
 
-    private bool VillageIsUnderAttack => _gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value;
+    // Over once Hink is back from the old fort (the interlude): the fires are out by then.
+    private bool VillageIsUnderAttack => _gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value &&
+                                         !_gameStateManager.GameState.ChaptersState.IsCompleted("old_fort");
 
     public override void _Ready()
     {

@@ -1,6 +1,7 @@
 using Godot;
 using Theadventureofhink.autoloads;
 using Theadventureofhink.entities.portals;
+using Theadventureofhink.game_state;
 using Theadventureofhink.world;
 
 public partial class BlockingPortal : StaticBody2D, IPortal
@@ -10,6 +11,12 @@ public partial class BlockingPortal : StaticBody2D, IPortal
     [Export] public Stage NextStage;
 
     [Export] public string TargetPortalName;
+
+    /// <summary>
+    /// Chapters that must be done before this portal shows up on the map, comma separated (ids from
+    /// ChaptersState, such as "old_fort,interlude"). Empty: always there.
+    /// </summary>
+    [Export] public string Requires = "";
 
     private GameManager _gameManager;
     private ContextBubble _contextBubble;
@@ -22,6 +29,31 @@ public partial class BlockingPortal : StaticBody2D, IPortal
         _contextBubble = GetNode<ContextBubble>("ContextBubble");
         _contextBubble.Scale = Vector2.Zero;
         _contextBubble.SetLabel(Stages.GetStateInfo(NextStage).MapLabel);
+
+        if (!RequirementsMet())
+        {
+            // Not yet on the map: hidden, not solid, not touchable.
+            Visible = false;
+            CollisionLayer = 0;
+            ProcessMode = ProcessModeEnum.Disabled;
+        }
+    }
+
+    private bool RequirementsMet()
+    {
+        var state = GetNode<GameStateManager>(Singletons.GameStateManager).GameState;
+        foreach (var id in Requires.Split(',', System.StringSplitOptions.RemoveEmptyEntries | System.StringSplitOptions.TrimEntries))
+        {
+            var done = id == "broken_bridge"
+                ? state.WorldState.BrokenBridgeState.HasReachedFort.Value || state.ChaptersState.IsCompleted(id)
+                : state.ChaptersState.IsCompleted(id);
+            if (!done)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public override void _Process(double delta)

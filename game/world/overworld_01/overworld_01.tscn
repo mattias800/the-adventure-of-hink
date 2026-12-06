@@ -36,6 +36,9 @@ stereo = true
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bridge"]
 size = Vector2(14, 6)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chapter"]
+size = Vector2(12, 12)
+
 [node name="Overworld01" type="Node2D" groups=["overworlds"]]
 script = ExtResource("1_ofccf")
 
@@ -135,6 +138,97 @@ shape = SubResource("RectangleShape2D_bridge")
 
 [node name="SpawnPoint" parent="Portals/BrokenBridgeSouthPortal" index="1"]
 position = Vector2(0, 36)
+
+[node name="OldFortPortal" parent="Portals" instance=ExtResource("7_gm2o2")]
+position = Vector2(-56, 262)
+NextStage = 11
+TargetPortalName = "StartPortal"
+Requires = "broken_bridge"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/OldFortPortal"]
+position = Vector2(0, 21)
+shape = SubResource("RectangleShape2D_chapter")
+
+[node name="SpawnPoint" parent="Portals/OldFortPortal" index="1"]
+position = Vector2(0, 6)
+
+[node name="MountainPassPortal" parent="Portals" instance=ExtResource("7_gm2o2")]
+position = Vector2(406, 30)
+NextStage = 12
+TargetPortalName = "StartPortal"
+Requires = "interlude"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/MountainPassPortal"]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_chapter")
+
+[node name="SpawnPoint" parent="Portals/MountainPassPortal" index="1"]
+position = Vector2(0, 26)
+
+[node name="DigSitePortal" parent="Portals" instance=ExtResource("7_gm2o2")]
+position = Vector2(406, -36)
+NextStage = 13
+TargetPortalName = "StartPortal"
+Requires = "mountain_pass"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/DigSitePortal"]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_chapter")
+
+[node name="SpawnPoint" parent="Portals/DigSitePortal" index="1"]
+position = Vector2(0, 26)
+
+[node name="SunkenRuinsPortal" parent="Portals" instance=ExtResource("7_gm2o2")]
+position = Vector2(-104, -104)
+NextStage = 14
+TargetPortalName = "StartPortal"
+Requires = "dig_site"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/SunkenRuinsPortal"]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_chapter")
+
+[node name="SpawnPoint" parent="Portals/SunkenRuinsPortal" index="1"]
+position = Vector2(0, 26)
+
+[node name="DyingNorthPortal" parent="Portals" instance=ExtResource("7_gm2o2")]
+position = Vector2(-209, 14)
+NextStage = 15
+TargetPortalName = "StartPortal"
+Requires = "dig_site"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/DyingNorthPortal"]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_chapter")
+
+[node name="SpawnPoint" parent="Portals/DyingNorthPortal" index="1"]
+position = Vector2(14, 12)
+
+[node name="StormPeakPortal" parent="Portals" instance=ExtResource("7_gm2o2")]
+position = Vector2(488, -104)
+NextStage = 16
+TargetPortalName = "StartPortal"
+Requires = "dig_site"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/StormPeakPortal"]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_chapter")
+
+[node name="SpawnPoint" parent="Portals/StormPeakPortal" index="1"]
+position = Vector2(0, 26)
+
+[node name="InsideTheMountainPortal" parent="Portals" instance=ExtResource("7_gm2o2")]
+position = Vector2(358, -102)
+NextStage = 17
+TargetPortalName = "StartPortal"
+Requires = "sunken_ruins,dying_north,storm_peak"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/InsideTheMountainPortal"]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_chapter")
+
+[node name="SpawnPoint" parent="Portals/InsideTheMountainPortal" index="1"]
+position = Vector2(0, 26)
 
 [node name="VillageSmoke" parent="." instance=ExtResource("20_smoke")]
 visible = false

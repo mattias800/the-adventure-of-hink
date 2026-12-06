@@ -49,11 +49,14 @@ public partial class UndergroundCutscene : Node2D
 
         SetAllEnemiesVisible(false);
 
-        if (_gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value)
+        if (_gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value && !AttackIsOver)
         {
             RestoreAttack();
         }
     }
+
+    /// <summary>Once Hink is back from the old fort, the attackers are long gone and the fires are out.</summary>
+    private bool AttackIsOver => _gameStateManager.GameState.ChaptersState.IsCompleted("old_fort");
 
     /// <summary>
     /// Hometown loaded with the attack already underway (from a save by the well): the fire still
@@ -72,6 +75,13 @@ public partial class UndergroundCutscene : Node2D
     /// <summary>Talking to the blacksmith: the cutscene the first time, a reminder after that.</summary>
     public async void OnBlacksmithInteracted()
     {
+        if (AttackIsOver)
+        {
+            await _cutsceneManager.PlayDialogueCharacterLine("Blacksmith", "Go on, Hink. Bring him home. We'll manage here.");
+            _blacksmith.Activate();
+            return;
+        }
+
         if (_gameStateManager.GameState.WorldState.HometownState.WellIsOpen.Value)
         {
             await _cutsceneManager.PlayFullDialogue(_resource, "blacksmith_attack");

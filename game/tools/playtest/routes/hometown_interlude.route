@@ -1,0 +1,18 @@
+# The interlude: back home after the old fort, the blacksmith tells Hink that grandpa was taken.
+# The attack is over: quiet music, the fire by the well is out. It plays once.
+level res://world/world_01/hometown/hometown.tscn
+skills double_jump wall_jump climb dash boomerang
+state WorldState.Overworld01State.HasEverVisited true
+state PlayerState.PlayerItemsState.GotBlacksmithsHammers true
+state WorldState.HometownState.WellIsOpen true
+chapters broken_bridge old_fort
+spawn StartPortal
+dialogue
+expect said=bring_him_home
+waituntil enabled max 120
+expect music=EarlyMorning
+# Down by the well (where the fire blocked the way during the attack), and left past it.
+teleport 760,214
+waituntil floor max 60
+hold left until x<600 max 300
+expect alive
