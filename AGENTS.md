@@ -104,6 +104,9 @@ anything here that turns out to be wrong. Keep entries short and factual.
   (`addons/dialogue_manager/nodes/...`). The GDScript ones can't read C# `DialogueLine`s.
 - `CutsceneManager.PlayDialogueResource` awaits the addon's `dialogue_ended` signal.
   Short lines can be built at runtime with `create_resource_from_text`.
+- Writing dialogue (owner's rule): mostly light-hearted, but when something serious happens there are
+  **no jokes**; characters react like normal people would. Hink's family is **Grandpa** (not a father,
+  despite `journey.txt`), and abilities are called **emblems** in dialogue.
 - The dialogue balloon shows at the bottom; set `DialogueBalloon.ShowAtTop` while a line would
   cover what it talks about (reset it after).
 - An `Interactible` with `PromptText` shows that text (e.g. "Push") in a bubble instead of the

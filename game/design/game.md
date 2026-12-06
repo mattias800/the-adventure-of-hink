@@ -46,16 +46,18 @@ So most levels never need to be playable backwards, which also halves the testin
 What exists: the attack, the escape through the well, the dash in the underground, the silent fort,
 attackers from the caves in the north-east mountains. What's missing is *why*. A draft:
 
-- The tunnels under the village are ruins of an old people. The dash came from there: Hink's
-  abilities are their relics. The attackers (the lizardfolk) are digging for relics, and they
-  attacked the village because of what's under the well.
-- **Hink's personal stake:** his father is taken in the attack.
+- Hink's abilities are **emblems** (the dialogue already says so: grandpa gives him the double jump
+  emblem, and the village ceremony would have given him the dash emblem). Proposal: the emblems
+  are relics of an old people, whose ruins are the tunnels under the village. The attackers (the
+  lizardfolk) are hunting for emblems, and they attacked the village because of what's under the well.
+- **Hink's personal stake:** grandpa. He hid in the cellar during the attack ("I'll find you when
+  this is over"); proposal: he's gone when Hink comes back, taken by the attackers.
 - **Act 1, the village** (done): the basics, the attack, the escape, the dash.
 - **Act 2, the fort:** the soldiers have left to chase the attackers. Hink finds the boomerang, also
   a relic, in the armory.
 - **Act 3, the mountains and caves:** the attackers' dig site. The turn: they were driven out of
   their own home, and they aren't simply evil.
-- **Act 4, the deepest ruin:** a final chapter that combines every mechanic. Hink rescues his father.
+- **Act 4, the deepest ruin:** a final chapter that combines every mechanic. Hink rescues grandpa.
 - After act 3 the map opens with optional regions, Chrono Trigger style.
 
 ## Abilities and mechanics
@@ -113,7 +115,10 @@ Only the owner can answer these. Rough answers are enough.
      in each chapter is hard, and a post-game set is insane.
    - The bot proves every main-path room can be done and its skips are closed. For difficulty, only
      real players tell: playtest each chapter with someone who hasn't seen it.
-3. **Tone:** light and funny, or serious? The dialogue so far is light.
+3. **Tone:** *Decided (owner, 2026-12-06):* a mix. Dialogue is mostly light-hearted, while the
+   underlying themes and the overarching story can be heavier. **When something serious happens,
+   there are no jokes:** the characters react the way normal people would in a serious situation.
+   The village attack already works this way (the blacksmith's fireplace joke comes before it turns).
 4. **Hink's goal:** save his father, save the village, or adventure for its own sake?
 5. **Choices:** real branches, where one path means missing the other? Or a linear story with
    optional areas?
