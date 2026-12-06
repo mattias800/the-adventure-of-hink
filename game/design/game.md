@@ -43,22 +43,40 @@ So most levels never need to be playable backwards, which also halves the testin
 
 ## Story draft
 
-What exists: the attack, the escape through the well, the dash in the underground, the silent fort,
-attackers from the caves in the north-east mountains. What's missing is *why*. A draft:
+*Decided (owner, 2026-12-06):* rescuing grandpa is one of the goals, inside a larger overarching
+story, as fantasy stories usually have. The rest of this section is a **proposal**.
 
-- Hink's abilities are **emblems** (the dialogue already says so: grandpa gives him the double jump
-  emblem, and the village ceremony would have given him the dash emblem). Proposal: the emblems
-  are relics of an old people, whose ruins are the tunnels under the village. The attackers (the
-  lizardfolk) are hunting for emblems, and they attacked the village because of what's under the well.
-- **Hink's personal stake:** grandpa. He hid in the cellar during the attack ("I'll find you when
-  this is over"); proposal: he's gone when Hink comes back, taken by the attackers.
+What the game already has: the abilities are **emblems**, and the village gives them to its children
+at a **ceremony** (Hink's was "tomorrow"). There are old ruins under the village, through the well.
+The lizardfolk came from the caves in the north-east mountains. The fort is empty, because the
+soldiers left. Grandpa: "You sure are growing up fast!"
+
+**The forgotten wardens:**
+
+- Long ago an old people made the emblems as pieces of a **seal** on something deep under the
+  mountains. The villages are its wardens. Over the centuries the ceremony turned into a tradition
+  nobody understands anymore.
+- The seal is **failing**: the ground shakes and the land in the north is dying. The **lizardfolk**
+  lived there and were driven out. They are desperate, not evil, and believe that taking every
+  emblem lets them stop it, or control it. Someone among them, or someone using them, wants more.
+- **Grandpa knew.** He is one of the last who remembers what the emblems are for, which is why the
+  attackers take him: they need him to find the rest. He hid in the cellar ("I'll find you when this
+  is over"), and he's gone when Hink comes back.
 - **Act 1, the village** (done): the basics, the attack, the escape, the dash.
-- **Act 2, the fort:** the soldiers have left to chase the attackers. Hink finds the boomerang, also
-  a relic, in the armory.
-- **Act 3, the mountains and caves:** the attackers' dig site. The turn: they were driven out of
-  their own home, and they aren't simply evil.
-- **Act 4, the deepest ruin:** a final chapter that combines every mechanic. Hink rescues grandpa.
-- After act 3 the map opens with optional regions, Chrono Trigger style.
+- **Act 2, the fort:** the soldiers have gone to the mountains. Hink finds the boomerang emblem in
+  the armory.
+- **Act 3, the mountains:** the attackers' dig site. Hink rescues grandpa, who tells him the truth:
+  the goal grows from "save grandpa" to "save everything".
+- **Act 4, the open map:** gather or protect the remaining emblems. Some lizardfolk may become
+  allies. The optional regions open.
+- **Act 5, inside the mountain:** the finale, every mechanic combined.
+
+The heavier undercurrent, under light dialogue: **growing up** (Hink never gets his ceremony and
+earns his emblems himself), **forgotten traditions** (a ritual everyone performs and nobody
+understands), and **fear of strangers** (refugees and villagers made enemies by fear).
+
+Open: the failing seal as the core, or a classic villain who wants the power? Do the lizardfolk
+become partly sympathetic? A happy or bittersweet ending?
 
 ## Abilities and mechanics
 
@@ -122,7 +140,8 @@ Only the owner can answer these. Rough answers are enough.
    Light-hearted doesn't mean only jokes: people tease each other, are loving, get angry or annoyed,
    like normal people among friends. Dialogue should be natural, true to the moment and the
    relationship, and relevant to what is happening.
-4. **Hink's goal:** save his father, save the village, or adventure for its own sake?
+4. **Hink's goal:** *Decided:* rescuing grandpa is one goal, inside a larger overarching story (see
+   the story draft).
 5. **Choices:** real branches, where one path means missing the other? Or a linear story with
    optional areas?
 6. **The attackers:** simply bad, or something more?
