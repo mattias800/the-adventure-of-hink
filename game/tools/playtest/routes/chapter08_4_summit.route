@@ -1,0 +1,25 @@
+# The storm peak, room 4: the summit in the gusts, then out to the map.
+level res://world/chapters/08_storm_peak/chapter.tscn
+origin Rooms/Room04
+skills double_jump wall_jump climb dash boomerang boomerang_pull
+chapters dig_site
+allow_death
+spawn Rooms/Room04/Checkpoint
+dialogue
+waituntil enabled max 120
+reach @15,9
+reach @26,7
+hold right until x>228 max 120
+wait 1
+hold right+jump 14
+hold none 1
+hold right+jump 10
+hold right until floor max 60
+log
+expect alive y<50
+hold right until !enabled max 300
+dialogue
+expect said=without_wind
+waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
+waituntil enabled max 120
+expect x>-488 x<-456 y>-94 y<-62

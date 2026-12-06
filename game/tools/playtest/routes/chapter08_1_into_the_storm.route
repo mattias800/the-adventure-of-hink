@@ -1,0 +1,13 @@
+# The storm peak, room 1: strong gusts in the face; jump in the calm.
+level res://world/chapters/08_storm_peak/chapter.tscn
+origin Rooms/Room01
+skills double_jump wall_jump climb dash boomerang
+chapters storm_peak
+allow_death
+spawn Rooms/Room01/Checkpoint
+waituntil floor max 60
+reach @13,17
+reach @23,14
+reach @33,11
+hold right until x>330 max 300
+expect alive

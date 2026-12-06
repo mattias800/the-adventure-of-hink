@@ -1,0 +1,28 @@
+; title: The summit
+; entry: left 7
+; exit: right 3
+; wind: -50
+; gusts: 1 2
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+.................................SSSSSSS
+.................................SSSSSSS
+........................SSSSSS...SSSSSSS
+.....@..................SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS.....SSSSSS.....SSSSSS...SSSSSSS
+SSSSSSSS^^^^^SSSSSS^^^^^SSSSSS^^^SSSSSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS

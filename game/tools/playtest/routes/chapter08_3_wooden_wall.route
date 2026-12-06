@@ -1,0 +1,23 @@
+# The storm peak, room 3: a wooden wall over a spiked gap, too tall to jump or climb (unreachable).
+# Jump, throw the blade into the wood, throw again to be pulled to it, then up to the top.
+level res://world/chapters/08_storm_peak/chapter.tscn
+origin Rooms/Room03
+skills double_jump wall_jump climb dash boomerang boomerang_pull
+chapters storm_peak
+allow_death
+spawn Rooms/Room03/Checkpoint
+waituntil floor max 60
+unreachable @20,9
+wait 10
+waituntil enabled max 300
+hold right until x>58 max 120
+hold right+jump 8
+hold right+jump+throw 2
+hold right+jump 10
+hold jump+throw 2
+hold none 20
+log
+expect alive floor x>100 x<112
+reach @20,9 dash
+hold right until x>330 max 200
+expect alive

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cga585fawrwmh"
+path="res://.godot/imported/chapter.dialogue-b4aae51ebab71a8aead0e1d86fd0a40e.tres"
+
+[deps]
+
+source_file="res://world/chapters/08_storm_peak/chapter.dialogue"
+dest_files=["res://.godot/imported/chapter.dialogue-b4aae51ebab71a8aead0e1d86fd0a40e.tres"]
+
+[params]
+
+defaults=true

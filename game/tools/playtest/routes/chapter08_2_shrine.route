@@ -1,0 +1,12 @@
+# The storm peak, room 2: the shrine gives the boomerang its pull.
+level res://world/chapters/08_storm_peak/chapter.tscn
+origin Rooms/Room02
+skills double_jump wall_jump climb dash boomerang
+allow_death
+spawn Rooms/Room02/Checkpoint
+dialogue
+expect said=pulled_to_it skill=boomerang_pull
+waituntil enabled max 120
+reach @21,16
+hold right until x>330 max 400
+expect alive

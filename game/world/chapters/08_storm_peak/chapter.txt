@@ -1,0 +1,5 @@
+; title: The storm peak
+; skills: double_jump wall_jump climb dash boomerang
+; music: VillageAttack
+; exit_portal: StormPeakPortal
+; color: 0.3 0.32 0.4
