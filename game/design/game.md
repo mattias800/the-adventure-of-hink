@@ -121,7 +121,7 @@ A platforming tool more than a weapon:
 
 ## Chapter outline
 
-*Proposal, for the owner to review (2026-12-06).* The whole game at a glance, so pacing, the order
+*Signed off by the owner (2026-12-06).* The whole game at a glance, so pacing, the order
 mechanics come in and the story beats can be checked before anything is built. Room counts are the
 main path; each chapter also has 2 or 3 emeralds and a sealed door of hard rooms.
 
