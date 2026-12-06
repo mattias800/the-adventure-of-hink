@@ -2,7 +2,7 @@
 
 `world_map.txt` is the map: an ASCII grid in 16 px tiles, with the gates, portals, smoke and route
 checks in its `;` header. `tools/world_map/build.py` turns it into `world_map.tscn` (tiles, collision,
-gates, portals, markers); `overworld_01.tscn` holds that scene plus the camera, clouds and sound, and
+gates, portals); `overworld_01.tscn` holds that scene plus the camera, clouds and sound, and
 `Overworld01.cs` the cutscenes and smoke. Edit the map file and rebuild; don't edit `world_map.tscn`.
 
 ```sh
@@ -22,13 +22,18 @@ The owner's rule: the world guides the player, it doesn't tell them where to go.
 2. **Roads are breadcrumbs.** Every story place is at the end of a road, and a road that runs into a
    gate continues behind it.
 3. **Exits face forward.** A chapter's exit puts Hink where the road onward starts: the fort's gate
-   faces the road home, and the mountain pass comes out at the dig site.
-4. **Something you can see pulls you.** Smoke over the burning village at the start; smoke over the
-   dig site after Hink sees it from the fort's lookout; the sealed door with its three keystone lamps
-   in the valley, visible long before it opens.
-5. **Markers, like Super Mario World's level dots** (`MapMarker`): the next place in the story pulses
-   yellow, done places are blue, places outside the story (forests, fields) are plain. A portal is only
-   there once it can be walked to; the mountain's door is the one exception, shown sealed.
+   faces the village across the river, and the mountain pass comes out at the dig site. Walking back
+   out of a chapter's first room returns to its place on the map.
+4. **Something you can see pulls you.** The map is small for its screen (44x28 tiles, a screen is
+   20x11), so the places that matter next are in view: the burnt village smokes until Hink comes home
+   (the interlude), and from the fort's gate it is right across the river; the felled trees can be seen
+   from the village; smoke over the dig site after Hink sees it from the fort's lookout; the sealed
+   door with its three keystone lamps in the valley, visible long before it opens.
+5. **Places look like places**, as in Chrono Trigger: the village's houses (burnt after the attack),
+   the windmill, the fort's gatehouse, a soldiers' tent at the foot of the pass, huts at the dig site,
+   ruins on the lake's island, the broken bridge's two ends. Their name shows when Hink comes near. The
+   map is walked freely, so there are no level dots: a place is simply not there until it can be walked
+   to (the mountain's door is the exception, shown sealed).
 
 ## The route
 
@@ -36,7 +41,7 @@ The owner's rule: the world guides the player, it doesn't tell them where to go.
 |---|---|---|
 | (start) | the village area; the broken bridge's north end | the road from the windmill to the bridge |
 | broken bridge | the rope bridge; the south bank | the road to the old fort |
-| old fort | (the fort's exit faces the road home) | the village, where the interlude plays |
+| old fort | (the fort's gate faces the smoking village across the river) | the village, where the interlude plays |
 | interlude | the felled trees are gone | the road east to the mountain pass |
 | mountain pass | the trail over the ridge into the valley | the dig site (the pass comes out there) |
 | dig site | the palisades west and east | sunken ruins (causeway), dying north, storm peak |
@@ -56,13 +61,18 @@ village, `#` fort walls, `x` nothing drawn, and the 4x2 landmarks `V` (the mount
 - `; gate G requires under=U closed=C open=O`: cells marked `G` are blocked and drawn as `C` until
   the chapters in `requires` are done, then walkable and drawn as `O`; `U` is drawn under both.
   Each connected group of `G` cells becomes one `MapGate` node.
-- `; portal G Name stage=N target=Portal spawn=dir requires=ids chapter=id after=ids [door]`: the cell
-  marked `G` is the portal (blocked). Hink arrives on the `spawn` side. `chapter` and `after` (default:
-  `requires`) drive its marker. `door` draws the sealed door (`SealDoor`) instead of a marker.
+- `; portal G Name stage=N target=Portal spawn=dir requires=ids icon=x,y [bridge] [door]`: the cell
+  marked `G` is the portal (blocked). Hink arrives on the `spawn` side. It is drawn as `icon`, a tile of
+  `Tileset_Arranged.png`'s atlas (`icon=village`: one of the village's houses); `bridge` draws a bridge
+  end over the water; `door` draws the sealed door (`SealDoor`). Without any, a road leads into the
+  cell (the forests).
 - `; smoke Name x,y`: a smoke column over that cell (hidden; `Overworld01.cs` shows it).
 - `; check ids: portals`: with those chapters done (`-` for none), walking from the windmill reaches
   these portals, and not those marked `!`. Every portal that can be reached must also be shown.
 
-Painting: the dying north is sand and pines greyed out (the `Ash` and `DeadTrees` layers); water and
-forests are painted 3 cells past the map's edges so they run on; mountains are 2x2 peaks where an
-aligned 2x2 block is all mountain, small rocks elsewhere.
+Painting: `H` cells are the village's houses, on two layers, `Village` and `VillageBurnt`
+(`Overworld01.cs` shows the burnt one from the attack until the ending). The dying north is sand and
+pines greyed out (the `Ash` and `DeadTrees` layers); water and forests are painted 3 cells past the
+map's edges so they run on; mountains are 2x2 peaks where an aligned 2x2 block is all mountain, small
+rocks elsewhere. Water needs at least two rows between shores, and a bridge at least two cells, or
+the autotiling breaks.

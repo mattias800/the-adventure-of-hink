@@ -2,7 +2,7 @@
 ; checks the story's route through it (see world/overworld_01/README.md). North is up.
 ;
 ; Ground (walkable):  . grass   , dead ground   : field   % ruins   = road   b bridge
-; Blocked:            ~ water   T forest   P dead pines   ^ mountains   H village   # fort walls
+; Blocked:            ~ water   T forest   P dead pines   ^ mountains   H village houses   # fort walls
 ;                     x nothing drawn (inside the fort)
 ;                     V the mountain's crater (4x2)   S the storm peak (4x2)
 ; Gates (blocked until the story opens them):
@@ -11,26 +11,28 @@
 ; gate m mountain_pass under== closed=^    the trail over the ridge, found in the mountain pass
 ; gate w dig_site under== closed=H         the lizardfolk's palisades, open after the dig site
 ;
-; Portals (blocked cells; Hink arrives on the side named by spawn). chapter/after drive the marker:
-; the next place in the story pulses.
-; portal 0 HometownPortal stage=1 spawn=down chapter=interlude after=old_fort
+; Portals (blocked cells; Hink arrives on the side named by spawn). A place looks like what it is:
+; icon is a tile of the tileset's atlas (the windmill, a tent) or village (one of its houses), bridge
+; a broken bridge's end; without either, a road leads into the cell (the forests).
+; portal 0 HometownPortal stage=1 spawn=up icon=village
 ; portal 1 HometownWesternForestPortal stage=3 target=StartPortal spawn=right
-; portal 2 HometownFields stage=5 spawn=down
+; portal 2 HometownFields stage=5 spawn=down icon=33,25
 ; portal 3 HometownEasternForestPortal stage=4 spawn=up
-; portal 4 WindmillPortal stage=8 target=ExteriorPortal spawn=right
-; portal 5 BrokenBridgeNorthPortal stage=10 target=NorthPortal spawn=left chapter=broken_bridge
-; portal 6 BrokenBridgeSouthPortal stage=10 target=SouthPortal spawn=left chapter=broken_bridge
-; portal 7 OldFortPortal stage=11 target=StartPortal spawn=left requires=broken_bridge chapter=old_fort
-; portal 8 MountainPassPortal stage=12 target=StartPortal spawn=down requires=interlude chapter=mountain_pass
-; portal A DigSitePortal stage=13 target=StartPortal spawn=down requires=mountain_pass chapter=dig_site
-; portal B SunkenRuinsPortal stage=14 target=StartPortal spawn=up requires=dig_site chapter=sunken_ruins
-; portal C DyingNorthPortal stage=15 target=StartPortal spawn=down requires=dig_site chapter=dying_north
-; portal D StormPeakPortal stage=16 target=StartPortal spawn=down requires=dig_site chapter=storm_peak
-; portal E InsideTheMountainPortal stage=17 target=StartPortal spawn=down requires=sunken_ruins,dying_north,storm_peak chapter=inside_the_mountain door
+; portal 4 WindmillPortal stage=8 target=ExteriorPortal spawn=up icon=44,25
+; portal 5 BrokenBridgeNorthPortal stage=10 target=NorthPortal spawn=up bridge
+; portal 6 BrokenBridgeSouthPortal stage=10 target=SouthPortal spawn=down bridge
+; portal 7 OldFortPortal stage=11 target=StartPortal spawn=up requires=broken_bridge icon=41,12
+; portal 8 MountainPassPortal stage=12 target=StartPortal spawn=down requires=interlude icon=36,25
+; portal A DigSitePortal stage=13 target=StartPortal spawn=down requires=mountain_pass icon=55,12
+; portal B SunkenRuinsPortal stage=14 target=StartPortal spawn=up requires=dig_site icon=52,29
+; portal C DyingNorthPortal stage=15 target=StartPortal spawn=down requires=dig_site icon=56,29
+; portal D StormPeakPortal stage=16 target=StartPortal spawn=down requires=dig_site icon=50,12
+; portal E InsideTheMountainPortal stage=17 target=StartPortal spawn=down requires=sunken_ruins,dying_north,storm_peak door
 ;
-; Smoke over the village during the attack, and over the dig site once Hink has seen it from the fort.
-; smoke VillageSmoke 16,13
-; smoke DigSiteSmoke 33,4
+; Smoke over the village from the attack until Hink comes home, and over the dig site once he has
+; seen it from the fort.
+; smoke VillageSmoke 17,16
+; smoke DigSiteSmoke 30,4
 ;
 ; The route: from the windmill, with these chapters done, these portals can (or, with !, can't) be
 ; walked to.
@@ -40,35 +42,31 @@
 ; check broken_bridge old_fort interlude: 8 !A
 ; check broken_bridge old_fort interlude mountain_pass: A E !B !C !D
 ; check broken_bridge old_fort interlude mountain_pass dig_site: B C D E
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-~PPPPPPPPPPPPP^^^^^^^^VVVV^^^^^^^^^^^^^^SSSS^^^^
-~P,,,,,,,,,,,P^^^^^^^^VVVV^^^^^^^^^^^^^^SSSS^^^^
-~P,,,C,,,,,,,P.........E..............^..D.^^^^^
-~P,,,=,,,,,,,w.........=..............^..=.^^^^^
-~P,,,========w.........=.........A....w..=.^^^^^
-~P,,,,=,,,,,,P.........===============w===.^^^^^
-~PPPPP=PPPPPPP.......................=^....^^^^^
-~~~~~~b~~~~~^^.......................=^^^..^^^^^
-~~~~~~b~~~~~^^.......................=^^^^^^^^^^
-~~~~~~b~~~~~^^^^^^^^^^^^^^^^^^^^^^^^mm^^^^^^^^^^
-~~~#%%%%#~~~^^^^^^^^^^^^^^^^^^^^^^^^mm^^^^^^^^^^
-~~~%%%B%%~~~........:::::.......^^^^mm^^^^^^^^^^
-~~~%%%%%#~~~..HHHHH.:::::........ff.=.8........^
-~~~##%%%%~~~..HHHHH.:::::........ff.=..........^
-~~~~~~~~~~~~....0.....2..........ff.=..........^
-~TTTTT...========================ff==..........^
-~TTTTT1.........=........TTT3TTTTTTTTTTTTTTTTTT^
-~TTTTT.=4========........TTTTTTTTTTTTTTTTTTTTTT^
-~TTTTT.....5=............TTTTTTTTTTTTTTTTTTTTTT^
-~~~~~~~~~~~~rr~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~rr~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~rr~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-TTTT.......6=.................#######...TTTTTTTT
-TTTT........=.................#xxxxx#...TTTTTTTT
-TTTT........=================7#xxxxx#...TTTTTTTT
-TTTT..........................#xxxxx#...TTTTTTTT
-TTTT..........................#######...TTTTTTTT
-TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~PPPPPPPPPPPP^^^^^^^^VVVV^^^^^^^^^^^^^SSSS^^
+~P,,,,C,,,,,P^^^^^^^^VVVV^^^^^^^^^^^^^SSSS^^
+~P,,,,=,,,,,P.........E..............^.D...^
+~P,,,,=,,,,,P.........=..............^.=...^
+~P,,,,======w.........=.......A......w.=...^
+~PPPPPbPPPPPw========================w==...^
+~~~~~~b~~~~~^......................=.^.....^
+~~~~~~b~~~~~^......................=.^.....^
+~~~%%%%%%~~~^^^^^^^^^^^^^^^^^^^^^^^mm^^^^^^^
+~~~%%%B%%~~~^^^^^^^^^^^^^^^^^^^^^^^mm^^^^^^^
+~~~~~~~~~~~~.........::2::ff.......=8......^
+~~~~~~~~~~~~.........:::::ff.......=.......^
+~TTTT................=====ff=========......^
+~TTT1=...............=...=ff...............^
+~TTTT=================..T3TTTTTTTTTTTTTTTTT^
+~TTTT.4...=.=..HH0HHH...TTTTTTTTTTTTTTTTTTT^
+~TTTT.....b.=..HHHHHH...TTTTTTTTTTTTTTTTTTT^
+~~~~~~~~~~5~r~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~r~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~6~r~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~TTT......b=========...........TTTTTTTTTTTTT
+~TTT............###7###........TTTTTTTTTTTTT
+~TTT............#xxxxx#........TTTTTTTTTTTTT
+~TTT............#xxxxx#........TTTTTTTTTTTTT
+~TTT............#######........TTTTTTTTTTTTT
+~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

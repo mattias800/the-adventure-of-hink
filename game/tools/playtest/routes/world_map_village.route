@@ -1,0 +1,11 @@
+# Back from the old fort, the burnt village still smokes across the river until Hink comes home
+# (the interlude), and it can be seen from the fort's gate. It stays burnt after the interlude.
+level res://world/overworld_01/overworld_01.tscn
+skills double_jump wall_jump climb dash boomerang
+state WorldState.Overworld01State.HasEverVisited true
+state WorldState.Overworld01State.HasSeenVillageSmoke true
+state WorldState.HometownState.WellIsOpen true
+chapters broken_bridge old_fort
+spawn OldFortPortal
+wait 10
+expect visible=WorldMap/VillageSmoke visible=WorldMap/VillageBurnt !visible=WorldMap/Village

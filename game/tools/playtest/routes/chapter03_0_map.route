@@ -6,7 +6,7 @@ state WorldState.Overworld01State.HasEverVisited true
 state WorldState.BrokenBridgeState.HasReachedFort true
 spawn OldFortPortal
 wait 10
-hold right 20
+hold down 20
 hold interact 2
 waituntil scene=res://world/chapters/03_old_fort/chapter.tscn max 300
 dialogue

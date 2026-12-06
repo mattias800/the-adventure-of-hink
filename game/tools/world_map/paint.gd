@@ -19,6 +19,10 @@ const CRATER := Vector2i(21, 27)
 const SNOW_PEAK_TOP := [Vector2i(22, 30), Vector2i(23, 30)]
 const SNOW_PEAK_BOTTOM := Vector2i(21, 31)
 
+## The village's houses, as they were and burnt (the same houses, damaged), used in turn.
+const HOUSES := [Vector2i(32, 12), Vector2i(36, 12), Vector2i(33, 12), Vector2i(37, 12), Vector2i(34, 12), Vector2i(38, 12)]
+const HOUSES_BURNT := [Vector2i(32, 29), Vector2i(36, 29), Vector2i(33, 29), Vector2i(37, 29), Vector2i(34, 29), Vector2i(38, 29)]
+
 ## Cells painted past the map's edges, so water and forests run on instead of closing at the edge.
 const MARGIN := 3
 ## Ground under roads and portals: the most common of these among the neighbours.
@@ -49,7 +53,10 @@ func _ready() -> void:
 	var soil := soil_map()
 	for g in SOILS:
 		paint(root.get_node("Ash" if g == "," else "Soil"), cells_where(func(c): return soil.get(c, "") == g), g)
-	paint(root.get_node("Water"), cells_where(func(c): return under.call("~").call(c) or glyph_at(c) == "b"), "~")
+	# A broken bridge's end is a portal out over the water.
+	var bridge := cells_where(func(c): return glyph_at(c) == "b" or \
+		(portals.has(glyph_at(c)) and portals[glyph_at(c)].has("bridge")))
+	paint(root.get_node("Water"), cells_where(func(c): return under.call("~").call(c) or c in bridge), "~")
 	var road := cells_where(under.call("="))
 	for c in cells_where(func(c): return portals.has(glyph_at(c))):
 		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
@@ -57,11 +64,22 @@ func _ready() -> void:
 				road.append(c)
 				break
 	paint(root.get_node("Roads"), road, "=")
-	paint(root.get_node("Bridges"), cells_where(func(c): return glyph_at(c) == "b"), "b")
+	paint(root.get_node("Bridges"), bridge, "b")
 	paint(root.get_node("Trees"), cells_where(func(c): return glyph_at(c) == "T"), "T")
 	paint(root.get_node("DeadTrees"), cells_where(func(c): return glyph_at(c) == "P"), "P")
-	paint(root.get_node("Buildings"), cells_where(func(c): return glyph_at(c) == "H"), "H")
 	paint(root.get_node("Buildings"), cells_where(func(c): return glyph_at(c) == "#"), "#")
+
+	# Places look like what they are: the village's houses and an icon for each place.
+	var village := cells_where(func(c): return glyph_at(c) == "H" or \
+		(portals.has(glyph_at(c)) and portals[glyph_at(c)].get("icon") == "village"))
+	for i in village.size():
+		root.get_node("Village").set_cell(village[i], 0, HOUSES[i % HOUSES.size()])
+		root.get_node("VillageBurnt").set_cell(village[i], 0, HOUSES_BURNT[i % HOUSES_BURNT.size()])
+	for c in cells_where(func(c): return portals.has(glyph_at(c))):
+		var icon: String = portals[glyph_at(c)].get("icon", "village")
+		if icon != "village":
+			var xy := icon.split(",")
+			root.get_node("Places").set_cell(c, 0, Vector2i(int(xy[0]), int(xy[1])))
 	paint(root.get_node("Mountains"), cells_where(func(c): return glyph_at(c) in ["^", "V", "S"]), "^")
 
 	for gate in root.get_node("Gates").get_children():
@@ -93,7 +111,11 @@ func read_map(path: String) -> void:
 						g[kv[0]] = kv[1]
 				gates[words[1]] = g
 			elif words.size() > 2 and words[0] == "portal":
-				portals[words[1]] = words[2]
+				var p := {"name": words[2]}
+				for w in words.slice(3):
+					var kv := w.split("=", true, 1)
+					p[kv[0]] = kv[1] if kv.size() == 2 else true
+				portals[words[1]] = p
 		elif line != "":
 			grid.append(line)
 

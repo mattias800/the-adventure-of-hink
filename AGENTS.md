@@ -262,6 +262,12 @@ anything here that turns out to be wrong. Keep entries short and factual.
   chapter exits face the road onward, and smoke and landmarks pull. A place is only on the map once it
   can be walked to. The `check` lines in the map's header prove the route; keep them up to date when
   the map or the story order changes.
+- The map is walked freely (owner's decision), so places look like places (house, windmill and tent
+  tiles from the tileset, `icon=` in the map's header), not level dots: the owner rejected Super Mario
+  World style markers on a free-walking map. Keep the map small for the 20x11-tile screen, so the next
+  place can be seen from where a chapter drops Hink (the smoking village from the fort's gate).
+- Walking out of a chapter's first room returns to its map portal (`entry_portal`, the `Entrance` area).
+  Before, the open entry let Hink fall out of the fort forever.
 - The map's tile layers have collision off; collision is the generated `Blockers` and gate bodies.
 - Its portals are in `WorldMap/Portals` (found by name through group `portals`). Routes use
   `spawn PortalName` and `expect at=PortalName` instead of map coordinates, so they survive map edits.

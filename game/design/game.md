@@ -27,6 +27,13 @@ three keystone regions fan out from the valley: the sunken ruins in the lake to 
 north beyond the dead pines, and the storm peak to the east. Not yet: secrets and secret exits that
 open hidden parts of the map, and fast travel.
 
+*Owner feedback (2026-12-06):* Super Mario World style level dots made no sense on a map you walk
+freely, and after the fort it still wasn't clear where to go. So places now look like places (houses,
+the windmill, tents, ruins), and the map is compact enough that the next place is on screen: from the
+fort's gate the burnt village smokes right across the river until Hink comes home. The village stays
+burnt on the map (two layers, `Village` and `VillageBurnt`), which the emerald idea below can build on:
+each house could come back as it is rebuilt.
+
 ## Why explore
 
 Three things pull the player:

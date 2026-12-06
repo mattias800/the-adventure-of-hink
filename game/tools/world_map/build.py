@@ -56,8 +56,7 @@ def read_map():
             p = words[1]
             portals[p] = {'name': words[2], 'stage': int(opts['stage']), 'target': opts.get('target', ''),
                           'spawn': opts.get('spawn', 'down'), 'requires': opts.get('requires', ''),
-                          'chapter': opts.get('chapter', ''),
-                          'after': opts.get('after', opts.get('requires', '')),
+                          'icon': opts.get('icon', ''), 'bridge': 'bridge' in words[3:],
                           'door': 'door' in words[3:]}
             if portals[p]['spawn'] not in DIRS:
                 fail(f'portal {p}: spawn must be one of {", ".join(DIRS)}')
@@ -230,8 +229,6 @@ def write_scene(gates, portals, smokes, grid):
     tiles = res('TileSet', 'world/overworld_01/overworld_01_alt_2.tres', 'uid://b3cd5qps8h40u')
     lakes = res('TileSet', 'world/overworld_01/overworld_01_alt_lakes.tres', 'uid://bkb8cyw3abtik')
     gate_script = res('Script', 'src/features/world_map/MapGate.cs', script_uid('src/features/world_map/MapGate.cs'))
-    marker_script = res('Script', 'src/features/world_map/MapMarker.cs',
-                        script_uid('src/features/world_map/MapMarker.cs'))
     door_script = res('Script', 'src/features/world_map/SealDoor.cs', script_uid('src/features/world_map/SealDoor.cs'))
     portal_scene = res('PackedScene', 'src/features/portals/blocking_portal.tscn', 'uid://bj0cp8s01gead')
     smoke_scene = res('PackedScene', 'world/overworld_01/village_smoke/village_smoke.tscn')
@@ -253,10 +250,13 @@ def write_scene(gates, portals, smokes, grid):
 
     nodes.append('[node name="WorldMap" type="Node2D"]\n')
     # The dying north is drawn with sand and pines, greyed out.
+    # The village has two looks, as it was and burnt: Overworld01.cs shows one.
     for name, tileset, tint in [('Ground', tiles, None), ('Soil', tiles, None), ('Ash', tiles, ASH),
                                 ('Water', lakes, None), ('Roads', tiles, None), ('Bridges', tiles, None),
                                 ('Trees', tiles, None), ('DeadTrees', tiles, DEAD_TREES),
-                                ('Buildings', tiles, None), ('Mountains', tiles, None)]:
+                                ('Buildings', tiles, None), ('Village', tiles, None),
+                                ('VillageBurnt', tiles, None), ('Places', tiles, None),
+                                ('Mountains', tiles, None)]:
         layer(name, '.', tileset, tint)
 
     doors = [cells_of(grid, g)[0] for g, p in portals.items() if p['door']]
@@ -294,10 +294,6 @@ def write_scene(gates, portals, smokes, grid):
             nodes.append(f'[node name="SealDoor" type="Node2D" parent="."]\nposition = Vector2({cx}, {cy})\n'
                          f'script = ExtResource("{door_script}")\n'
                          f'Keystones = "{p["requires"]}"\n')
-        else:
-            nodes.append(f'[node name="Marker" type="Node2D" parent="Portals/{p["name"]}"]\n'
-                         f'position = Vector2(0, {LABEL_ABOVE})\nscript = ExtResource("{marker_script}")\n'
-                         f'Chapter = "{p["chapter"]}"\nAfter = "{p["after"]}"\n')
 
     for name, x, y in smokes:
         nodes.append(f'[node name="{name}" parent="." instance=ExtResource("{smoke_scene}")]\n'
