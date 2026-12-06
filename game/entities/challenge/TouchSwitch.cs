@@ -4,7 +4,7 @@ using Theadventureofhink.autoloads;
 namespace Theadventureofhink.entities.challenge;
 
 /// <summary>
-/// A switch that lights up when Hink touches it. When every switch under the same parent node is lit,
+/// A switch that lights up when Hink touches it, or the boomerang flies through it. When every switch under the same parent node is lit,
 /// the <see cref="SwitchGate"/>s there open. Until then, dying turns the switches off again.
 /// Drawn in code.
 /// </summary>
@@ -48,11 +48,25 @@ public partial class TouchSwitch : Node2D
         _time += (float)delta;
         QueueRedraw();
         var player = _gameManager.Player;
-        if (!Lit && player != null && player.Enabled && _area.OverlapsBody(player))
+        if (!Lit && player != null && player.Enabled && (_area.OverlapsBody(player) || BoomerangIsNear()))
         {
             Lit = true;
             _sound.Play();
         }
+    }
+
+    /// <summary>The saw blade boomerang lights a switch it flies through.</summary>
+    private bool BoomerangIsNear()
+    {
+        foreach (var node in GetTree().GetNodesInGroup("boomerang"))
+        {
+            if (node is Node2D b && b.GlobalPosition.DistanceTo(GlobalPosition) < 9)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>Off again, unless its gate has opened. Called when the player respawns.</summary>

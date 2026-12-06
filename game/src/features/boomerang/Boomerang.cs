@@ -3,6 +3,11 @@ using System.Linq;
 using Theadventureofhink.autoloads;
 using Theadventureofhink.utils;
 
+/// <summary>
+/// The saw blade boomerang (an emblem, found in the old fort). It flies out and comes back. It sticks
+/// in wood (bodies in group "wood"), where it becomes a small foothold Hink can stand on; from other
+/// walls it bounces back. It lights switches it flies through (see TouchSwitch).
+/// </summary>
 public partial class Boomerang : Node2D
 {
     [Signal]
@@ -43,6 +48,11 @@ public partial class Boomerang : Node2D
     // Singletons
     private GameManager _gameManager;
 
+    /// <summary>After bouncing off a wall, other walls are ignored for a moment so it can fly free.</summary>
+    private float _ignoreWallsTime;
+
+    private Node _scene;
+
     public override void _Ready()
     {
         _gameManager = GetNode<GameManager>(Singletons.GameManager);
@@ -53,6 +63,51 @@ public partial class Boomerang : Node2D
         _startSound = GetNode<AudioStreamPlayer2D>("StartSound");
         _stuckSound = GetNode<AudioStreamPlayer2D>("StuckSound");
         _flyingSound = GetNode<AudioStreamPlayer2D>("FlyingSound");
+        AddToGroup("boomerang");
+        _scene = GetTree().CurrentScene;
+    }
+
+    private static bool IsWood(Node2D body) => body.IsInGroup("wood");
+
+    /// <summary>
+    /// What it hit, if anything: wood makes it stick, other walls make it bounce back (on the way out)
+    /// or drop (on the way back).
+    /// </summary>
+    private bool HandleHit(System.Collections.Generic.IEnumerable<Node2D> bodies)
+    {
+        var list = CollisionUtil.BodiesExceptPlayer(new Godot.Collections.Array<Node2D>(bodies)).ToList();
+        if (list.Count == 0)
+        {
+            return false;
+        }
+
+        var wood = list.FirstOrDefault(IsWood);
+        if (wood != null)
+        {
+            EmitSignal(SignalName.HitBody, wood);
+            EnterState(BoomerangState.Stuck);
+            return true;
+        }
+
+        if (_ignoreWallsTime > 0)
+        {
+            return false;
+        }
+
+        EmitSignal(SignalName.HitBody, list[0]);
+        _stuckSound.Play();
+        if (State == BoomerangState.GoingOut)
+        {
+            _currentVelocity = -_currentVelocity;
+            _ignoreWallsTime = 0.15f;
+            EnterState(BoomerangState.GoingBack);
+        }
+        else
+        {
+            QueueFree();
+        }
+
+        return true;
     }
 
     public void Throw(Vector2 direction)
@@ -83,16 +138,19 @@ public partial class Boomerang : Node2D
 
     public override void _PhysicsProcess(double delta)
     {
+        // Left behind when the level changes: it was added to the root, not the level.
+        if (GetTree().CurrentScene != _scene)
+        {
+            QueueFree();
+            return;
+        }
+
+        _ignoreWallsTime -= (float)delta;
         switch (State)
         {
             case BoomerangState.GoingOut:
-                var bodiesOut = CollisionUtil.BodiesExceptPlayer(_area2d.GetOverlappingBodies()).ToList();
-
-                if (bodiesOut.Count > 0)
+                if (HandleHit(_area2d.GetOverlappingBodies()))
                 {
-                    EmitSignal(SignalName.HitBody, bodiesOut[0]);
-                    GD.Print("Got stuck when going back");
-                    EnterState(BoomerangState.Stuck);
                     return;
                 }
 
@@ -116,11 +174,8 @@ public partial class Boomerang : Node2D
                     return;
                 }
 
-                if (bodiesBack.Count > 0)
+                if (HandleHit(bodiesBack))
                 {
-                    EmitSignal(SignalName.HitBody, bodiesBack[0]);
-                    GD.Print("Got stuck when going back");
-                    EnterState(BoomerangState.Stuck);
                     return;
                 }
 
@@ -160,7 +215,32 @@ public partial class Boomerang : Node2D
                 _stuckSound.Play();
                 _flyingSound.Stop();
                 _sprite2d.Rotation = 0.0f;
+                AddFoothold();
                 break;
         }
+    }
+
+    /// <summary>
+    /// Where Hink's centre is when he stands on the foothold: the pull upgrade pulls him there.
+    /// (Hink is 8×8 around his origin; the foothold's top is 3 px above the blade.)
+    /// </summary>
+    public Vector2 PullTarget => GlobalPosition + _footholdOffset + new Vector2(0, -7);
+
+    private Vector2 _footholdOffset;
+
+    /// <summary>Stuck in wood, the blade is a small one-way ledge Hink can stand on.</summary>
+    private void AddFoothold()
+    {
+        // The blade is half in the wood: the ledge sticks out on Hink's side, so he can land on it.
+        var outward = -new Vector2(Mathf.Sign(_currentVelocity.X), 0) * 5;
+        _footholdOffset = outward;
+        var body = new StaticBody2D { Position = outward };
+        body.AddChild(new CollisionShape2D
+        {
+            Shape = new RectangleShape2D { Size = new Vector2(12, 3) },
+            Position = new Vector2(0, -1.5f),
+            OneWayCollision = true
+        });
+        AddChild(body);
     }
 }

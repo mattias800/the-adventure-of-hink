@@ -113,9 +113,20 @@ public partial class PlatformController : Node2D
         ChangeState(new IdleState(this));
     }
 
+    /// <summary>
+    /// Wind (px/s) set by the level: it pushes Hink, on the ground and in the air, but not while he holds
+    /// on to a wall or is disabled. Walls stop it.
+    /// </summary>
+    public Vector2 Wind;
+
     public override void _PhysicsProcess(double delta)
     {
         _currentState?.PhysicsProcess(delta, PlayerSkillsState);
+        if (Wind != Vector2.Zero && _currentState is not GrabbingWallState and not DisabledState and not PulledState)
+        {
+            Player.MoveAndCollide(Wind * (float)delta);
+        }
+
         if (Player.IsOnWall())
         {
             // A coyote wall jump (just after letting go of a wall) pushes away from this wall.
@@ -257,6 +268,12 @@ public partial class PlatformController : Node2D
         CoyoteTimeFromWallLeft = 0;
         // DashingState.Enter sets the direction, plays the sound and uses up the dash.
         ChangeState(new DashingState(this));
+    }
+
+    /// <summary>The boomerang's pull upgrade: fly to <paramref name="target"/> (see PulledState).</summary>
+    public void TriggerPull(Vector2 target)
+    {
+        ChangeState(new PulledState(this, target));
     }
 
     public void TriggerForce(Vector2 force)
