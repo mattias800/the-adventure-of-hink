@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using Godot;
 using Theadventureofhink.autoloads;
+using Theadventureofhink.entities.portals;
 using Theadventureofhink.game_state;
 
 namespace Theadventureofhink.tools.playtest;
@@ -263,14 +264,17 @@ public partial class PlaytestBot : Node
         }
         else
         {
-            var node = scene.GetNodeOrNull<Node2D>(_spawn);
+            // A node path, or a portal's name wherever it is in the scene (the world map's portals are
+            // in WorldMap/Portals). A portal puts Hink where it would: at its spawn point.
+            var node = scene.GetNodeOrNull<Node2D>(_spawn) ?? GetTree().GetNodesInGroup("portals")
+                .OfType<Node2D>().FirstOrDefault(n => n.Name == _spawn);
             if (node == null)
             {
                 Fail("spawn node not found: " + _spawn);
                 return;
             }
 
-            pos = node.GlobalPosition;
+            pos = node is BlockingPortal portal ? portal.GetSpawnPosition() : node.GlobalPosition;
             if (node is Checkpoint cp) _gm.CurrentCheckpoint = cp;
         }
 
@@ -581,6 +585,14 @@ public partial class PlaytestBot : Node
             // visible=Path: the node exists and is visible (in the current scene).
             var n = GetTree().CurrentScene.GetNodeOrNull<CanvasItem>(cond[8..]);
             return n != null && n.IsVisibleInTree();
+        }
+
+        if (cond.StartsWith("at="))
+        {
+            // at=PortalName: Hink stands where that portal puts him (within 12 px), whatever the origin.
+            var portal = GetTree().GetNodesInGroup("portals").OfType<IPortal>()
+                .FirstOrDefault(p => p.GetName() == cond[3..]);
+            return portal != null && pos.DistanceTo(portal.GetSpawnPosition()) <= 12;
         }
 
         if (cond.StartsWith("near="))
