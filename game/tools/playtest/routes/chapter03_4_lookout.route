@@ -1,0 +1,20 @@
+# The old fort, room 4: the far side is shut until the switch over the spikes is lit (unreachable);
+# the boomerang lights it, then dash across. Then out through the chapter exit to the world map.
+level res://world/chapters/03_old_fort/chapter.tscn
+origin Rooms/Room04
+skills double_jump wall_jump climb dash boomerang
+allow_death
+spawn Rooms/Room04/Checkpoint
+dialogue
+waituntil enabled max 120
+unreachable @28,6
+hold right until x>74 max 60
+hold right+throw 2
+hold none 60
+reach @28,6 dash
+hold right until !enabled max 200
+dialogue
+expect said=going_home_first
+waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
+waituntil enabled max 120
+expect y>260 y<275

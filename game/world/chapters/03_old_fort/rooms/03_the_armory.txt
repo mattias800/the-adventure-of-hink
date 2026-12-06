@@ -1,0 +1,28 @@
+; title: The armory
+; entry: left 17
+; exit: right 4
+; story: armory
+; grant: boomerang
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+........................................
+........................................
+........................................
+........................................
+........................................
+........................................
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+......................WWMMMMMMMMMMMMMMMM
+..@...................WWMMMMMMMMMMMMMMMM
+########################################
+########################################
+########################################

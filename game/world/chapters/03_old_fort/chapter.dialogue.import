@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b3e4yh5wsxh7r"
+path="res://.godot/imported/chapter.dialogue-665059971b1f55084203d3b74366fb3c.tres"
+
+[deps]
+
+source_file="res://world/chapters/03_old_fort/chapter.dialogue"
+dest_files=["res://.godot/imported/chapter.dialogue-665059971b1f55084203d3b74366fb3c.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,14 @@
+# The old fort, room 1: climb the grass bank beside the fort wall (masonry, not climbable), jump
+# onto the wall, along the walkway and over the gap to the inner wall.
+level res://world/chapters/03_old_fort/chapter.tscn
+origin Rooms/Room01
+skills double_jump wall_jump climb dash
+chapters old_fort
+allow_death
+spawn Rooms/Room01/Checkpoint
+waituntil floor max 60
+reach @9,10
+reach @16,7
+reach @35,7
+hold right until x>330 max 120
+expect alive

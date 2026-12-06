@@ -1,0 +1,28 @@
+# The old fort, room 3: the scout and the boomerang emblem. The ledge is out of reach without it
+# (unreachable); with it: jump, throw the blade into the wooden face, land on it, jump to the ledge.
+level res://world/chapters/03_old_fort/chapter.tscn
+origin Rooms/Room03
+skills double_jump wall_jump climb dash
+allow_death
+spawn Rooms/Room03/Checkpoint
+dialogue
+expect said=saw_blade skill=boomerang
+waituntil enabled max 120
+unreachable @30,6
+hold right until x>168 max 300
+# Jump, throw the blade into the wood at the top of the jump, double jump and land on it.
+hold right+jump 14
+hold right+throw 2
+hold right 2
+hold right+jump 10
+hold right until floor max 60
+expect alive y<135
+# From the blade: jump, double jump, dash up, onto the ledge.
+hold jump 14
+hold none 1
+hold jump 12
+hold up+dash 3
+hold right until floor max 60
+expect alive y<60
+hold right until x>330 max 120
+expect alive

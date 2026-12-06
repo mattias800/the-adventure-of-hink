@@ -1,0 +1,26 @@
+; title: The lookout
+; entry: left 4
+; exit: right 4
+........................MM..............
+........................MM..............
+........................MM..............
+........................gg..............
+........................gg..............
+........................gg..............
+..@...........k.........gg..............
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM..............MMMMMMMMMMMMMMMM
+MMMMMMMMMM^^^^^^^^^^^^^^MMMMMMMMMMMMMMMM
+MMMMMMMMMM##############MMMMMMMMMMMMMMMM
+MMMMMMMMMM##############MMMMMMMMMMMMMMMM

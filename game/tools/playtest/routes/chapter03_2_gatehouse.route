@@ -1,0 +1,17 @@
+# The old fort, room 2: red and blue blocks over spikes (each dash swaps them) to the switch, which
+# opens the gate below. Without the switch the gate stays shut.
+level res://world/chapters/03_old_fort/chapter.tscn
+origin Rooms/Room02
+skills double_jump wall_jump climb dash
+chapters old_fort
+allow_death
+spawn Rooms/Room02/Checkpoint
+waituntil floor max 60
+unreachable @33,19
+reach @13,7
+reach @19,7 dash
+reach @25,7 dash
+reach @32,7
+reach @35,19
+hold right until x>330 max 120
+expect alive

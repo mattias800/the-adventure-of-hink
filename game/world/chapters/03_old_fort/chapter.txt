@@ -1,0 +1,5 @@
+; title: The old fort
+; skills: double_jump wall_jump climb dash
+; music: WhisperingShadows
+; exit_portal: OldFortPortal
+; color: 0.27 0.29 0.36
