@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bfkqs223y5f43"
+path="res://.godot/imported/chapter.dialogue-8f3e65bca1923198561b9016932c3c6a.tres"
+
+[deps]
+
+source_file="res://world/chapters/06_sunken_ruins/chapter.dialogue"
+dest_files=["res://.godot/imported/chapter.dialogue-8f3e65bca1923198561b9016932c3c6a.tres"]
+
+[params]
+
+defaults=true

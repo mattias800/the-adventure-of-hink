@@ -1,0 +1,19 @@
+# The sunken ruins, room 1 (dark): dash through the relic stone door, then up the far ledge.
+level res://world/chapters/06_sunken_ruins/chapter.tscn
+origin Rooms/Room01
+skills double_jump wall_jump climb dash boomerang
+chapters sunken_ruins
+allow_death
+spawn Rooms/Room01/Checkpoint
+waituntil floor max 60
+unreachable @23,19
+wait 10
+waituntil enabled max 300
+hold right until x>120 max 120
+hold right+jump 3
+hold right+dash 3
+hold right until floor max 60
+expect alive x>176
+reach @34,13 dash
+hold right until x>330 max 200
+expect alive

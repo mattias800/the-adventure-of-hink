@@ -1,0 +1,5 @@
+; title: The sunken ruins
+; skills: double_jump wall_jump climb dash boomerang
+; music: WhisperingShadows
+; exit_portal: SunkenRuinsPortal
+; color: 0.16 0.24 0.3

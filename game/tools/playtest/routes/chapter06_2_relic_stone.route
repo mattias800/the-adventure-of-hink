@@ -1,0 +1,12 @@
+# The sunken ruins, room 2 (dark): a floating relic stone block over the spikes.
+level res://world/chapters/06_sunken_ruins/chapter.tscn
+origin Rooms/Room02
+skills double_jump wall_jump climb dash boomerang
+chapters sunken_ruins
+allow_death
+spawn Rooms/Room02/Checkpoint
+waituntil floor max 60
+reach @15,9
+reach @29,12 dash
+hold right until x>330 max 200
+expect alive

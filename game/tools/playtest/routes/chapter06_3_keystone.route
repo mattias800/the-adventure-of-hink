@@ -1,0 +1,18 @@
+# The sunken ruins, room 3: the first keystone, then out to the map.
+level res://world/chapters/06_sunken_ruins/chapter.tscn
+origin Rooms/Room03
+skills double_jump wall_jump climb dash boomerang
+chapters dig_site
+allow_death
+spawn Rooms/Room03/Checkpoint
+dialogue
+expect said=your_grandfather_was_right
+waituntil enabled max 120
+hold right until x>100 max 200
+reach @25,18
+hold right until !enabled max 400
+dialogue
+expect said=go_there_together
+waituntil scene=res://world/overworld_01/overworld_01.tscn max 300
+waituntil enabled max 120
+expect x>-760 x<-728 y>-94 y<-62
